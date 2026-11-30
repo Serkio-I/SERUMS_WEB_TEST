@@ -43,6 +43,15 @@ Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`
 - La app divide: `daily = round(pct/100 × preguntas_totales_del_examen / días_de_estudio_del_plan)`.
 - Preview + resumen muestran meta y daily derivado.
 
+## Certificación por tema + mascota + colores (T-15, 2026-11-30)
+
+- **Incidente cerrado:** el commit `b0409e9` rompió la app publicada (script anidado, CSS suelto, `topicOf` duplicada) y pisó `docs/05` con el contenido de `docs/02`. Se restauró desde `1ec6a7f` y se reimplementó T-15 limpio.
+- Meta con tema del banco → modal para certificar → miniquiz (máx. 20, 72 s c/u, aprueba con 75 %) → medalla “Médico [especialidad]”. 7 temas certificables, 30 medallas en total.
+- Guardado en `serums_progress.certs` (no en `serums_marks`).
+- Mascota 😔/🙂/😄/🤩/😌 según el % del día; % y barras en rojo/naranja/verde/amarillo.
+- `topicOf` corregida (prefijo de palabra): 105 preguntas etiquetadas por tema (antes 89).
+- Verificado con Playwright: 30 checks OK, 390 px, 0 errores de consola.
+
 ## Estado actual (2026-11-30)
 
 - **500 preguntas** integradas y verificadas en `index.html`.

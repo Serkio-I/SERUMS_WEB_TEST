@@ -68,6 +68,17 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - `startSimulacroExam(exam)` → arranca Flash de 100 de un examen (botón en Progreso).
 - `initApp()` reemplaza al antiguo `load → render()`.
 
+### Certificación por tema, mascota y colores (T-15, RN-30…RN-33)
+- `TOPIC_KEYWORDS[i] = { tema, icon, cert, kw, re }` → `re` = `\b(?:kw…)` (prefijo de palabra), calculada una vez.
+- `certPools()` (conteo por tema, cacheado), `certTopics()` (temas con ≥ `CERT_MIN_POOL` = 5), `certInfo(tema)`, `certSize(tema)` (= min(20, pool)), `certPassMark(n)` (= ceil(0,75·n)), `certTopicFor(texto)`, `certEarned(p, tema)`.
+- `offerCert(tema)` / `closeCertModal()` → modal `#certModal` (`#certYes`, `#certNo`, Esc, clic fuera).
+- `startCertQuiz(tema)` → Flash con `flash.cert = { tema }`, `flash.topic = tema`, `flash.exams = []`.
+- `recordCertAttempt(tema, ok, n)` → `serums_progress.certs[tema] = { attempts, bestOk, bestN, earnedAt }`; lo llama `flashFinish()` si `flash.cert`.
+- `certBadges()` → 1 medalla `cert-<tema>` por tema certificable (entra en `allBadges()`).
+- `addTask()` ofrece el modal; `taskRowHTML()` pinta `[data-cert]` o “Certificado”. Clic en `[data-cert]` → listener en `document` (fase de captura) dentro de `bindPlan()`.
+- `pctLevel(pct)` → `lvl-low|lvl-mid|lvl-high|lvl-max`; `progressBarHTML(pct, style)`; clase `.pct` para el texto.
+- `MOODS`, `moodFor(p)`, `mascotHTML(p)` → mascota en `#todayStrip`, “Hoy” de Mi plan y `#companionAvatar`.
+
 ### Tareas y metas (plan personalizado)
 - `taskId()`, `tasksFor(p, date)`, `tasksDoneCount(p)`, `taskDayDone(p, date)`, `taskStreak(p)`, `dayComplete(p, date)`, `dayProgress(p, date)`, `overallProgress(p)`, `examCountdown(p)`.
 - `addTask()` / `toggleTask(id)` / `deleteTask(id)` / `renderTasks()`.
@@ -91,6 +102,10 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 | Reglas del conteo diario | `trackAnswer()` (RN-23) |
 | Meta en % del plan | `#planGoal` + `#planGoalExam` en `#viewPlan` (RN-29) |
 | Medición de tiempo | `startTimeTracker()` / `flushTime()` (RN-26) |
+| Temas, palabras clave, nombre de medalla por tema | `TOPIC_KEYWORDS` (RN-28/RN-30) |
+| Mínimo para certificar / tamaño / % para aprobar | `CERT_MIN_POOL`, `CERT_MAX_Q`, `CERT_PASS_RATIO` (RN-30/31) |
+| Caras/estados de la mascota | `MOODS` + `moodFor()` + CSS `.mascot.m-*` (RN-32) |
+| Umbrales y colores del % | `pctLevel()` + CSS `.progress.lvl-*` / `.pct.lvl-*` (RN-33) |
 
 ## Reglas de edición (obligatorias)
 
@@ -114,7 +129,11 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - El chip “Desmarcar” (`#btnReset`) también tiene clase `.chip` y vive dentro de `#examFilter`: al contar exámenes, exclúyelo (`data-exam` nulo).
 - `#flashCustomN` define N personalizado; si lo cambias por JS, dispara `input` para actualizar el tiempo estimado.
 - El timer del Flash solo repinta en el primer tick (1 s): tras iniciar, el texto puede quedar un instante con el valor anterior.
-- `serums_progress` y `serums_marks` son **independientes**: no mezcles sus operaciones de borrado (RN-24).
+- `serums_progress` y `serums_marks` son **independientes**: no mezcles sus operaciones de borrado (RN-24). Las certificaciones van en `serums_progress.certs`.
+- **Un solo `<style>` y un solo `<script>`.** No pegues CSS ni otro `<script>` al final del archivo: así se rompió producción en `b0409e9` (CSS impreso como texto, “Unexpected token '<'”). El CSS nuevo va antes de `</style>`; el JS nuevo, dentro del único script, antes de `initApp()`.
+- No “sobrescribas” funciones con `const orig = f; f = function…`: las funciones son declaraciones; edita la función original.
+- El botón del modo Flash llama `flashResetAll()`: si arrancas un Flash por código (simulacro de 100, certificación), configura `flash` **después** de hacer clic en el botón.
+- Al cambiar `TOPIC_KEYWORDS`, recuerda que cambian el quiz por tema, los temas certificables y el número de medallas.
 
 ## Checklist al cerrar
 
@@ -132,4 +151,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - [ ] Plan con meta % (RN-29): preview muestra meta y daily derivado; crear guarda `plan.goal`.
 - [ ] Progreso: medallas, avance por examen y "Rendir simulacro de 100".
 - [ ] "Reiniciar progreso" borra progreso y **no** las marcas.
+- [ ] Certificación (RN-30/31): meta “Repasar Endocrinología” → modal → miniquiz solo del tema → aprobar da medalla; fallar suma intento.
+- [ ] Mascota y colores (RN-32/33) visibles en Practicar, Mi plan y Progreso.
+- [ ] `index.html` tiene exactamente 1 `<script>` y 1 `<style>`.
 - [ ] Sin errores en consola.

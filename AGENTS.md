@@ -16,6 +16,7 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
   - **Flash**: N preguntas al azar contra reloj (**72 s por pregunta**), resultados al final.
 - Marcas del Simulacro persisten en `localStorage['serums_marks']`. Flash es efímero.
 - Deploy: **GitHub Pages** del repo `Serkio-I/SERUMS_WEB_TEST`, entrada `index.html`.
+- **Practicar | Mi plan | Progreso**: plan con metas y meta en %, quiz por tema, **certificación por tema** con medallas, mascota y % con colores (T-11…T-15). 30 medallas.
 - Pendientes: T-08 (casos borde), T-09 (docs/tests), T-10 (deploy/PWA), importar 2024-II-II (→600), generar 25 de anemia.
 
 ## 3. Dónde está todo
@@ -96,6 +97,8 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-11-30 | El plan debe ser **personalizado** (temas/metas propias, % avance, rachas, cuenta regresiva), no solo preguntas | `index.html`, RN-27, T-12 |
 | 2026-11-30 | El quiz debe ser **por tema** (etiquetar preguntas → reforzo por tema) | `index.html`, RN-28, T-13 |
 | 2026-11-30 | Las **metas de estudio se fijan en % del examen** (0–100) y la app las **divide en preguntas/día** (`round(pct/100 × preguntas del examen / días del plan)`); el plan guarda `plan.goal = { exam, pct }` | `index.html`, RN-29, T-14 |
+| 2026-11-30 | **Certificar temas con medalla** (miniquiz máx. 20, aprueba con 75 %), **mascota** según el avance del día y **% con colores** rojo/naranja/verde/amarillo | `index.html`, RN-30…RN-33, T-15 |
+| 2026-11-30 | Lección: el commit `b0409e9` rompió producción (script anidado, CSS fuera de `<style>`, `docs/05` sobrescrito). **Antes de commitear: 1 solo `<script>` y 1 solo `<style>`, `node --check` y Playwright.** Restaurado y reimplementado | `docs/05` (T-15), skill `serums-verificar` |
 
 ## 9. Cómo actualizar este arnés
 

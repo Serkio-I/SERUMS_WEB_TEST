@@ -24,6 +24,14 @@ node --check C:\Users\sambrosio_hnc\AppData\Local\Temp\opencode\check.js
 
 Si `node --check` no imprime nada, está OK.
 
+**Ojo:** `node --check` solo valida el **primer** `<script>`. Si alguien pegó otro `<script>` o CSS suelto al final, no lo detecta. Verifica también la estructura:
+
+```powershell
+python -c "h=open('index.html',encoding='utf-8').read(); print('script', h.count('<script>'), h.count('</script>'), '| style', h.count('<style>'), h.count('</style>'))"
+```
+
+Esperado: `script 1 1 | style 1 1`. Cualquier otro valor = app rota (caso `b0409e9`).
+
 ## 2. Datos
 
 ```powershell
@@ -76,9 +84,15 @@ python -m http.server 8765 --bind 127.0.0.1
 | 22 | Metas: agregar | Tarea con título/tipo/día/amount |
 | 23 | Metas: toggle | Marcar hecho → racha y % suben |
 | 24 | Plan con examDate | Cuenta regresiva renderiza |
-| 25 | Badges totales | 23 desbloqueables (19 anteriores + 4 de metas) |
+| 25 | Badges totales | 30 desbloqueables (5 por examen + 18 base + 7 de certificación por tema) |
 | 26 | Quiz por tema | Chips → tema → iniciar → `flash.items` solo del tema |
 | 27 | Veredicto por tema | `#flashTopicNote` muestra “Tema: X · n/n correctas…”. |
+| 28 | Meta “Repasar Endocrinología” | Abre `#certModal` con “7 de 9”; la fila muestra “🏅 Certificar” |
+| 29 | “Sí, quiero la medalla” → responder todo bien | Flash de 9 solo de Endocrinología; nota “¡Ganaste la medalla Médico Endocrinólogo…”; `serums_progress.certs` con `earnedAt`; fila muestra “Certificado” |
+| 30 | Miniquiz fallado | `certs[tema].attempts` sube, sin `earnedAt` ni medalla |
+| 31 | Flash normal después | `flash.cert === null` |
+| 32 | Mascota y colores | `.mascot` en `#todayStrip`, “Hoy” y `#companionAvatar`; `.progress.lvl-*` y `.pct.lvl-*` |
+| 33 | Estructura | 1 `<script>` y 1 `<style>`; nada de CSS impreso como texto al pie |
 
 ### Con Playwright
 
@@ -108,8 +122,9 @@ Solo si corresponde: abrir la URL de Pages y forzar recarga (Ctrl+F5). Debe most
 
 ## Al cerrar
 
-- [ ] `node --check` OK.
+- [ ] `node --check` OK y `script 1 1 | style 1 1`.
 - [ ] `stats` y `check` OK.
+- [ ] Certificación por tema (filas 28–31) y mascota/colores (fila 32) probados.
 - [ ] Checklist de navegador completo (incluye nav/plan/progreso).
 - [ ] `serums_marks` y `serums_progress` se borran por separado.
 - [ ] Quiz por tema probado (chips → tema → inicio → veredicto).

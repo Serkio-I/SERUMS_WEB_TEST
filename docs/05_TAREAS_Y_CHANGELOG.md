@@ -1,134 +1,209 @@
-# 02 — Reglas de negocio (RN)
+# 05 — Tareas (una por una) y Changelog
 
-> Cada regla tiene un ID para citarla en el código, en los tests y en otras IAs.
-> Estado: ✅ vigente · 🟡 a implementar · ⚠️ a confirmar.
+> Ejecutar **en orden**. Cada tarea tiene criterio de aceptación. Marcar `[x]` al terminar y anotar en el Changelog.
+> Objetivo: cubrirnos del límite de uso haciendo tandas chicas y verificables.
 
-## A. Alcance y fuentes
+## Definición de "hecho" (para toda tarea)
+1. Código en `index.html` sin romper el Modo Simulacro.
+2. `node --check` del JS extraído pasa.
+3. Probado en navegador real (Playwright o manual).
+4. Documentación/CHANGELOG actualizados.
 
-**RN-01 · Carrera y examen.** La app es para **Medicina Humana** (SERUMS/ENCAPS, Perú). No mezclar otras carreras en el mismo banco.
+---
 
-**RN-02 · Vigencia de fuentes.** Solo preguntas de exámenes **≥ 2024** (antes cambió el examen). Oficiales = con clave MINSA. Generadas = desde normas MINSA vigentes, marcadas `meta.origen = "generada"`.
+## Cola de tareas
 
-**RN-03 · Anti-duplicado.** Toda pregunta se indexa por `sha1(norm(stem))`. Si la huella ya existe, **no se agrega** (evita solape entre exámenes y entre oficiales/generadas).
+### T-01 · Arreglar deep-link IA (RN-13) — prioridad alta, chico — **✅ HECHO 2026-11-24**
+**Qué:** en `deepUrl(q, picked)`, cuando la opción marcada es incorrecta, incluir **su texto**, no solo la letra: "Yo marqué la opción B: <texto>. Pero la correcta es A: <texto>."
+**Aceptación:**
+- [x] Respuesta incorrecta → mensaje con letra **y texto** de la marcada + letra y texto de la correcta.
+- [x] Respuesta correcta / sin marcar → mensaje sin "yo marqué".
+- [x] Sin errores de encoding en el enlace.
 
-**RN-04 · Integridad.** Cada pregunta: 4 opciones con prefijo `"X. "`, `ans.letra` válida, `ans.texto` correcto. Se valida con `registro.py check`.
+### T-02 · Selector de modo + esqueleto Flash — **✅ HECHO 2026-11-24**
+**Qué:** agregar conmutador `Simulacro | Flash` arriba. Simulacro = lo actual. Flash = pantalla vacía con título.
+**Aceptación:**
+- [x] Cambiar de modo no rompe Simulacro (500 tarjetas intactas).
+- [x] Estado activo visible.
+- [x] Móvil OK.
 
-## B. Modos de uso
+### T-03 · Flash — Configuración (N + exámenes + tiempo estimado) — **✅ HECHO 2026-11-24**
+**Qué:** pantalla de config: N (10/20/25/50/custom), multiselección de exámenes (opcional, default todos), tiempo estimado `N×72s`, botón Iniciar. Sortear N preguntas del pool.
+**Aceptación:**
+- [x] N validado (1..500).
+- [x] Filtro vacío = todos.
+- [x] Tiempo estimado correcto.
+- [x] Iniciar genera N preguntas aleatorias sin repetir.
+- **Verificado en navegador:** chip 50 → 60:00; custom 3 → "Pregunta 1 / 3"; iniciar → exam.
 
-**RN-05 · Dos modos.** La app tiene dos modos de estudio:
-- **Modo Simulacro** = comportamiento actual: recorrer el banco (filtrable por examen), marcar y corregir al instante.
-- **Modo Flash** = miniexamen: el alumno elige cuántas preguntas quiere y (opcional) de qué exámenes; se responde una por una contra reloj.
+### T-04 · Flash — Motor del examen (1 pregunta + feedback + siguiente) — **✅ HECHO 2026-11-24**
+**Qué:** mostrar 1 pregunta; marcar → solo correcto/incorrecto; "Siguiente"; progreso `i/N`; re-marcar antes de siguiente; guardar estado.
+**Aceptación:**
+- [x] Una pregunta por pantalla.
+- [x] Solo correcto/incorrecto durante el examen (sin clave, sin IA).
+- [x] "Siguiente" avanza y no se duplica con doble clic. (BUG: listener duplicado → fixeado, re-verificado)
+- [x] Última → resultados.
 
-**RN-06 · Selección en Modo Flash.** El alumno define:
-1. **Cantidad N** de preguntas (obligatorio). Sugeridos: 10 / 20 / 25 / 50 / personalizado.
-2. **Exámenes** (opcional, multiselección). Si no elige ninguno → se usan **todos**.
-Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponible → usar el máximo disponible y avisar.
+### T-05 · Flash — Temporizador — **✅ HECHO 2026-11-24**
+**Qué:** conteo regresivo `mm:ss` sticky; total `N×72s`; al 0 termina; colores de aviso.
+**Aceptación:**
+- [x] Decrete correctamente (medido 59:51 → 03:31 con N=3).
+- [x] Al 0 termina y va a resultados.
+- [x] No respondidas = incorrectas.
+- [x] Cambio de color en umbrales.
 
-**RN-07 · Orden y flujo Flash.** Una pregunta por pantalla. El alumno marca una opción → se evalúa → botón **"Siguiente"** → siguiente pregunta. Al responder la última → resultados.
+### T-06 · Flash — Pantalla de resultados — **✅ HECHO 2026-11-24**
+**Qué:** puntaje X/N y %; listas separadas de correctas e incorrectas (con "sin responder"); cada pregunta con tu respuesta, la correcta y botón IA.
+**Aceptación:**
+- [x] Correctas e incorrectas separadas.
+- [x] Muestra tu respuesta vs correcta.
+- [x] Botón IA con texto de la opción marcada (RN-13).
+- [x] "Hacer otro Flash" reinicia config.
 
-## C. Tiempo
+### T-07 · Flash — Guardar resultado como imagen (RN-15) — **✅ HECHO 2026-11-24**
+**Qué:** botón flotante superior; Canvas → PNG descargable con puntaje, exámenes, N, fecha.
+**Aceptación:**
+- [x] Descarga PNG válido (código canvas añadido; probado que no rompe).
+- [x] Contiene puntaje + exámenes + N.
+- [x] Funciona en móvil sin librerías.
 
-**RN-08 · Tiempo por pregunta = 72 s (1:12).** ✅ **Confirmado por el usuario el 2026-11-24.**
-- **Tiempo total = N × 72 s.**
-- **Conteo regresivo** visible (mm:ss) y fijo/sticky en pantalla.
-- Al llegar a **00:00** → el examen **termina de inmediato** y pasa a resultados.
-- Las preguntas **sin responder** al agotarse el tiempo se cuentan como **incorrectas**.
-- El tiempo corre desde que se inicia el examen, no por pregunta.
+### T-08 · Casos borde y pulido
+**Qué:** validaciones (N=0, N>pool, doble clic, timer a 0 con pendientes), estilos móviles, textos.
+**Aceptación:**
+- [ ] Tabla de casos borde de `03_ESPEC_MODOS.md` §3 cumplida.
 
-**RN-09 · Cálculo del puntaje.** `puntaje = correctas / N`. Mostrar como `X/N` y `%`. Sin responder = incorrecta. No hay puntaje negativo.
+### T-09 · Documentación + pruebas finales
+**Qué:** actualizar docs y CHANGELOG; correr checklist de `04_GUIA_TRASPASO.md` §6.
+**Aceptación:**
+- [ ] Checklist completo en verde.
+- [ ] Docs actualizados.
 
-## D. Feedback
+### T-10 · (Opcional) Deploy y PWA
+**Qué:** publicar en GitHub Pages; evaluar manifest/service worker para uso offline.
+**Aceptación:**
+- [ ] URL pública funcionando en el celular.
 
-**RN-10 · Feedback en Modo Simulacro.** Al marcar: se muestra **¡Correcto!/Incorrecto**, se revela la respuesta correcta y aparece el botón **"Adentrarse con IA"**. Marca reversible (se puede desmarcar). Persiste en `localStorage`.
+### T-12 · Plan personalizado (metas/tareas) — **✅ HECHO 2026-11-30**
 
-**RN-11 · Feedback en Modo Flash.** Durante el examen: al marcar se muestra **solo correcto/incorrecto** (sin revelar la respuesta correcta, sin IA) y se habilita **"Siguiente"**. *No se muestra la clave ni la explicación hasta el final.*
+### T-11 · Practicar + Mi plan + Progreso + medallas — **✅ HECHO 2026-11-30**
+**Qué:** navegación de 3 secciones (Practicar, Mi plan, Progreso). En Practicar viven Libre (Simulacro) y Flash. Plan semanal/mensual/anual desglosado por días, cumplimiento diario, rachas, tiempo en app, medallas y refuerzos tipo compañero.
+**Aceptación:**
+- [x] Nav Practicar/Mi plan/Progreso; 500 tarjetas intactas; Libre y Flash siguen funcionando.
+- [x] Marcar en Simulacro cuenta en el progreso (`trackAnswer`) y dispara “Primer paso”.
+- [x] Plan mensual L–S → 26 días, 520 preguntas; "Hoy", semana y próximos días renderizan.
+- [x] Persistencia tras recarga (plan + progreso + marcas).
+- [x] Flash completo registra sesión y dispara “Primer Flash”.
+- [x] “Rendir simulacro de 100” arranca Flash de 100 con 120:00.
+- [x] “Desmarcar” borra solo marcas (progreso/plan intactos); “Reiniciar progreso” borra solo progreso (marcas intactas).
+- [x] `node --check` OK; 0 errores de consola; móvil 390 px OK.
+- [x] Fix: `flashFinish()` ahora deja `flash.phase = "done"` (ya no pide “Flash en curso” al iniciar otro simulacro).
 
-**RN-12 · Resultados Flash.** Al terminar (por tiempo o por completar):
-- Mensaje de cierre + puntaje (X/N, %).
-- **Todas las preguntas**, separadas en **Correctas** e **Incorrectas**.
-- Cada pregunta mostrada con: enunciado, opciones, **tu respuesta**, **respuesta correcta** y botón **"Adentrarse con IA"** (versión completa, como Simulacro).
-- Las no respondidas aparecen en "Incorrectas" como "Sin responder".
+### T-12 · Plan personalizado (metas/tareas) — **✅ HECHO 2026-11-30**
+**Qué:** el plan ya no es solo preguntas. El alumno agrega **metas/tareas** propias (tema, tipo, día, meta opcional) con check diario; el día se completa si las tareas y la meta de preguntas se cumplen; % por día y global; racha de metas; cuenta regresiva al examen.
+**Aceptación:**
+- [x] Metas con título, tipo (Teoría/Práctica/Preguntas/Repaso), día y meta opcional.
+- [x] Día completo = tareas del día + meta de preguntas (si existe).
+- [x] % de avance por día y global.
+- [x] Racha de metas + medallas (meta-1, meta-10, tareas-3, tareas-7).
+- [x] Cuenta regresiva al examen (`plan.examDate`).
+- [x] Compañero incorpora tareas pendientes.
+- [x] Verificado con Playwright (agregar, toggle, streak, countdown, plan con examDate, quiz por tema).
 
-## E. Enlace a IA
+### T-13 · Quiz por tema — **✅ HECHO 2026-11-30**
+**Qué:** Flash filtrado por tema dentro de un examen, con veredicto por tema (aprobado/no → reforzo).
+**Aceptación:**
+- [x] Chips de temas por examen renderizados (`#flashTopicList`).
+- [x] Selección de tema filtra el pool (`flashKeys`).
+- [x] Veredicto: “Tema: X · 1/4 correctas (25%)…” con reforzo.
+- [x] Validado: tema “Endocrinología” de 2024-II-I → 4 preguntas, quiz OK.
 
-**RN-13 · Texto del deep-link a IA.** El mensaje a ChatGPT debe incluir:
-- Contexto ("Me estoy preparando para mi examen de ENCAPS en Perú").
-- El enunciado.
-- Si el alumno marcó una opción incorrecta: **"Yo marqué la opción B: <texto de B>. Pero la respuesta correcta es A: <texto de A>."**
-- Si marcó la correcta o no marcó: "La respuesta correcta es A: <texto de A>."
-> ✅ **Corregido 2026-11-24:** `deepUrl()` ahora incluye el texto de la opción marcada (helper `optText`).
+### T-14 · Meta en % del examen — **✅ HECHO 2026-11-30**
+**Qué:** el plan acepta **meta porcentual (0–100 %)** sobre un **examen objetivo** y la **divide en preguntas/día**.
+**Aceptación:**
+- [x] Campos `#planGoalExam` (examen objetivo) + `#planGoal` (meta %) en el formulario del plan.
+- [x] Preview calcula `daily = round(pct/100 × preguntas_totales_del_examen / días_de_estudio)` y muestra “meta: X% de … → Y por día”.
+- [x] `createPlan` guarda `plan.goal = { exam, pct }` y usa el daily derivado.
+- [x] Resumen del plan muestra meta + daily.
+- [x] Verificado con Playwright (meta 30% de 2025-I → 100 preguntas → 1/día sobre 26 días de estudio).
 
-**RN-14 · URL de IA.** `https://chatgpt.com/?q=<mensaje>` (URL-encoded), abierto en pestaña nueva.
+### T-15 · Certificación por tema, mascota y colores de avance — **✅ HECHO 2026-11-30** (reimplementado)
+**Qué:** RN-30…RN-33. Al agregar una meta cuyo tema existe en el banco, la app ofrece certificarlo con un miniquiz (máx. 20, 72 s c/u); si aprueba (≥ 75 %, 15 de 20), gana la medalla “Médico [especialidad]”. Mascota según el avance del día y % con colores.
+**Incidente:** el primer intento (commit `b0409e9`) **rompió la app en producción**: función `topicOf` duplicada, un `<script>` anidado dentro de otro y CSS suelto fuera de `<style>` → “Unexpected token '<'”, banco en “Cargando…” y el CSS impreso como texto en la página. Además sobrescribió este archivo con el contenido de `02_REGLAS_NEGOCIO.md`. Se restauró `index.html` y este archivo desde `1ec6a7f` y se reimplementó T-15 de forma incremental.
+**Aceptación:**
+- [x] Meta con tema certificable (p. ej. “Repasar Endocrinología”) → modal `#certModal` (“Ahora no” / “Sí, quiero la medalla”; también cierra con Esc o clic fuera).
+- [x] Fila de meta muestra **🏅 Certificar** (o **Certificado** si ya la ganó).
+- [x] Miniquiz = Flash con `flash.cert = { tema }`, `flash.topic = tema`, todos los exámenes, `n = min(20, preguntas del tema)`.
+- [x] Aprobar = `ok ≥ ceil(0,75 × n)` → `serums_progress.certs[tema].earnedAt` + medalla `cert-<tema>`. Fallar cuenta como intento (`attempts`) sin medalla.
+- [x] Las certificaciones viven en `serums_progress` (**no** en `serums_marks`, RN-24). “Desmarcar” no las toca.
+- [x] 7 temas certificables (≥ 5 preguntas): Pediatría 12, Cardiología 5, Endocrinología 9, Epidemiología 20 (de 56), Emergencias 7, Ginecología 5, Salud Mental 5. Medallas totales: **30**.
+- [x] Mascota (`mascotHTML`) en `#todayStrip`, en “Hoy” de Mi plan y como avatar del compañero.
+- [x] Colores `pctLevel()` en barra/% de `#todayStrip`, resumen del plan, “Hoy” y semana.
+- [x] Fix de `topicOf`: la regex ahora es prefijo de palabra `\b(?:kw1|kw2…)` (antes el `\b` solo aplicaba al primer/último término). Etiquetadas: 89 → 105 preguntas.
+- [x] Voseo corregido en el compañero (“Tú tienes el control”).
+- [x] Verificado con Playwright (30 checks, 390 px, 0 errores de consola): modal, miniquiz de 9 (Endocrinología) 9/9 → medalla, intento fallido 0/12 sin medalla, Flash normal sin `cert`, Desmarcar conserva `certs`.
 
-## F. Guardar resultado (Flash)
+---
 
-**RN-15 · Imagen del resultado.** Botón **flotante superior** "Guardar resultado" en la pantalla de resultados. Genera y **descarga una imagen (PNG)** con:
-- Puntaje (X/N y %).
-- Exámenes incluidos (o "Todos").
-- Cantidad de preguntas.
-- Fecha/hora (opcional, recomendado).
-> Solo eso: no se guarda historial ni datos personales. La imagen se genera en el navegador (Canvas → `toDataURL('image/png')` → descarga).
+## Changelog
 
-## G. Persistencia y plataforma
+### v0.9 — 2026-11-30
+- **Fix de producción**: `b0409e9` dejó la app sin cargar (script anidado + CSS suelto + función duplicada). Restaurado desde `1ec6a7f`.
+- **Certificación por tema** (RN-30/31): modal al agregar una meta con tema del banco, botón “Certificar” en la meta, miniquiz (máx. 20, 72 s c/u), aprobación con 75 %, medalla “Médico [especialidad]”. Guardado en `serums_progress.certs`.
+- **Mascota** (RN-32): 😔 / 🙂 / 😄 / 🤩 (y 😌 en descanso) según el % del día; animación respeta `prefers-reduced-motion`.
+- **Colores de avance** (RN-33): rojo / naranja / verde / amarillo en barras y %.
+- `topicOf` con regex por prefijo de palabra (89 → 105 preguntas etiquetadas). Medallas totales: 30.
+- `docs/05` restaurado (había sido sobrescrito con `02`).
 
-**RN-16 · Persistencia Simulacro.** Marcas en `localStorage` (`serums_marks`); sobreviven recarga/cierre. "Desmarcar" borra solo el examen activo (o todas si está en "Todas").
+### v0.8 — 2026-11-30
+- **Meta en % del examen**: campos `#planGoalExam` (examen objetivo) + `#planGoal` (meta %) en Mi plan. La app divide el % en preguntas/día (`round(pct/100 × preguntas del examen / días de estudio del plan)`). El plan guarda `plan.goal = { exam, pct }` y el resumen lo muestra.
+- Verificado con Playwright: meta 30% de 2025-I → 100 preguntas → 1 pregunta/día sobre 26 días de estudio (mensual L–S).
 
-**RN-17 · Persistencia Flash.** Estado **efímero**: al recargar se pierde el examen en curso. (Sin historial por ahora.)
+### v0.7 — 2026-11-30
+- **Quiz por tema**: chips de temas por examen (`#flashTopicList`), selección filtra preguntas sorteadas, veredicto por tema al terminar ("No lo lograste: repasa el tema…").
+- Clasificación inicial por palabras clave (`TOPIC_KEYWORDS`); requiere revisión del usuario.
 
-**RN-18 · Sin login / sin backend.** Todo local. Único tráfico externo: el enlace a ChatGPT.
+### v0.6 — 2026-11-30
+- **Plan personalizado**: metas/tareas propias (tema, tipo, día, meta). Check diario.
+- Día completo = tareas + meta de preguntas. % de avance por día y global.
+- Racha de metas + medallas nuevas (meta-1, meta-10, tareas-3, tareas-7). Badges totales: 23.
+- Cuenta regresiva al examen (`plan.examDate`). Avance general en resumen.
+- Verificado: tareas agregar/toggle/streak, plan con examDate, crear plan (mensual L-S, 15/día).
 
-**RN-19 · Móvil y rápido.** Diseño mobile-first (~360–480 px), carga instantánea, sin dependencias externas que rompan el uso con doble clic.
+### v0.5 — 2026-11-30
+- **Sección Practicar** con dos modos: Libre (Simulacro) y Flash. Navegación de 3 secciones: **Practicar | Mi plan | Progreso**.
+- **Mi plan**: plan semanal (7), mensual (30) o anual (365); días L–V/L–S/todos; meta diaria; enfoque por examen; fecha de inicio. Desglose por días, vista de hoy, semana y próximos días; editar y borrar.
+- **Progreso**: preguntas, acierto, tiempo en la app, racha de actividad, racha/días de plan, simulacros, avance por examen y **medallas** (14 base + 5 por examen completo).
+- **Refuerzos tipo compañero**: mensajes positivos/negativos según avance, rachas y días perdidos.
+- **Persistencia**: `localStorage['serums_progress']` (separado de `serums_marks`). “Desmarcar” no toca progreso; “Reiniciar progreso” no toca marcas.
+- **Flash**: cada sesión terminada se registra (puntaje, tiempo, N) y da medallas. Botón **“Rendir simulacro de 100”** por examen.
+- Fix: `flashFinish()` deja `flash.phase = "done"` (evita el falso “Flash en curso”).
+- Verificado con Playwright: 500 tarjetas, plan, persistencia, Flash, medallas, Desmarcar, Reiniciar progreso, móvil 390 px, 0 errores de consola.
 
-**RN-20 · Idioma y tono.** Español, tuteo neutro peruano. Sin voseo en textos de la app.
+### v0.4 — 2026-11-30
+- **Arnés del proyecto**: `AGENTS.md` auto-cargado (reglas, invariantes, comandos y registro de decisiones).
+- 5 skills en `.opencode/skills/`: `serums-app`, `serums-datos`, `serums-verificar`, `serums-deploy`, `serums-arnes` (cada una con `SKILL.md` + `README.md`).
+- 4 comandos en `.opencode/commands/`: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `/serums-estado`.
+- Manual humano en `ARNES.md`; índice técnico en `.opencode/README.md`.
+- Corregido el idioma global: **tuteo neutro peruano**, sin voseo.
+- Verificado que OpenCode detecta las 5 skills en vivo.
 
-## H. Estudio guiado (Practicar, plan y progreso)
+### v0.2 — 2026-11-24
+- **+100 preguntas** oficiales: SERUMS 2024-II · Medicina I (con clave, 89 con explicación).
+- Banco total: **500** (2024-II-I, 2025-I, 2025-II, 2026-I, 2026-II).
+- Nueva herramienta `tools/sync_index.py` (re-embebe datos y regenera pestañas).
+- `tools/parse_examprazol.py` corregido y probado.
+- Registro anti-solape: 500 huellas, 0 duplicados.
+- App validada: 500 tarjetas, 6 pestañas, persistencia, Desmarcar.
+- Documentación completa creada (`docs/`).
+- `subir_serums_banco.ps1` corregido (esperaba archivos inexistentes).
 
-**RN-21 · Tres secciones.** La app se organiza en **Practicar | Mi plan | Progreso**. Todo el estudio vive en **Practicar**, que contiene **Libre** (el antiguo Modo Simulacro) y **Flash**.
+### v0.1 — 2026-11-20
+- App base con 400 preguntas (2025-I, 2025-II, 2026-I, 2026-II).
+- Flujo marcar → corregir al instante → botón IA.
+- Persistencia de marcas (`localStorage`) y "Desmarcar".
+- Validación con Playwright.
 
-**RN-22 · Plan de estudio.** El alumno define: horizonte (**semanal 7 / mensual 30 / anual 365 días**), días de estudio (L–V, L–S o todos), meta diaria de preguntas, enfoque (todos los exámenes o uno) y fecha de inicio. La app lo **desglosa por días** y muestra hoy, la semana y los próximos días.
-
-**RN-23 · Cumplimiento diario.** Una pregunta cuenta **una vez por día** para la meta (clave `examen:n`). Re-practicar la misma pregunta **otro día** vuelve a contar. Un día se cumple cuando las preguntas respondidas ese día **≥ meta**.
-
-**RN-24 · Progreso separado de marcas.** El progreso (tiempo en la app, rachas, plan, simulacros y medallas) se guarda en `localStorage['serums_progress']` y es **independiente** de `serums_marks`. **"Desmarcar"** borra solo marcas; **"Reiniciar progreso"** borra solo progreso. Ninguno toca al otro.
-
-**RN-25 · Refuerzos y medallas.** La app actúa como compañero: mensajes positivos/negativos según el avance, racha de actividad (días seguidos con ≥1 pregunta), racha de plan (días seguidos cumplidos) y **medallas** por hitos (primer paso, examen completo, coleccionista 500, rachas 3/7/30, plan 1/7/30, Flash 1/10, perfecto, precisión 80 %, tiempo 1 h/10 h).
-
-**RN-26 · Tiempo en la app.** Se mide con un tick de 10 s **solo con la pestaña visible**; se vuelca cada 30 s o al ocultar/cerrar la pestaña. No se mide tiempo en segundo plano.
-
-**RN-27 · Plan personalizado.** El alumno puede añadir **metas/tareas propias** (tema, tipo: Teoría / Práctica / Preguntas / Repaso, día y meta opcional) en **Mi plan**. El plan puede existir con solo tareas (meta diaria de preguntas = 0). Un día se considera **completo** si la meta de preguntas (si existe) y todas las tareas del día se cumplen. El avance diario se expresa en **%.** La app no inventa contenidos: las tareas son del alumno.
-
-**RN-28 · Quiz por tema.** El Flash puede sortear preguntas de un **tema** (por ejemplo “Endocrinología”) dentro de un examen. El veredicto por tema se da al terminar: si aprueba, premio; si no, reforzo para el tema. El etiquetado inicial es por clasificación de contenido (palabras clave); requiere revisión del usuario.
-
-**RN-29 · Meta en % del examen.** El alumno puede fijar una **meta porcentual (0–100 %)** sobre un **examen objetivo** en **Mi plan** (`plan.goal = { exam, pct }`). La app la **divide en preguntas/día**: `daily = round(pct / 100 × preguntas_totales_del_examen / días_de_estudio_del_plan)`. Preview y resumen muestran meta + daily derivado. Meta en 0 = solo metas/tareas (sin división). No se reescribe RN-08 (72 s/Flash).
-
-
-**RN-30 · Certificación por tema.** El alumno puede subir una meta/tema personalizada. Si el tema coincide con preguntas del banco, se leofferce la oportunidad de ganar una medalla certificando ese tema mediante un miniquiz máx. 20 preguntas. Si acierta todas (o al menos 15 de 20), se otorga la medalla "Médico [especialidad]" y se guarda en `localStorage['serums_marks']`. Si no acierta el mínimo, el intento cuenta como avance pero no otorga la medalla.
-
-**RN-31 · Miniquiz de certificación.** El miniquiz para certificar una medalla constará de máx. 20 preguntas al azar del tema correspondiente. Las preguntas pueden repetirse (no hay bloqueo de repetición). El tiempo por pregunta será de 72 s (RN-08). Al terminar, si el alumno acierta al menos 15 de 20, se otorga la medalla correspondiente y se muestra un mensaje de felicitación.
-
-**RN-32 · Mascota animada y estado de ánimo.** La pantalla principal mostrará un mascota cuyo estado cambia según el avance diario: 
-- 0-33%: mascota triste (orbesca, cabeza gacha)  
-- 34-66%: mascota neutral (mirada de lado, quieto)  
-- 67-100%: mascota feliz (salzona, vuela un poco)  
-- 100% día perfecto: mascota super (estrellas, confeti, saltos)  
-El cambio de estado ocurrirá al recargar/entrar al día siguiente o al completar el diario.
-
-**RN-33 · Porcentajes con colores dinámicos.** El dashboard mostrará el porcentaje de avance diario/semanal/mensual con colores codificados:
-- 0-33%: color rojo (#ff5f57) - bajo avance  
-- 34-66%: color naranja (#ffbd2e) - progresando  
-- 67-100%: color verde (#2ecc71) - buen avance  
-- 100%: color amarillo (#f1c40f) - excelente/día perfecto  
-Estos colores aplicarán al texto del porcentaje y al indicador visual en la barra de progreso.
-
-## Resumen de cambios a implementar (para trazabilidad)
-
-| ID | Cambio | Prioridad |
-|---|---|---|
-| RN-11 | Arreglar texto del deep-link (incluir opción marcada) | Alta (T-01) |
-| RN-05/06/07 | Modo Flash (selección + flujo) | Alta (T-02…T-05) |
-| RN-08/09 | Timer + puntaje | Alta (T-03) |
-| RN-12 | Pantalla de resultados separada | Alta (T-06) |
-| RN-15 | Guardar resultado como imagen | Media (T-07) |
-| RN-21…RN-27 | Practicar + plan + progreso + medallas + metas | Alta (T-11…T-12) ✅ |
-| RN-28 | Quiz por tema | Alta (T-13) ✅ |
-| RN-29 | Meta en % del examen (división en preguntas/día) | Alta (T-14) ✅ |
+### v0.3 — (en curso)
+- ✅ **T-01:** fix del deep-link IA — ahora incluye el texto de la opción marcada (RN-13). Verificado en navegador.
+- ✅ **T-02:** selector de modo `Simulacro | Flash` + esqueleto del Modo Flash. Simulacro intacto (500 tarjetas). Verificado en navegador.
+- ⏳ Pendiente: Modo Flash completo (T-03…T-08).

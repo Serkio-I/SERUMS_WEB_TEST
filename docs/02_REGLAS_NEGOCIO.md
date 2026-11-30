@@ -102,23 +102,24 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 **RN-29 · Meta en % del examen.** El alumno puede fijar una **meta porcentual (0–100 %)** sobre un **examen objetivo** en **Mi plan** (`plan.goal = { exam, pct }`). La app la **divide en preguntas/día**: `daily = round(pct / 100 × preguntas_totales_del_examen / días_de_estudio_del_plan)`. Preview y resumen muestran meta + daily derivado. Meta en 0 = solo metas/tareas (sin división). No se reescribe RN-08 (72 s/Flash).
 
 
-**RN-30 · Certificación por tema.** El alumno puede subir una meta/tema personalizada. Si el tema coincide con preguntas del banco, se leofferce la oportunidad de ganar una medalla certificando ese tema mediante un miniquiz máx. 20 preguntas. Si acierta todas (o al menos 15 de 20), se otorga la medalla "Médico [especialidad]" y se guarda en `localStorage['serums_marks']`. Si no acierta el mínimo, el intento cuenta como avance pero no otorga la medalla.
+**RN-30 · Certificación por tema.** Cuando el alumno agrega una meta en **Mi plan** cuyo título coincide con un tema del banco (`TOPIC_KEYWORDS`, o el nombre del tema), la app le **ofrece** certificarlo (modal “Ahora no” / “Sí, quiero la medalla”). La meta también muestra el botón **🏅 Certificar** para hacerlo después. Un tema es **certificable** si el banco tiene **≥ 5 preguntas** de ese tema. Si aprueba el miniquiz (RN-31) gana la medalla **“Médico [especialidad]”** (p. ej. “Médico Endocrinólogo”). Se guarda en `localStorage['serums_progress'].certs[tema] = { attempts, bestOk, bestN, earnedAt }` — **nunca** en `serums_marks` (RN-24). Si no llega al mínimo, el intento se registra (`attempts`) pero no da medalla. ✅
 
-**RN-31 · Miniquiz de certificación.** El miniquiz para certificar una medalla constará de máx. 20 preguntas al azar del tema correspondiente. Las preguntas pueden repetirse (no hay bloqueo de repetición). El tiempo por pregunta será de 72 s (RN-08). Al terminar, si el alumno acierta al menos 15 de 20, se otorga la medalla correspondiente y se muestra un mensaje de felicitación.
+**RN-31 · Miniquiz de certificación.** Es un Flash con **n = min(20, preguntas del tema)** preguntas al azar del tema, de **todos** los exámenes, con **72 s por pregunta** (RN-08) y el mismo flujo y resultados del Flash. Se **aprueba** con `aciertos ≥ ceil(0,75 × n)` (15 de 20; 7 de 9; 4 de 5). Al terminar, `#flashTopicNote` dice si ganó la medalla o cuántos aciertos le faltaron. Se puede repetir cuantas veces quiera. ✅
 
-**RN-32 · Mascota animada y estado de ánimo.** La pantalla principal mostrará un mascota cuyo estado cambia según el avance diario: 
-- 0-33%: mascota triste (orbesca, cabeza gacha)  
-- 34-66%: mascota neutral (mirada de lado, quieto)  
-- 67-100%: mascota feliz (salzona, vuela un poco)  
-- 100% día perfecto: mascota super (estrellas, confeti, saltos)  
-El cambio de estado ocurrirá al recargar/entrar al día siguiente o al completar el diario.
+**RN-32 · Mascota según el avance del día.** En **Practicar** (franja de hoy), en **Mi plan** (“Hoy”) y como avatar del compañero en **Progreso**, una mascota refleja el % del día (`dayProgress`):
+- 0–33 %: 😔 triste (inclinada, apagada).
+- 34–66 %: 🙂 neutral (quieta, de lado).
+- 67–99 %: 😄 feliz (salta suave).
+- Día completo (`dayComplete`): 🤩 súper (salta + ✨).
+- Sin meta ni tareas hoy: 😌 descanso.
+Se recalcula en cada repintado (al responder, marcar una meta o cambiar de vista). La animación se desactiva con `prefers-reduced-motion`. ✅
 
-**RN-33 · Porcentajes con colores dinámicos.** El dashboard mostrará el porcentaje de avance diario/semanal/mensual con colores codificados:
-- 0-33%: color rojo (#ff5f57) - bajo avance  
-- 34-66%: color naranja (#ffbd2e) - progresando  
-- 67-100%: color verde (#2ecc71) - buen avance  
-- 100%: color amarillo (#f1c40f) - excelente/día perfecto  
-Estos colores aplicarán al texto del porcentaje y al indicador visual en la barra de progreso.
+**RN-33 · Colores por % de avance.** Barras y porcentajes de avance (franja de hoy, “Hoy” y resumen general de Mi plan, semana) usan:
+- 0–33 %: rojo `#ff5f57`.
+- 34–66 %: naranja `#ffbd2e`.
+- 67–99 %: verde `#2ecc71`.
+- 100 %: amarillo `#f1c40f`.
+Las **barras** usan el color exacto; el **texto del %** usa un tono más oscuro de la misma familia (`#c62828`, `#a05a00`, `#1e8449`, `#9a7400`) para que se lea sobre fondo claro. Función: `pctLevel(pct)`. ✅
 
 ## Resumen de cambios a implementar (para trazabilidad)
 
@@ -132,3 +133,4 @@ Estos colores aplicarán al texto del porcentaje y al indicador visual en la bar
 | RN-21…RN-27 | Practicar + plan + progreso + medallas + metas | Alta (T-11…T-12) ✅ |
 | RN-28 | Quiz por tema | Alta (T-13) ✅ |
 | RN-29 | Meta en % del examen (división en preguntas/día) | Alta (T-14) ✅ |
+| RN-30…RN-33 | Certificación por tema, mascota y colores de avance | Media (T-15) ✅ |
