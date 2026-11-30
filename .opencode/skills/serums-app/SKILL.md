@@ -59,7 +59,8 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - `trackAnswer(exam, n, ok)` → suma 1 pregunta/día (`keys` evita doble conteo el mismo día), reevalúa medallas.
 - `recordFlashSession(ok, n, exams, ms)` → guarda sesión Flash.
 - `marksStats()` / `totalsFromDaily(p)` → conteos para progreso y avance por examen.
-- `buildPlanDays(start, scope, daysPerWeek, daily, focus)` → días de estudio según horizonte y días permitidos.
+- `buildPlanDays(start, scope, daysPerWeek, daily, focus)`
+- Meta en % (RN-29): `initPlanForm()` bindea `#planGoalExam` + `#planGoal`; `planPreview()` deriva `daily` de `goal.pct`; `createPlan()` guarda `plan.goal = { exam, pct }`. → días de estudio según horizonte y días permitidos.
 - `planDay()`, `planDayDone()`, `planDaysDone()`, `planMissed()`, `planStreak()`, `activityStreak()`.
 - `evaluateBadges(silent)` → 14 medallas base + 1 por examen completo; `showToast()`.
 - `flushTime()` + `startTimeTracker()` → tiempo solo con pestaña visible (tick 10 s, vuelca cada 30 s).
@@ -88,6 +89,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 | Horas/días del plan | `planHorizon()`, `planAllowed()`, `buildPlanDays()` (RN-22) |
 | Medallas | `baseBadges()` / `examBadges()` (RN-25) |
 | Reglas del conteo diario | `trackAnswer()` (RN-23) |
+| Meta en % del plan | `#planGoal` + `#planGoalExam` en `#viewPlan` (RN-29) |
 | Medición de tiempo | `startTimeTracker()` / `flushTime()` (RN-26) |
 
 ## Reglas de edición (obligatorias)
@@ -127,6 +129,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - [ ] Plan: crear (semanal/mensual/anual) → hoy/semana/próximos; recargar → persiste.
 - [ ] Tareas: agregar → toggle → racha; borrar.
 - [ ] Cuenta regresiva: plan con examDate → se muestra.
+- [ ] Plan con meta % (RN-29): preview muestra meta y daily derivado; crear guarda `plan.goal`.
 - [ ] Progreso: medallas, avance por examen y "Rendir simulacro de 100".
 - [ ] "Reiniciar progreso" borra progreso y **no** las marcas.
 - [ ] Sin errores en consola.

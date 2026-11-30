@@ -113,5 +113,6 @@ Solo si corresponde: abrir la URL de Pages y forzar recarga (Ctrl+F5). Debe most
 - [ ] Checklist de navegador completo (incluye nav/plan/progreso).
 - [ ] `serums_marks` y `serums_progress` se borran por separado.
 - [ ] Quiz por tema probado (chips → tema → inicio → veredicto).
+- [ ] Plan con meta % (RN-29): preview muestra meta y daily derivado; crear plan guarda `plan.goal`.
 - [ ] Servidor cerrado y temporales propios borrados.
 - [ ] Si cambió el comportamiento: actualiza `docs/05_TAREAS_Y_CHANGELOG.md` y `NOTES.md`.

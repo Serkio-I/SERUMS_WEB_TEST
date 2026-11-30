@@ -37,7 +37,13 @@ Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`
 - Veredicto por tema al terminar: “Aprobaste el tema” o “No lo lograste: repasa el tema…”.
 - Etiquetado inicial por palabras clave (`TOPIC_KEYWORDS`); requiere revisión del usuario.
 
-## Estado actual (2026-11-24)
+## Meta en % del examen (T-14, 2026-11-30)
+
+- Plan acepta meta porcentual (0–100 %) sobre examen objetivo (`plan.goal = { exam, pct }`).
+- La app divide: `daily = round(pct/100 × preguntas_totales_del_examen / días_de_estudio_del_plan)`.
+- Preview + resumen muestran meta y daily derivado.
+
+## Estado actual (2026-11-30)
 
 - **500 preguntas** integradas y verificadas en `index.html`.
   - 2024-II · Medicina I: 100 (NUEVO — oficial, clave MINSA)

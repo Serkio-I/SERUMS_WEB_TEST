@@ -95,6 +95,7 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-11-30 | “Desmarcar” nunca borra preguntas ni progreso; “Reiniciar progreso” nunca borra marcas | `index.html`, RN-24 |
 | 2026-11-30 | El plan debe ser **personalizado** (temas/metas propias, % avance, rachas, cuenta regresiva), no solo preguntas | `index.html`, RN-27, T-12 |
 | 2026-11-30 | El quiz debe ser **por tema** (etiquetar preguntas → reforzo por tema) | `index.html`, RN-28, T-13 |
+| 2026-11-30 | Las **metas de estudio se fijan en % del examen** (0–100) y la app las **divide en preguntas/día** (`round(pct/100 × preguntas del examen / días del plan)`); el plan guarda `plan.goal = { exam, pct }` | `index.html`, RN-29, T-14 |
 
 ## 9. Cómo actualizar este arnés
 

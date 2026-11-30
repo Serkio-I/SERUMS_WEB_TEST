@@ -327,6 +327,16 @@
           </div>
           <div class="form-row">
             <div class="field">
+              <label for="planGoalExam">Examen objetivo</label>
+              <select id="planGoalExam"></select>
+            </div>
+            <div class="field">
+              <label for="planGoal">Meta (%)</label>
+              <input type="number" id="planGoal" min="0" max="100" value="0" inputmode="decimal">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
               <label for="planFocus">Enfoque</label>
               <select id="planFocus"></select>
             </div>
@@ -1534,7 +1544,16 @@
       if (start && !start.value) start.value = todayISO();
       const taskDate = document.getElementById("taskDate");
       if (taskDate && !taskDate.value) taskDate.value = todayISO();
-      ["planScope", "planDays", "planDaily", "planFocus", "planStart", "planExamDate"].forEach(function (id) {
+      const goalExam = document.getElementById("planGoalExam");
+      if (goalExam && goalExam.options.length <= 1) {
+        Object.keys(EXAMES).forEach(function (e) {
+          const o = document.createElement("option");
+          o.value = e;
+          o.textContent = EXAM_LABELS[e] ? EXAM_LABELS[e].label : e;
+          goalExam.appendChild(o);
+        });
+      }
+      ["planScope", "planDays", "planDaily", "planFocus", "planStart", "planExamDate", "planGoalExam", "planGoal"].forEach(function (id) {
         const el = document.getElementById(id);
         if (el) { el.addEventListener("input", planPreview); el.addEventListener("change", planPreview); }
       });
@@ -1547,10 +1566,15 @@
       const daily = Math.max(0, parseInt((document.getElementById("planDaily") || {}).value || "0", 10) || 0);
       const start = (document.getElementById("planStart") || {}).value || todayISO();
       const examDate = (document.getElementById("planExamDate") || {}).value || "";
-      const days = buildPlanDays(start, scope, dpw, daily, "todas");
+      const goalPct = Math.max(0, Math.min(100, parseFloat((document.getElementById("planGoal") || {}).value) || 0));
+      const goalExam = (document.getElementById("planGoalExam") || {}).value || "";
+      const derivedDaily = (goalPct > 0 && goalExam) ? Math.max(0, Math.round(((goalPct / 100) * ((EXAMES[goalExam] || []).length || 0)) / Math.max(1, buildPlanDays(start, scope, dpw, 0, "todas").length))) : null;
+      const effDaily = derivedDaily === null ? daily : derivedDaily;
+      const days = buildPlanDays(start, scope, dpw, effDaily, "todas");
       const total = days.reduce(function (a, b) { return a + b.target; }, 0);
-      let txt = "<b>" + days.length + " días de estudio</b> · " + total + " preguntas en total · " + daily + " por día.";
-      if (daily === 0) txt = "<b>" + days.length + " días de estudio</b> · solo metas personales (0 preguntas).";
+      let txt = "<b>" + days.length + " días de estudio</b> · " + total + " preguntas en total · " + effDaily + " por día.";
+      if (effDaily === 0) txt = "<b>" + days.length + " días de estudio</b> · solo metas personales (0 preguntas).";
+      if (goalPct > 0 && goalExam) txt += " · meta: <b>" + goalPct + "%</b> de " + (EXAM_LABELS[goalExam] ? EXAM_LABELS[goalExam].label : goalExam) + " → <b>" + effDaily + " por día</b>.";
       if (examDate) {
         const diff = Math.round((parseISO(examDate) - parseISO(todayISO())) / 86400000);
         txt += diff >= 0 ? " · examen en " + diff + " días." : " · la fecha del examen ya pasó.";
@@ -1568,20 +1592,25 @@
       set("planFocus", plan.focus);
       set("planStart", plan.start);
       set("planExamDate", plan.examDate || "");
+      set("planGoalExam", (plan.goal && plan.goal.exam) || Object.keys(EXAMES)[0]);
+      set("planGoal", String((plan.goal && plan.goal.pct) || 0));
       planPreview();
     }
 
     function createPlan() {
       const scope = document.getElementById("planScope").value;
       const dpw = parseInt(document.getElementById("planDays").value, 10);
-      const daily = Math.max(0, parseInt(document.getElementById("planDaily").value, 10) || 0);
+      const dailyInput = Math.max(0, parseInt(document.getElementById("planDaily").value, 10) || 0);
       const focus = document.getElementById("planFocus").value;
       const start = document.getElementById("planStart").value || todayISO();
       const examDate = (document.getElementById("planExamDate") || {}).value || "";
+      const goalPct = Math.max(0, Math.min(100, parseFloat(document.getElementById("planGoal").value) || 0));
+      const goalExam = (document.getElementById("planGoalExam") || {}).value || "";
       const p = loadProgress();
       if (p.plan && !confirm("Ya tienes un plan. ¿Reemplazarlo?")) return;
+      const daily = (goalPct > 0 && goalExam) ? Math.max(0, Math.round(((goalPct / 100) * ((EXAMES[goalExam] || []).length || 0)) / Math.max(1, buildPlanDays(start, scope, dpw, 0, "todas").length))) : dailyInput;
       const days = buildPlanDays(start, scope, dpw, daily, focus);
-      p.plan = { scope: scope, start: start, horizon: planHorizon(scope), daysPerWeek: dpw, daily: daily, focus: focus, examDate: examDate, days: days, createdAt: Date.now() };
+      p.plan = { scope: scope, start: start, horizon: planHorizon(scope), daysPerWeek: dpw, daily: daily, focus: focus, examDate: examDate, goal: (goalPct > 0 && goalExam) ? { exam: goalExam, pct: goalPct } : null, days: days, createdAt: Date.now() };
       saveProgress(p);
       renderPlan();
       renderTasks();
@@ -1732,11 +1761,13 @@
 
       const summary = document.getElementById("planSummary");
       if (summary) {
+        const goal = plan.goal || null;
+        const goalLine = (goal && goal.pct) ? ' · meta: <b>' + goal.pct + '%</b> de ' + (EXAM_LABELS[goal.exam] ? EXAM_LABELS[goal.exam].label : goal.exam) + ' → <b>' + plan.daily + ' preguntas/día</b>' : "";
         summary.innerHTML =
           '<div class="muted">Plan ' + plan.scope + ' · ' + focusLabel + '</div>' +
           '<div class="progress"><i style="width:' + ov.pct + '%"></i></div>' +
           '<div class="muted">Avance general: <b>' + ov.pct + '%</b> · ' + ov.qDone + '/' + ov.qTotal + ' preguntas · ' + ov.tDone + '/' + ov.tTotal + ' metas</div>' +
-          '<div class="muted">' + done + ' de ' + total + ' días cumplidos · ' + plan.daily + ' preguntas/día</div>';
+          '<div class="muted">' + done + ' de ' + total + ' días cumplidos · ' + plan.daily + ' preguntas/día' + goalLine + '</div>';
       }
 
       const todayHost = document.getElementById("planToday");

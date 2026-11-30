@@ -117,9 +117,22 @@
 - [x] Veredicto: “Tema: X · 1/4 correctas (25%)…” con reforzo.
 - [x] Validado: tema “Endocrinología” de 2024-II-I → 4 preguntas, quiz OK.
 
+### T-14 · Meta en % del examen — **✅ HECHO 2026-11-30**
+**Qué:** el plan acepta **meta porcentual (0–100 %)** sobre un **examen objetivo** y la **divide en preguntas/día**.
+**Aceptación:**
+- [x] Campos `#planGoalExam` (examen objetivo) + `#planGoal` (meta %) en el formulario del plan.
+- [x] Preview calcula `daily = round(pct/100 × preguntas_totales_del_examen / días_de_estudio)` y muestra “meta: X% de … → Y por día”.
+- [x] `createPlan` guarda `plan.goal = { exam, pct }` y usa el daily derivado.
+- [x] Resumen del plan muestra meta + daily.
+- [x] Verificado con Playwright (meta 30% de 2025-I → 100 preguntas → 1/día sobre 26 días de estudio).
+
 ---
 
 ## Changelog
+
+### v0.8 — 2026-11-30
+- **Meta en % del examen**: campos `#planGoalExam` (examen objetivo) + `#planGoal` (meta %) en Mi plan. La app divide el % en preguntas/día (`round(pct/100 × preguntas del examen / días de estudio del plan)`). El plan guarda `plan.goal = { exam, pct }` y el resumen lo muestra.
+- Verificado con Playwright: meta 30% de 2025-I → 100 preguntas → 1 pregunta/día sobre 26 días de estudio (mensual L–S).
 
 ### v0.7 — 2026-11-30
 - **Quiz por tema**: chips de temas por examen (`#flashTopicList`), selección filtra preguntas sorteadas, veredicto por tema al terminar ("No lo lograste: repasa el tema…").

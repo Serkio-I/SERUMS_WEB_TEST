@@ -99,6 +99,8 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 
 **RN-28 · Quiz por tema.** El Flash puede sortear preguntas de un **tema** (por ejemplo “Endocrinología”) dentro de un examen. El veredicto por tema se da al terminar: si aprueba, premio; si no, reforzo para el tema. El etiquetado inicial es por clasificación de contenido (palabras clave); requiere revisión del usuario.
 
+**RN-29 · Meta en % del examen.** El alumno puede fijar una **meta porcentual (0–100 %)** sobre un **examen objetivo** en **Mi plan** (`plan.goal = { exam, pct }`). La app la **divide en preguntas/día**: `daily = round(pct / 100 × preguntas_totales_del_examen / días_de_estudio_del_plan)`. Preview y resumen muestran meta + daily derivado. Meta en 0 = solo metas/tareas (sin división). No se reescribe RN-08 (72 s/Flash).
+
 ## Resumen de cambios a implementar (para trazabilidad)
 
 | ID | Cambio | Prioridad |
@@ -110,3 +112,4 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 | RN-15 | Guardar resultado como imagen | Media (T-07) |
 | RN-21…RN-27 | Practicar + plan + progreso + medallas + metas | Alta (T-11…T-12) ✅ |
 | RN-28 | Quiz por tema | Alta (T-13) ✅ |
+| RN-29 | Meta en % del examen (división en preguntas/día) | Alta (T-14) ✅ |
