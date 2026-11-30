@@ -77,7 +77,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - `certBadges()` → 1 medalla `cert-<tema>` por tema certificable (entra en `allBadges()`).
 - `addTask()` ofrece el modal; `taskRowHTML()` pinta `[data-cert]` o “Certificado”. Clic en `[data-cert]` → listener en `document` (fase de captura) dentro de `bindPlan()`.
 - `pctLevel(pct)` → `lvl-low|lvl-mid|lvl-high|lvl-max`; `progressBarHTML(pct, style)`; clase `.pct` para el texto.
-- `MOODS`, `moodFor(p)`, `mascotHTML(p)` → mascota en `#todayStrip`, “Hoy” de Mi plan y `#companionAvatar`.
+- `MOODS`, `moodFor(p)`, `mascotSVG(mood)` (dibujo de **Doki** en SVG inline, viewBox 64×64), `svgStar()`, `mascotHTML(p, size)` (`size = "sm"` para 28 px) → mascota en `#todayStrip`, “Hoy” de Mi plan y `#companionAvatar` (64 px).
 
 ### Tareas y metas (plan personalizado)
 - `taskId()`, `tasksFor(p, date)`, `tasksDoneCount(p)`, `taskDayDone(p, date)`, `taskStreak(p)`, `dayComplete(p, date)`, `dayProgress(p, date)`, `overallProgress(p)`, `examCountdown(p)`.

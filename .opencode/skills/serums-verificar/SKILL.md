@@ -18,8 +18,8 @@ El JS está dentro de `index.html`. Extráelo y valídalo:
 
 ```powershell
 cd C:\Users\sambrosio_hnc\MOCKUP
-python -c "h=open('index.html',encoding='utf-8').read(); i=h.index('<script>')+8; j=h.index('</script>'); open(r'C:\Users\sambrosio_hnc\AppData\Local\Temp\opencode\check.js','w',encoding='utf-8').write(h[i:j])"
-node --check C:\Users\sambrosio_hnc\AppData\Local\Temp\opencode\check.js
+python -c "h=open('index.html',encoding='utf-8').read(); i=h.index('<script>')+8; j=h.index('</script>'); open(r'_tmp\check.js','w',encoding='utf-8').write(h[i:j])"
+node --check _tmp\check.js
 ```
 
 Si `node --check` no imprime nada, está OK.
@@ -96,6 +96,19 @@ python -m http.server 8765 --bind 127.0.0.1
 
 ### Con Playwright
 
+Scripts listos en `_tmp/pruebas/` (carpeta ignorada por git):
+
+- `e2e.js` → 30 checks locales (banco, marcas, certificación, mascota, colores, Desmarcar). Requiere el servidor en 8765.
+- `preview.js` → captura de las 5 caras de Doki en `$env:SHOT`.
+- `live.js` → espera a que GitHub Pages publique la versión nueva y la valida.
+
+```powershell
+$env:PW_PATH = "<ruta a node_modules\playwright en npm-cache\_npx>"
+$env:PW_EXE  = "<ruta a chrome-headless-shell.exe en ms-playwright>"
+$env:SHOT    = "_tmp\shot.png"
+node _tmp\pruebas\e2e.js
+```
+
 - Navegar a `http://127.0.0.1:8765/index.html`.
 - Contar `.q-card` (500 en "Todas").
 - Clic en `.q-card:first-child .opt:first-child`; verificar `.result` visible y `.deep-btn` visible.
@@ -118,7 +131,7 @@ Solo si corresponde: abrir la URL de Pages y forzar recarga (Ctrl+F5). Debe most
 - El chip "Todas" es `data-exam="todas"` (con a).
 - Un falso negativo típico: contar `.chip` en vez de `.q-card`.
 - El servidor de prueba hay que cerrarlo al terminar (mata el proceso).
-- No dejes archivos temporales en `Temp/opencode` de otras sesiones.
+- **Todo temporal del proyecto va en `_tmp/` dentro de la carpeta** (pruebas, capturas, respaldos, JS extraído). Nunca en `%TEMP%` ni fuera del proyecto (pedido del usuario, 2026-11-30).
 
 ## Al cerrar
 

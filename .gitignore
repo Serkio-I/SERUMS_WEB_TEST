@@ -12,3 +12,6 @@ tools/_gen_*.json
 # PDFs oficiales pesados (re-descargables) y texto intermedio extraído
 normas/*.pdf
 normas/*.txt
+
+# Temporales del proyecto (pruebas, capturas, respaldos): siempre dentro de la carpeta, nunca fuera
+_tmp/
