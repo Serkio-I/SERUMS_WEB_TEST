@@ -724,6 +724,51 @@
         if (re.test(stem)) return k.tema;
       }
       return "General";
+    function topicOf(exam, q) {
+      const stem = String((q && q.stem) || "");
+      for (let i = 0; i < TOPIC_KEYWORDS.length; i++) {
+        const k = TOPIC_KEYWORDS[i];
+        const re = new RegExp("\\b" + k.kw.join("|") + "\\b", "i");
+        if (re.test(stem)) return k.tema;
+      }
+      return "General";
+    }
+
+    function obtenerTemaDesdeStem(temaBusqueda) {
+      const regexMap = {
+        recepcion: /recepc/i,
+        material: /material/i,
+        salud: /salud/i,
+        farmacia: /farmacia/i,
+        pediatr: /pediatr|neonatal|infantil/i,
+        cardiolog: /cardio/i,
+        endocrin: /endocrin|tiroid|diabet/i,
+        inmun: /inmun|alerg/i,
+        epi: /epi|epidem|vacun/i
+      };
+      for (const [key, re] of Object.entries(regexMap)) {
+        if (re.test(temaBusqueda)) return key;
+      }
+      return null;
+    }
+
+    function temaExisteEnBanco(temaBusqueda) {
+      const temaNormalizado = temaBusqueda.toLowerCase();
+      const temaCatalogado = obtenerTemaDesdeStem(temaNormalizado);
+      if (temaCatalogado) return temaCatalogado;
+      const palabras = temaNormalizado.split(/\s+/);
+      for (const [exam, preguntas] of Object.entries(EXAMES)) {
+        for (const q of preguntas) {
+          const stemLower = (q.stem || "").toLowerCase();
+          for (const p of palabras) {
+            if (stemLower.includes(p)) return true;
+          }
+        }
+      }
+      return false;
+    }
+
+
     }
     function topicGroups() {
       const res = {};
@@ -2047,6 +2092,262 @@
     }
 
     window.addEventListener("load", function () { initApp(); });
-  </script>
+  
+
+// ===== Sistema de medallas por tema certificado =====
+// Cuando el usuario sube una meta con tema, verificamos si existe en el banco
+
+function verificarTemaMeta(temaTexto) {
+  if (!temaTexto || temaTexto.trim().length < 3) return false;
+  return temaExisteEnBanco(temaTexto);
+}
+
+function mostrarAvisoMedalla(temaTexto) {
+  const temaCatalogado = obtenerTemaDesdeStem(temaTexto.toLowerCase());
+  if (!temaCatalogado) return;
+
+  // Mapeo de temas a medallas provisionales
+  const medallaMap = {
+    recepcion: "Médico Recepción",
+    material: "Médico de Materias",
+    salud: "Médico de Salud",
+    farmacia: "Médico Farmacéutico",
+    pediatr: "Médico Pediátrico",
+    cardiolog: "Médico Cardiólogo",
+    endocrin: "Médico Endocrinólogo",
+    inmun: "Médico Inmunólogo",
+    epi: "Médico Epidemiólogo"
+  };
+
+  const nombreMedalla = medallaMap[temaCatalogado] || "Médico Especial";
+  const iconMap = {
+    recepcion: "🏥",
+    material: "💊",
+    salud: "💉",
+    farmacia: "💊",
+    pediatr: "👶",
+    cardiolog: "❤️",
+    endocrin: "🔬",
+    inmun: "🛡️",
+    epi: "📊"
+  };
+
+  // Crear modal
+  const modal = document.createElement("div");
+  modal.className = "modal-medalla";
+  modal.innerHTML = `
+    <div class="modal-contenido">
+      <h3>¡Te gustaría certificar este tema?</h3>
+      <p>El banco SERUMS tiene preguntas sobre <strong>${temaTexto}</strong>.</p>
+      <p>Si aciertas todas en el miniquiz de 20 preguntas, ganarás la medalla: <strong>${nombreMedalla}</strong> ${iconMap[temaCatalogado] || ""}</p>
+      <div class="modal-botones">
+        <button id="btn-si-medalla" class="btn-primary">Sí, quiero la medalla</button>
+        <button id="btn-no-medalla" class="btn-ghost">No, solo por hoy</button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+  modal.style.display = "block";
+
+  // Eventos
+  document.getElementById("btn-si-medalla").onclick = function() {
+    lanzarMiniQuizMedalla(temaCatalogado, nombreMedalla);
+    modal.style.display = "none";
+    document.body.removeChild(modal);
+  };
+  document.getElementById("btn-no-medalla").onclick = function() {
+    modal.style.display = "none";
+    document.body.removeChild(modal);
+  };
+}
+
+function lanzarMiniQuizMedalla(temaCatalogado, nombreMedalla) {
+  // Obtener preguntas de ese tema del banco
+  const preguntasTema = [];
+  for (const [exam, preguntas] of Object.entries(EXAMES)) {
+    for (const q of preguntas) {
+      if (topicOf(exam, q) === temaCatalogado) {
+        preguntasTema.push(q);
+        if (preguntasTema.length >= 20) break;
+      }
+      if (preguntasTema.length >= 20) break;
+    }
+  }
+
+  if (preguntasTema.length === 0) {
+    showToast("No hay preguntas disponibles para este tema en el banco.", "warn");
+    return;
+  }
+
+  // Configurar Flash con max 20 preguntas
+  flash.n = Math.min(20, preguntasTema.length);
+  flash.items = [];
+  flash.exams = [temaCatalogado]; // Simulamos un solo examen
+  flash.topic = temaCatalogado;
+  flash.phase = "config";
+  flash.topic = temaCatalogado;
+
+  // Llenar items con preguntas del tema
+  flash.items = preguntasTema.slice(0, flash.n);
+
+  // Reiniciar y arrancar
+  flash.idx = 0;
+  flash.picked = null;
+  flash.marks = {};
+  flash.status = "running";
+  flash.finished = false;
+  flashStart();
+
+  // Guardar en progress que ya empezó el miniquiz
+  const p = loadProgress();
+  p.tareas = p.tareas || [];
+  p.tareas.push({
+    id: "medalla-" + temaCatalogado + "-" + Date.now(),
+    tema: temaCatalogado,
+    tipo: "medalla",
+    dia: todayISO(),
+    amount: flash.n,
+    done: false
+  });
+  saveProgress(p);
+
+  showToast("Miniquiz de 20 preguntas iniciado para certificar la medalla.", "info");
+}
+
+// Override flashFinish para verificar si se ganó la medalla
+const flashFinishOrig = flashFinish;
+flashFinish = function() {
+  const okP = flash.ok;
+  const nP = flash.items ? flash.items.length : 0;
+  const todoOk = okP === nP;
+
+  // Si acertó TODO y son 20 preguntas, otorgar medalla
+  if (todoOk && nP >= 15) { // Mínimo 15 de 20 para considerar "todo"
+    const p = loadProgress();
+    const medallaId = "medalla-" + flash.topic;
+    if (!p.badges || !p.badges[medallaId]) {
+      p.badges = p.badges || {};
+      p.badges[medallaId] = {
+        id: medallaId,
+        name: "Médico " + (flash.topic === "endocrin" ? "Endocrinólogo" : 
+          flash.topic === "recepcion" ? "de Recepción" :
+          flash.topic === "material" ? "de Materiales" :
+          flash.topic === "salud" ? "de Salud" :
+          flash.topic === "pediatr" ? "Pediátrico" :
+          flash.topic === "cardio" ? "Cardiólogo" :
+          flash.topic === "inmun" ? "Inmunólogo" : "Especial") + " 🎉",
+        date: todayISO(),
+        earned: true
+      };
+      saveProgress(p);
+      evaluateBadges(true);
+      showToast("¡Ganaste la medalla: " + p.badges[medallaId].name + "! 🎉", "gold");
+    }
+  }
+
+  // Lógica original de flashFinish
+  flashFinishOrig();
+}
+
+// Estilos para el modal
+const style = document.createElement("style");
+style.textContent = `
+  .modal-medalla {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: none; align-items: center; justify-content: center;
+    z-index: 9999;
+  }
+  .modal-contenido {
+    background: white; padding: 2rem; border-radius: 1rem; 
+    text-align: center; max-width: 400px; width: 90%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .modal-botones {
+    margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;
+  }
+  .btn-primary { background: #c49c63; color: white; border: none; padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer; }
+  .btn-ghost { background: transparent; color: #6b5329; border: 1px solid #e8d8c8; padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer; }
+`;
+document.head.appendChild(style);
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // Actualizar colores de progreso diario al cargar
+  const porcentajeElements = document.querySelectorAll(".daily-progreso-texto");
+  porcentajeElements.forEach(el => {
+    const padre = el.closest(".card") || el.parentElement;
+    if (!padre) return;
+    const texto = el.textContent || el.innerText;
+    const match = texto.match(/(\d+)%/);
+    if (!match) return;
+    const pct = parseInt(match[1]);
+    let cls = "daily-bajo";
+    if (pct >= 67) cls = "daily-alto";
+    else if (pct >= 34) cls = "daily-mediano";
+    else if (pct >= 1) cls = "daily-bajo";
+    el.classList.add(cls);
+  });
+
+  // Animar mascota según racha
+  const rachaElements = document.querySelectorAll(".rachas-count");
+  rachaElements.forEach(el => {
+    const padre = el.closest(".card");
+    if (!padre) return;
+    const match = el.textContent.match(/rachas? de ([\d]+)/);
+    if (!match) return;
+    const total = parseInt(match[1]);
+    const mascota = padre.querySelector(".mascota-contenedor .mascota");
+    if (!mascota) return;
+    if (total >= 30) mascota.classList.add("super");
+    else if (total >= 7) mascota.classList.add("feliz");
+    else if (total >= 3) mascota.classList.add("triste");
+  });
+});
+</script>
+
+
+
+/* Colores dinámicos por porcentaje diario */
+.daily-progreso-texto {
+  transition: color 0.3s;
+}
+.daily-bajo { color: #ff5f57; }    /* Rojo - bajo */
+.daily-mediano { color: #ffbd2e; } /* Naranja - mediano */
+.daily-alto { color: #2ecc71; }    /* Verde - alto */
+.daily-excelente { color: #f1c40f; } /* Amarillo - excelente */
+
+/* Mascota animada */
+.mascota-contenedor {
+  width: 60px; height: 60px; margin: 1rem auto;
+}
+.mascota {
+  width: 100%; height: 100px; background: #c49c63; 
+  border-radius: 50%; position: relative; 
+  transition: all 0.3s;
+}
+.mascota .ojos {
+  position: absolute; top: 30%; left: 30%; width: 40%; 
+  display: flex; justify-content: space-between;
+}
+.mascota .ojos .pupila { width: 12px; height: 12px; background: #3d2a14; border-radius: 50%; }
+.mascota .boca { position: absolute; bottom: 20%; left: 35%; width: 30%; height: 10px; background: #3d2a14; border-radius: 5px; }
+.mascota.corazon::after {
+  content: "♥"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 20px;
+}
+.mascota.triste { transform: scale(0.9) rotate(-10deg); }
+.mascota.feliz { transform: scale(1.1) rotate(5deg); animation: salto 0.5s; }
+.mascota.super { transform: scale(1.3); animation: confeti 0.5s; }
+
+@keyframes salto { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+@keyframes confeti { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+/* Clase para el estado del día */
+.dia-perfecto { background: #ffecb3; padding: 0.5rem; border-radius: 0.5rem; text-align: center; }
+
+</script>
 </body>
 </html>

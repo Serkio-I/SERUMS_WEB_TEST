@@ -101,6 +101,25 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 
 **RN-29 · Meta en % del examen.** El alumno puede fijar una **meta porcentual (0–100 %)** sobre un **examen objetivo** en **Mi plan** (`plan.goal = { exam, pct }`). La app la **divide en preguntas/día**: `daily = round(pct / 100 × preguntas_totales_del_examen / días_de_estudio_del_plan)`. Preview y resumen muestran meta + daily derivado. Meta en 0 = solo metas/tareas (sin división). No se reescribe RN-08 (72 s/Flash).
 
+
+**RN-30 · Certificación por tema.** El alumno puede subir una meta/tema personalizada. Si el tema coincide con preguntas del banco, se leofferce la oportunidad de ganar una medalla certificando ese tema mediante un miniquiz máx. 20 preguntas. Si acierta todas (o al menos 15 de 20), se otorga la medalla "Médico [especialidad]" y se guarda en `localStorage['serums_marks']`. Si no acierta el mínimo, el intento cuenta como avance pero no otorga la medalla.
+
+**RN-31 · Miniquiz de certificación.** El miniquiz para certificar una medalla constará de máx. 20 preguntas al azar del tema correspondiente. Las preguntas pueden repetirse (no hay bloqueo de repetición). El tiempo por pregunta será de 72 s (RN-08). Al terminar, si el alumno acierta al menos 15 de 20, se otorga la medalla correspondiente y se muestra un mensaje de felicitación.
+
+**RN-32 · Mascota animada y estado de ánimo.** La pantalla principal mostrará un mascota cuyo estado cambia según el avance diario: 
+- 0-33%: mascota triste (orbesca, cabeza gacha)  
+- 34-66%: mascota neutral (mirada de lado, quieto)  
+- 67-100%: mascota feliz (salzona, vuela un poco)  
+- 100% día perfecto: mascota super (estrellas, confeti, saltos)  
+El cambio de estado ocurrirá al recargar/entrar al día siguiente o al completar el diario.
+
+**RN-33 · Porcentajes con colores dinámicos.** El dashboard mostrará el porcentaje de avance diario/semanal/mensual con colores codificados:
+- 0-33%: color rojo (#ff5f57) - bajo avance  
+- 34-66%: color naranja (#ffbd2e) - progresando  
+- 67-100%: color verde (#2ecc71) - buen avance  
+- 100%: color amarillo (#f1c40f) - excelente/día perfecto  
+Estos colores aplicarán al texto del porcentaje y al indicador visual en la barra de progreso.
+
 ## Resumen de cambios a implementar (para trazabilidad)
 
 | ID | Cambio | Prioridad |
