@@ -124,6 +124,68 @@
     .flash-list-item .ans { margin-top: 8px; font-size: 0.8rem; }
     .flash-list-item .ans b { color: var(--correct); }
     .chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+
+    /* ===== Navegación, plan, progreso y medallas ===== */
+    .app-nav { display: flex; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 6px; margin: 14px 0 16px; position: sticky; top: 8px; z-index: 20; box-shadow: 0 2px 10px rgba(61,42,20,.06); }
+    .app-nav-btn { flex: 1; padding: 10px 6px; border: none; background: transparent; color: var(--text-light); font-weight: 700; font-size: .85rem; border-radius: 10px; cursor: pointer; }
+    .app-nav-btn.active { background: var(--primary); color: #fff; }
+    .today-strip { display: flex; align-items: center; gap: 8px; background: linear-gradient(135deg,#fff7e6,#ffe9cf); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: .8rem; }
+    .today-strip b { color: var(--primary-dark); }
+    .today-strip .streak { font-weight: 800; color: #c05621; white-space: nowrap; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.04); }
+    .card h2 { font-size: 1.1rem; color: var(--primary-dark); margin-bottom: 10px; }
+    .card h3 { font-size: .95rem; color: var(--text); margin: 14px 0 8px; }
+    .muted { color: var(--text-light); font-size: .8rem; }
+    .companion { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg,#fff,#fff7e6); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .companion .avatar { font-size: 1.8rem; line-height: 1; }
+    .companion p { font-size: .86rem; line-height: 1.4; }
+    .stat-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; }
+    .stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .stat .k { font-size: .66rem; text-transform: uppercase; letter-spacing: .4px; color: var(--text-light); font-weight: 700; }
+    .stat .v { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); }
+    .progress { height: 9px; background: var(--bg-accent); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress > i { display: block; height: 100%; background: var(--primary); width: 0%; transition: width .3s; }
+    .progress.ok > i { background: var(--correct); }
+    .badge-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .badge { text-align: center; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; }
+    .badge .ic { font-size: 1.5rem; display: block; }
+    .badge .nm { font-size: .66rem; font-weight: 700; display: block; margin-top: 4px; line-height: 1.2; }
+    .badge.locked { opacity: .38; filter: grayscale(1); }
+    .badge.earned { background: #fffaf0; border-color: var(--primary); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: .78rem; font-weight: 700; margin-bottom: 5px; }
+    .field input, .field select { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-size: .9rem; background: #fff; color: var(--text); }
+    .form-row { display: flex; gap: 8px; }
+    .form-row .field { flex: 1; }
+    .btn-primary, .btn-ghost, .btn-danger { display: block; width: 100%; padding: 12px; border-radius: 10px; font-weight: 700; font-size: .9rem; cursor: pointer; border: 1px solid transparent; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--text-light); }
+    .btn-danger { background: #fdecea; color: #c62828; border-color: #f5c6c2; }
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-row .btn-primary, .btn-row .btn-ghost, .btn-row .btn-danger { flex: 1; }
+    .week-strip { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; margin: 10px 0; }
+    .week-day { text-align: center; border: 1px solid var(--border); border-radius: 9px; padding: 6px 2px; font-size: .6rem; background: var(--bg); line-height: 1.25; }
+    .week-day .d { font-weight: 800; font-size: .8rem; display: block; }
+    .week-day.done { background: var(--correct-bg); border-color: #9ccc9f; }
+    .week-day.miss { background: #fdecea; border-color: #f5c6c2; }
+    .week-day.rest { opacity: .45; }
+    .week-day.today { outline: 2px solid var(--primary); }
+    .plan-preview { background: var(--bg); border: 1px dashed var(--border); border-radius: 10px; padding: 10px; font-size: .8rem; margin-bottom: 10px; }
+    .plan-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .plan-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .8rem; border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; background: var(--bg); }
+    .plan-row .tag, .tag { font-size: .66rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .tag.done { background: var(--correct-bg); color: var(--correct); }
+    .tag.pending { background: var(--bg-accent); color: var(--text-light); }
+    .tag.miss { background: #fdecea; color: #c62828; }
+    .exam-row { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; background: var(--bg); }
+    .exam-row .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .82rem; font-weight: 700; }
+    .exam-row .mini { font-size: .7rem; color: var(--text-light); font-weight: 600; white-space: nowrap; }
+    .exam-row button { padding: 8px; border-radius: 8px; border: none; background: var(--primary); color: #fff; font-weight: 700; font-size: .75rem; cursor: pointer; }
+    .toast-host { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 100; display: flex; flex-direction: column; gap: 8px; width: min(440px,92vw); }
+    .toast { background: #3d2a14; color: #fff; padding: 12px 14px; border-radius: 12px; font-size: .82rem; box-shadow: 0 6px 24px rgba(0,0,0,.25); animation: toastIn .3s ease; }
+    .toast.gold { background: linear-gradient(135deg,#a67c4e,#c49c63); }
+    .toast.bad { background: #8e1b1b; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body>
@@ -133,6 +195,15 @@
       <div class="subtitle">Banco de preguntas · Evaluaciones 2024–2026 · Fuente: MINSA (gob.pe)</div>
       <div class="source" id="sourceInfo">Banco completo · 500 preguntas · Verificación 2026-11-24</div>
     </header>
+
+    <nav class="app-nav" id="appNav">
+      <button class="app-nav-btn active" data-view="practicar" type="button">Practicar</button>
+      <button class="app-nav-btn" data-view="plan" type="button">Mi plan</button>
+      <button class="app-nav-btn" data-view="progreso" type="button">Progreso</button>
+    </nav>
+
+    <section id="viewPracticar">
+    <div class="today-strip" id="todayStrip"></div>
 
     <div class="mode-switch" id="modeSwitch">
       <button class="mode-btn active" data-mode="simulacro">Simulacro</button>
@@ -203,7 +274,97 @@
         </div>
       </div>
     </section>
+    </section><!-- /viewPracticar -->
+
+    <section id="viewPlan" hidden>
+      <div class="card">
+        <h2>Mi plan de estudio</h2>
+        <div id="planEmpty">
+          <p class="muted">Define tu plan y te lo divido por días. Después te ayudo a cumplirlo y te doy medallas.</p>
+          <div class="field">
+            <label for="planScope">Horizonte</label>
+            <select id="planScope">
+              <option value="semanal">Semanal (7 días)</option>
+              <option value="mensual" selected>Mensual (30 días)</option>
+              <option value="anual">Anual (365 días)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="planDays">Días de estudio</label>
+              <select id="planDays">
+                <option value="5">Lunes a viernes</option>
+                <option value="6" selected>Lunes a sábado</option>
+                <option value="7">Todos los días</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="planDaily">Preguntas por día</label>
+              <input type="number" id="planDaily" min="1" max="200" value="20" inputmode="numeric">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="planFocus">Enfoque</label>
+              <select id="planFocus"></select>
+            </div>
+            <div class="field">
+              <label for="planStart">Inicio</label>
+              <input type="date" id="planStart">
+            </div>
+          </div>
+          <div class="plan-preview" id="planPreview"></div>
+          <button class="btn-primary" id="planCreate" type="button">Crear plan</button>
+        </div>
+        <div id="planActive" hidden>
+          <div id="planSummary"></div>
+          <div id="planToday"></div>
+          <div class="week-strip" id="planWeek"></div>
+          <h3>Próximos días</h3>
+          <div class="plan-list" id="planList"></div>
+          <div id="planStats" class="muted" style="margin-top:10px"></div>
+          <div class="btn-row">
+            <button class="btn-ghost" id="planEdit" type="button">Editar</button>
+            <button class="btn-danger" id="planDelete" type="button">Borrar plan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewProgreso" hidden>
+      <div class="companion">
+        <div class="avatar">🩺</div>
+        <p id="companionText">Crea tu plan y te ayudo a cumplirlo día a día.</p>
+      </div>
+      <div class="card">
+        <h2>Tu progreso</h2>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Preguntas</div><div class="v" id="statQuestions">0</div></div>
+          <div class="stat"><div class="k">Acierto</div><div class="v" id="statAccuracy">—</div></div>
+          <div class="stat"><div class="k">Tiempo</div><div class="v" id="statTime">0m</div></div>
+          <div class="stat"><div class="k">Racha</div><div class="v" id="statStreak">0</div></div>
+          <div class="stat"><div class="k">Días de plan</div><div class="v" id="statPlan">—</div></div>
+          <div class="stat"><div class="k">Simulacros</div><div class="v" id="statSim">0</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Medallas</h2>
+        <p class="muted" id="badgeCount">0 de 0 desbloqueadas</p>
+        <div class="badge-grid" id="badgeGrid"></div>
+      </div>
+      <div class="card">
+        <h2>Avance por examen</h2>
+        <div id="examProgress"></div>
+      </div>
+      <div class="card">
+        <h2>Datos</h2>
+        <p class="muted">Las marcas se reinician con “Desmarcar” en Practicar. El progreso (tiempo, rachas y medallas) se reinicia aparte.</p>
+        <button class="btn-danger" id="progressReset" type="button">Reiniciar progreso</button>
+      </div>
+    </section>
   </div>
+
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
 
   <footer>
     Banco SERUMS Medicina Humana 2024–2026 · Fuente: MINSA (gob.pe) · Verificado 2026-11-24
@@ -438,6 +599,7 @@
       link.style.display = "block";
       marks[markKey(cardEl._exam, q.n)] = { picked: cardEl._picked };
       saveMarks(marks);
+      trackAnswer(cardEl._exam, q.n, ok);
     });
 
     document.getElementById("modeSwitch").addEventListener("click", function (ev) {
@@ -570,6 +732,7 @@
       flash.totalMs = flash.n * FLASH_TIME_PER_Q_MS;
       flash.remainingMs = flash.totalMs;
       flash.finished = false;
+      flash.recorded = false;
       flashSetPhase("exam");
       flashRenderExam();
       flashStartTimer();
@@ -680,6 +843,7 @@
     function flashStopTimer() { if (flashTimerInt) { clearInterval(flashTimerInt); flashTimerInt = null; } }
 
     function flashFinish() {
+      if (flash.finished) return;
       flash.status = "done";
       flash.finished = true;
       flashStopTimer();
@@ -688,6 +852,10 @@
       for (let i = 0; i < flash.items.length; i++) {
         const m = flash.marks[i];
         if (m && m.answered && m.correct) okCount++;
+      }
+      if (!flash.recorded) {
+        flash.recorded = true;
+        recordFlashSession(okCount, total, flash.exams, Math.max(0, (flash.totalMs || 0) - (flash.remainingMs || 0)));
       }
       const scoreEl = document.getElementById("flashScore");
       if (scoreEl) scoreEl.textContent = okCount + " / " + total + " · " + (total ? Math.round((okCount / total) * 100) : 0) + "%";
@@ -726,8 +894,7 @@
         });
         itemsHtml.forEach(function (r) { listEl.appendChild(r); });
       }
-      document.getElementById("flashPhaseExam").hidden = true;
-      document.getElementById("flashPhaseDone").hidden = false;
+      flashSetPhase("done");
     }
 
     function flashExit() {
@@ -823,7 +990,626 @@
       if (nextEl) { flashNext(); }
     });
 
-    window.addEventListener("load", function () { render(); });
+    // ============ PROGRESO, PLAN, RACHAS Y MEDALLAS ============
+    const PROGRESS_KEY = "serums_progress";
+
+    function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+    function isoDate(d) { d = d ? new Date(d) : new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+    function todayISO() { return isoDate(); }
+    function parseISO(s) { return new Date(s + "T12:00:00"); }
+    function addDaysISO(s, n) { const d = parseISO(s); d.setDate(d.getDate() + n); return isoDate(d); }
+    function fmtDuration(sec) {
+      sec = Math.max(0, Math.floor(sec || 0));
+      if (sec < 60) return sec + "s";
+      const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+      if (h > 0) return h + "h " + m + "m";
+      return m + "m";
+    }
+    function fmtShortDate(s) { return parseISO(s).toLocaleDateString("es-PE", { day: "2-digit", month: "short" }); }
+    function fmtLongDate(s) { return parseISO(s).toLocaleDateString("es-PE", { weekday: "long", day: "2-digit", month: "long" }); }
+
+    function defaultProgress() {
+      return {
+        version: 1,
+        createdAt: new Date().toISOString(),
+        plan: null,
+        daily: {},
+        sessions: [],
+        badges: {},
+        totals: { sec: 0 },
+        best: { activity: 0, plan: 0 }
+      };
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        if (!raw) return defaultProgress();
+        const p = JSON.parse(raw);
+        if (!p || typeof p !== "object") return defaultProgress();
+        p.daily = p.daily || {};
+        p.sessions = p.sessions || [];
+        p.badges = p.badges || {};
+        p.totals = p.totals || { sec: 0 };
+        p.best = p.best || { activity: 0, plan: 0 };
+        return p;
+      } catch (e) { return defaultProgress(); }
+    }
+
+    function saveProgress(p) {
+      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) {}
+    }
+
+    function dayRec(p, date) {
+      if (!p.daily[date]) p.daily[date] = { q: 0, ok: 0, sec: 0, keys: {} };
+      const d = p.daily[date];
+      d.keys = d.keys || {};
+      return d;
+    }
+
+    let Q_INDEX = null;
+    function qIndex() {
+      if (!Q_INDEX) {
+        Q_INDEX = {};
+        Object.keys(EXAMES).forEach(function (e) {
+          (EXAMES[e] || []).forEach(function (q) { Q_INDEX[e + ":" + q.n] = q; });
+        });
+      }
+      return Q_INDEX;
+    }
+
+    function marksStats() {
+      const marks = getMarks();
+      const idx = qIndex();
+      const per = {};
+      Object.keys(EXAMES).forEach(function (e) { per[e] = { answered: 0, correct: 0, total: (EXAMES[e] || []).length }; });
+      let total = 0, correct = 0;
+      Object.keys(marks).forEach(function (k) {
+        const m = marks[k];
+        if (!m || !m.picked) return;
+        const q = idx[k];
+        const e = k.split(":")[0];
+        if (!q || !per[e]) return;
+        total++;
+        per[e].answered++;
+        if (m.picked === q.ans.letra) { correct++; per[e].correct++; }
+      });
+      return { total: total, correct: correct, per: per };
+    }
+
+    function totalsFromDaily(p) {
+      let q = 0, ok = 0, sec = 0;
+      Object.keys(p.daily).forEach(function (d) {
+        const r = p.daily[d];
+        q += r.q || 0;
+        ok += r.ok || 0;
+        sec += r.sec || 0;
+      });
+      return { q: q, ok: ok, sec: sec };
+    }
+
+    function planHorizon(scope) { return scope === "semanal" ? 7 : scope === "mensual" ? 30 : 365; }
+    function planAllowed(daysPerWeek) {
+      if (daysPerWeek >= 7) return [1, 2, 3, 4, 5, 6, 7];
+      if (daysPerWeek === 6) return [1, 2, 3, 4, 5, 6];
+      return [1, 2, 3, 4, 5];
+    }
+    function buildPlanDays(startISO, scope, daysPerWeek, daily, focus) {
+      const days = [];
+      const allowed = planAllowed(daysPerWeek);
+      const horizon = planHorizon(scope);
+      const d = parseISO(startISO);
+      for (let i = 0; i < horizon; i++) {
+        const dow = d.getDay() === 0 ? 7 : d.getDay();
+        if (allowed.indexOf(dow) !== -1) days.push({ date: isoDate(d), target: daily, focus: focus });
+        d.setDate(d.getDate() + 1);
+      }
+      return days;
+    }
+    function planDay(p, date) {
+      if (!p.plan || !p.plan.days) return null;
+      for (let i = 0; i < p.plan.days.length; i++) if (p.plan.days[i].date === date) return p.plan.days[i];
+      return null;
+    }
+    function planDayDone(p, day) {
+      const r = p.daily[day.date];
+      return !!r && (r.q || 0) >= day.target;
+    }
+    function planDaysDone(p) {
+      if (!p.plan || !p.plan.days) return 0;
+      let n = 0;
+      p.plan.days.forEach(function (d) { if (planDayDone(p, d)) n++; });
+      return n;
+    }
+    function planMissed(p) {
+      if (!p.plan || !p.plan.days) return 0;
+      const t = todayISO();
+      let n = 0;
+      p.plan.days.forEach(function (d) { if (d.date < t && !planDayDone(p, d)) n++; });
+      return n;
+    }
+    function activityStreak(p) {
+      let cur = 0;
+      const d = new Date();
+      let iso = isoDate(d);
+      if (!p.daily[iso] || (p.daily[iso].q || 0) === 0) { d.setDate(d.getDate() - 1); iso = isoDate(d); }
+      while (p.daily[iso] && (p.daily[iso].q || 0) > 0) { cur++; d.setDate(d.getDate() - 1); iso = isoDate(d); }
+      return cur;
+    }
+    function planStreak(p) {
+      if (!p.plan || !p.plan.days) return 0;
+      const t = todayISO();
+      const days = p.plan.days.filter(function (d) { return d.date <= t; }).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      if (!days.length) return 0;
+      let i = days.length - 1;
+      if (days[i].date === t && !planDayDone(p, days[i])) i--;
+      let cur = 0;
+      while (i >= 0 && planDayDone(p, days[i])) { cur++; i--; }
+      return cur;
+    }
+    function updateBest(p) {
+      const a = activityStreak(p), pl = planStreak(p);
+      if (a > p.best.activity) p.best.activity = a;
+      if (pl > p.best.plan) p.best.plan = pl;
+      return p;
+    }
+
+    function baseBadges() {
+      return [
+        { id: "primer-paso", icon: "🌱", name: "Primer paso", desc: "Responde tu primera pregunta.", test: function (c) { return c.totalMarks >= 1 || c.totalQ >= 1; } },
+        { id: "racha-3", icon: "🔥", name: "Racha de 3", desc: "Estudia 3 días seguidos.", test: function (c) { return c.bestActivity >= 3; } },
+        { id: "racha-7", icon: "🔥", name: "Semana perfecta", desc: "Estudia 7 días seguidos.", test: function (c) { return c.bestActivity >= 7; } },
+        { id: "racha-30", icon: "🌋", name: "Mes de hierro", desc: "Estudia 30 días seguidos.", test: function (c) { return c.bestActivity >= 30; } },
+        { id: "plan-1", icon: "✅", name: "Plan: día 1", desc: "Cumple tu primer día de plan.", test: function (c) { return c.planDone >= 1; } },
+        { id: "plan-7", icon: "📅", name: "Plan: 7 días", desc: "Cumple 7 días de tu plan.", test: function (c) { return c.planDone >= 7; } },
+        { id: "plan-30", icon: "🏅", name: "Plan: 30 días", desc: "Cumple 30 días de tu plan.", test: function (c) { return c.planDone >= 30; } },
+        { id: "simulacro-1", icon: "⏱️", name: "Primer Flash", desc: "Termina tu primer simulacro Flash.", test: function (c) { return c.sessions >= 1; } },
+        { id: "simulacro-10", icon: "⚡", name: "Ritmo de examen", desc: "Termina 10 simulacros Flash.", test: function (c) { return c.sessions >= 10; } },
+        { id: "perfecto", icon: "💯", name: "Perfecto", desc: "Acierta todas en un Flash de 10 o más.", test: function (c) { return c.perfect; } },
+        { id: "precision-80", icon: "🎯", name: "Puntería", desc: "80% de acierto con 50+ preguntas.", test: function (c) { return c.totalQ >= 50 && c.accuracy >= 0.8; } },
+        { id: "tiempo-1h", icon: "⏳", name: "Una hora", desc: "Acumula 1 hora en la app.", test: function (c) { return c.sec >= 3600; } },
+        { id: "tiempo-10h", icon: "🕰️", name: "Diez horas", desc: "Acumula 10 horas en la app.", test: function (c) { return c.sec >= 36000; } },
+        { id: "coleccionista", icon: "🏆", name: "Coleccionista", desc: "Marca las 500 preguntas del banco.", test: function (c) { return c.totalMarks >= 500; } }
+      ];
+    }
+
+    function examBadges() {
+      return Object.keys(EXAMES).map(function (e) {
+        const label = EXAM_LABELS[e] ? EXAM_LABELS[e].label : e;
+        return {
+          id: "examen-" + e,
+          icon: "🗂️",
+          name: label + " completo",
+          desc: "Marca las " + (EXAMES[e] || []).length + " preguntas de " + label + ".",
+          test: function (c) { const x = c.per[e]; return !!x && x.answered >= x.total; }
+        };
+      });
+    }
+
+    function allBadges() { return examBadges().concat(baseBadges()); }
+
+    function progressContext(p) {
+      const t = totalsFromDaily(p);
+      const ms = marksStats();
+      return {
+        totalMarks: ms.total,
+        per: ms.per,
+        totalQ: t.q,
+        ok: t.ok,
+        accuracy: t.q ? t.ok / t.q : 0,
+        sec: t.sec,
+        sessions: p.sessions.length,
+        perfect: p.sessions.some(function (s) { return s.n >= 10 && s.ok === s.n; }),
+        bestActivity: p.best.activity || 0,
+        planDone: planDaysDone(p),
+        activity: activityStreak(p),
+        planStreak: planStreak(p)
+      };
+    }
+
+    function evaluateBadges(silent) {
+      const p = loadProgress();
+      p.best = p.best || { activity: 0, plan: 0 };
+      updateBest(p);
+      const ctx = progressContext(p);
+      const newly = [];
+      allBadges().forEach(function (b) {
+        if (p.badges[b.id]) return;
+        let earned = false;
+        try { earned = !!b.test(ctx); } catch (e) { earned = false; }
+        if (earned) { p.badges[b.id] = new Date().toISOString(); newly.push(b); }
+      });
+      saveProgress(p);
+      if (!silent) newly.forEach(function (b) { showToast("🏅 Desbloqueaste: " + b.name, "gold"); });
+      return newly;
+    }
+
+    function showToast(msg, kind) {
+      const host = document.getElementById("toastHost");
+      if (!host) return;
+      const el = document.createElement("div");
+      el.className = "toast" + (kind ? " " + kind : "");
+      el.textContent = msg;
+      host.appendChild(el);
+      setTimeout(function () { el.style.opacity = "0"; el.style.transform = "translateY(10px)"; el.style.transition = "all .3s"; }, 3400);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3800);
+    }
+
+    function trackAnswer(exam, n, ok) {
+      const p = loadProgress();
+      const d = todayISO();
+      const day = dayRec(p, d);
+      const k = exam + ":" + n;
+      const prev = day.keys[k];
+      if (prev === undefined) {
+        day.q = (day.q || 0) + 1;
+        day.ok = (day.ok || 0) + (ok ? 1 : 0);
+        day.keys[k] = ok ? 1 : 0;
+      } else {
+        const was = !!prev;
+        if (was !== !!ok) day.ok = (day.ok || 0) + (ok ? 1 : -1);
+        day.keys[k] = ok ? 1 : 0;
+      }
+      updateBest(p);
+      saveProgress(p);
+      renderTodayStrip();
+      evaluateBadges();
+      const pd = planDay(p, d);
+      if (pd && (day.q || 0) === pd.target) showToast("✅ Meta de hoy cumplida. Bien ahí.", "gold");
+    }
+
+    function recordFlashSession(ok, n, exams, ms) {
+      const p = loadProgress();
+      p.sessions.push({ t: Date.now(), n: n, ok: ok, exams: exams || [], ms: ms || 0 });
+      if (p.sessions.length > 300) p.sessions = p.sessions.slice(-300);
+      saveProgress(p);
+      evaluateBadges();
+    }
+
+    let timePending = 0, timeTimer = null;
+    function flushTime() {
+      if (timePending <= 0) return;
+      const p = loadProgress();
+      const day = dayRec(p, todayISO());
+      const added = timePending;
+      timePending = 0;
+      day.sec = (day.sec || 0) + added;
+      p.totals.sec = (p.totals.sec || 0) + added;
+      saveProgress(p);
+      if (added >= 30) evaluateBadges();
+    }
+    function startTimeTracker() {
+      if (timeTimer) return;
+      timeTimer = setInterval(function () {
+        if (document.visibilityState !== "visible") return;
+        timePending += 10;
+        if (timePending >= 30) flushTime();
+      }, 10000);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") flushTime();
+      });
+      window.addEventListener("beforeunload", function () { flushTime(); });
+    }
+
+    function initPlanForm() {
+      const focus = document.getElementById("planFocus");
+      if (focus && focus.options.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "todas";
+        opt.textContent = "Todos los exámenes";
+        focus.appendChild(opt);
+        Object.keys(EXAMES).forEach(function (e) {
+          const o = document.createElement("option");
+          o.value = e;
+          o.textContent = EXAM_LABELS[e] ? EXAM_LABELS[e].label : e;
+          focus.appendChild(o);
+        });
+      }
+      const start = document.getElementById("planStart");
+      if (start && !start.value) start.value = todayISO();
+      ["planScope", "planDays", "planDaily", "planFocus", "planStart"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) { el.addEventListener("input", planPreview); el.addEventListener("change", planPreview); }
+      });
+      planPreview();
+    }
+
+    function planPreview() {
+      const scope = (document.getElementById("planScope") || {}).value || "mensual";
+      const dpw = parseInt((document.getElementById("planDays") || {}).value || "6", 10);
+      const daily = Math.max(1, parseInt((document.getElementById("planDaily") || {}).value || "20", 10) || 20);
+      const start = (document.getElementById("planStart") || {}).value || todayISO();
+      const days = buildPlanDays(start, scope, dpw, daily, "todas");
+      const total = days.reduce(function (a, b) { return a + b.target; }, 0);
+      const el = document.getElementById("planPreview");
+      if (el) el.innerHTML = "<b>" + days.length + " días de estudio</b> · " + total + " preguntas en total · " + daily + " por día.";
+    }
+
+    function fillPlanForm(plan) {
+      if (!plan) return;
+      const set = function (id, v) { const el = document.getElementById(id); if (el) el.value = v; };
+      set("planScope", plan.scope);
+      set("planDays", String(plan.daysPerWeek));
+      set("planDaily", String(plan.daily));
+      set("planFocus", plan.focus);
+      set("planStart", plan.start);
+      planPreview();
+    }
+
+    function createPlan() {
+      const scope = document.getElementById("planScope").value;
+      const dpw = parseInt(document.getElementById("planDays").value, 10);
+      const daily = Math.max(1, parseInt(document.getElementById("planDaily").value, 10) || 20);
+      const focus = document.getElementById("planFocus").value;
+      const start = document.getElementById("planStart").value || todayISO();
+      const p = loadProgress();
+      if (p.plan && !confirm("Ya tienes un plan. ¿Reemplazarlo?")) return;
+      const days = buildPlanDays(start, scope, dpw, daily, focus);
+      p.plan = { scope: scope, start: start, horizon: planHorizon(scope), daysPerWeek: dpw, daily: daily, focus: focus, days: days, createdAt: Date.now() };
+      saveProgress(p);
+      renderPlan();
+      renderTodayStrip();
+      evaluateBadges();
+      showToast("Plan creado: " + days.length + " días de estudio.", "gold");
+    }
+
+    function renderPlan() {
+      const p = loadProgress();
+      const empty = document.getElementById("planEmpty");
+      const active = document.getElementById("planActive");
+      if (!empty || !active) return;
+      if (!p.plan || !p.plan.days) {
+        empty.hidden = false;
+        active.hidden = true;
+        planPreview();
+        return;
+      }
+      empty.hidden = true;
+      active.hidden = false;
+      const plan = p.plan;
+      const done = planDaysDone(p), total = plan.days.length, missed = planMissed(p);
+      const t = todayISO();
+      const todayDay = planDay(p, t);
+      const todayQ = ((p.daily[t] || {}).q) || 0;
+      const focusLabel = plan.focus === "todas" ? "Todos los exámenes" : (EXAM_LABELS[plan.focus] ? EXAM_LABELS[plan.focus].label : plan.focus);
+      const summary = document.getElementById("planSummary");
+      if (summary) {
+        summary.innerHTML =
+          '<div class="muted">Plan ' + plan.scope + ' · ' + focusLabel + '</div>' +
+          '<div class="progress"><i style="width:' + (total ? Math.round(done / total * 100) : 0) + '%"></i></div>' +
+          '<div class="muted">' + done + ' de ' + total + ' días cumplidos · ' + plan.daily + ' preguntas/día</div>';
+      }
+      const todayHost = document.getElementById("planToday");
+      if (todayHost) {
+        if (todayDay) {
+          const pct = Math.min(100, Math.round(todayQ / todayDay.target * 100));
+          const cls = todayQ >= todayDay.target ? "progress ok" : "progress";
+          todayHost.innerHTML =
+            '<div class="card" style="margin:12px 0;background:var(--bg)">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Hoy · ' + fmtLongDate(t) + '</b><span class="muted">' + todayQ + ' / ' + todayDay.target + '</span></div>' +
+            '<div class="' + cls + '"><i style="width:' + pct + '%"></i></div>' +
+            '<div class="muted">' + (todayQ >= todayDay.target ? "Meta cumplida. Puedes seguir o descansar." : "Te faltan " + (todayDay.target - todayQ) + " preguntas.") + '</div></div>';
+        } else {
+          const nextDay = plan.days.filter(function (d) { return d.date > t; })[0];
+          todayHost.innerHTML =
+            '<div class="card" style="margin:12px 0;background:var(--bg)"><b>Hoy descansas</b>' +
+            '<div class="muted">' + (nextDay ? "Tu próximo día es " + fmtShortDate(nextDay.date) + " (" + nextDay.target + " preguntas)." : "No quedan días en el plan.") + '</div></div>';
+        }
+      }
+      const week = document.getElementById("planWeek");
+      if (week) {
+        week.innerHTML = "";
+        const base = parseISO(t);
+        for (let i = 0; i < 7; i++) {
+          const iso = isoDate(base);
+          const day = planDay(p, iso);
+          const rec = p.daily[iso] || { q: 0 };
+          const el = document.createElement("div");
+          el.className = "week-day" + (iso === t ? " today" : "");
+          if (!day) el.className += " rest";
+          else if (planDayDone(p, day)) el.className += " done";
+          else if (iso < t) el.className += " miss";
+          el.innerHTML = '<span class="d">' + base.getDate() + '</span>' +
+            base.toLocaleDateString("es-PE", { weekday: "short" }) + '<br>' +
+            (day ? ((rec.q || 0) + "/" + day.target) : "—");
+          week.appendChild(el);
+          base.setDate(base.getDate() + 1);
+        }
+      }
+      const list = document.getElementById("planList");
+      if (list) {
+        list.innerHTML = "";
+        const upcoming = plan.days.filter(function (d) { return d.date >= t; }).slice(0, 10);
+        if (!upcoming.length) list.innerHTML = '<div class="muted">No quedan días en el plan.</div>';
+        upcoming.forEach(function (d) {
+          const rec = p.daily[d.date] || { q: 0 };
+          const st = planDayDone(p, d) ? "done" : "pending";
+          const row = document.createElement("div");
+          row.className = "plan-row";
+          row.innerHTML = '<span>' + fmtShortDate(d.date) + ' · ' + d.target + ' preguntas</span>' +
+            '<span class="tag ' + st + '">' + (st === "done" ? "Cumplido" : (rec.q || 0) + "/" + d.target) + '</span>';
+          list.appendChild(row);
+        });
+      }
+      const stats = document.getElementById("planStats");
+      if (stats) stats.innerHTML = "Días cumplidos: <b>" + done + "</b> · Perdidos: <b>" + missed + "</b> · Racha de plan: <b>" + planStreak(p) + "</b>";
+    }
+
+    function companionMessage(p) {
+      const t = todayISO();
+      const day = planDay(p, t);
+      const q = ((p.daily[t] || {}).q) || 0;
+      const aStreak = activityStreak(p);
+      if (!p.plan) return "Crea tu plan y te lo divido por días. Sin plan solo practicas; con plan, avanzas con rumbo.";
+      const missed = planMissed(p);
+      let msg = "";
+      if (!day) msg = "Hoy es día de descanso. Repasa tus fallos o adelanta un poco.";
+      else if (q >= day.target) msg = "¡Meta de hoy cumplida! " + q + " de " + day.target + ". Así se construye.";
+      else if (q === 0) msg = "Aún no arrancas. Haz 10 preguntas y vuelves; yo te espero.";
+      else msg = "Te faltan " + (day.target - q) + " preguntas para cumplir hoy. Vas bien, no aflojes.";
+      if (missed > 0) msg += " Ojo: tienes " + missed + (missed === 1 ? " día perdido" : " días perdidos") + " del plan. Hoy puedes empezar a recuperar.";
+      if (aStreak >= 3) msg += " Racha de " + aStreak + " días 🔥.";
+      return msg;
+    }
+
+    function setText(id, v) { const el = document.getElementById(id); if (el) el.textContent = String(v); }
+
+    function renderTodayStrip() {
+      const host = document.getElementById("todayStrip");
+      if (!host) return;
+      const p = loadProgress();
+      const t = todayISO();
+      const q = ((p.daily[t] || {}).q) || 0;
+      const day = planDay(p, t);
+      const a = activityStreak(p);
+      if (day) {
+        const pct = Math.min(100, Math.round(q / day.target * 100));
+        host.innerHTML = '<span>Hoy: <b>' + q + '/' + day.target + '</b></span>' +
+          '<div class="progress" style="flex:1;margin:0 8px"><i style="width:' + pct + '%"></i></div>' +
+          '<span class="streak">🔥 ' + a + '</span>';
+      } else if (p.plan) {
+        host.innerHTML = '<span>Hoy descansas</span><span style="flex:1"></span><span class="streak">🔥 ' + a + '</span>';
+      } else {
+        host.innerHTML = '<span>Sin plan todavía</span><span style="flex:1"></span><span class="streak">🔥 ' + a + '</span>';
+      }
+    }
+
+    function renderProgress() {
+      const p = loadProgress();
+      const t = totalsFromDaily(p);
+      const ms = marksStats();
+      const comp = document.getElementById("companionText");
+      if (comp) comp.textContent = companionMessage(p);
+      setText("statQuestions", t.q);
+      setText("statAccuracy", t.q ? Math.round(t.ok / t.q * 100) + "%" : "—");
+      setText("statTime", fmtDuration(t.sec));
+      setText("statStreak", activityStreak(p));
+      setText("statPlan", p.plan ? planDaysDone(p) : "—");
+      setText("statSim", p.sessions.length);
+      const grid = document.getElementById("badgeGrid");
+      if (grid) {
+        grid.innerHTML = "";
+        const list = allBadges();
+        let earned = 0;
+        list.forEach(function (b) {
+          const got = !!p.badges[b.id];
+          if (got) earned++;
+          const el = document.createElement("div");
+          el.className = "badge " + (got ? "earned" : "locked");
+          el.title = b.desc;
+          el.innerHTML = '<span class="ic">' + b.icon + '</span><span class="nm">' + b.name + '</span>';
+          grid.appendChild(el);
+        });
+        setText("badgeCount", earned + " de " + list.length + " desbloqueadas");
+      }
+      const host = document.getElementById("examProgress");
+      if (host) {
+        host.innerHTML = "";
+        Object.keys(EXAMES).forEach(function (e) {
+          const x = ms.per[e] || { answered: 0, correct: 0, total: (EXAMES[e] || []).length };
+          const pct = x.total ? Math.round(x.answered / x.total * 100) : 0;
+          const acc = x.answered ? Math.round(x.correct / x.answered * 100) : 0;
+          const row = document.createElement("div");
+          row.className = "exam-row";
+          row.innerHTML = '<div class="top"><span>' + (EXAM_LABELS[e] ? EXAM_LABELS[e].label : e) + '</span>' +
+            '<span class="mini">' + x.answered + '/' + x.total + ' · ' + acc + '% acierto</span></div>' +
+            '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
+            '<button type="button" data-sim="' + e + '">Rendir simulacro de 100</button>';
+          host.appendChild(row);
+        });
+        host.querySelectorAll("button[data-sim]").forEach(function (b) {
+          b.addEventListener("click", function () { startSimulacroExam(b.getAttribute("data-sim")); });
+        });
+      }
+    }
+
+    function switchView(view) {
+      ["practicar", "plan", "progreso"].forEach(function (v) {
+        const el = document.getElementById("view" + v.charAt(0).toUpperCase() + v.slice(1));
+        if (el) el.hidden = (v !== view);
+      });
+      document.querySelectorAll("#appNav .app-nav-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-view") === view);
+      });
+      if (view === "plan") renderPlan();
+      if (view === "progreso") renderProgress();
+      if (view === "practicar") renderTodayStrip();
+    }
+
+    function bindNav() {
+      const nav = document.getElementById("appNav");
+      if (!nav) return;
+      nav.addEventListener("click", function (ev) {
+        const b = ev.target.closest(".app-nav-btn");
+        if (!b) return;
+        switchView(b.getAttribute("data-view"));
+      });
+    }
+
+    function startSimulacroExam(exam) {
+      if (!EXAMES[exam]) return;
+      if (flash.phase === "exam" && !confirm("Hay un Flash en curso. ¿Salir y empezar este simulacro de 100?")) return;
+      switchView("practicar");
+      const btn = document.querySelector('.mode-btn[data-mode="flash"]');
+      if (btn) btn.click();
+      flash.n = Math.min(100, (EXAMES[exam] || []).length);
+      flash.exams = [exam];
+      flashSetPhase("config");
+      flashRenderExamChips();
+      flashRenderConfig();
+      flashStart();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function bindPlan() {
+      const c = document.getElementById("planCreate");
+      if (c) c.addEventListener("click", createPlan);
+      const e = document.getElementById("planEdit");
+      if (e) e.addEventListener("click", function () {
+        fillPlanForm(loadProgress().plan);
+        document.getElementById("planEmpty").hidden = false;
+        document.getElementById("planActive").hidden = true;
+      });
+      const d = document.getElementById("planDelete");
+      if (d) d.addEventListener("click", function () {
+        if (!confirm("¿Borrar el plan? Se mantienen tu progreso y tus marcas.")) return;
+        const p = loadProgress();
+        p.plan = null;
+        saveProgress(p);
+        renderPlan();
+        renderTodayStrip();
+        showToast("Plan borrado.");
+      });
+    }
+
+    function bindProgress() {
+      const r = document.getElementById("progressReset");
+      if (r) r.addEventListener("click", function () {
+        if (!confirm("¿Reiniciar progreso? Se borran tiempo, rachas, medallas y plan. Tus marcas de preguntas NO se tocan.")) return;
+        try { localStorage.removeItem(PROGRESS_KEY); } catch (e) {}
+        renderProgress();
+        renderPlan();
+        renderTodayStrip();
+        showToast("Progreso reiniciado.");
+      });
+    }
+
+    function initApp() {
+      render();
+      initPlanForm();
+      bindNav();
+      bindPlan();
+      bindProgress();
+      renderTodayStrip();
+      renderPlan();
+      renderProgress();
+      startTimeTracker();
+      const p = loadProgress();
+      if (p.plan) fillPlanForm(p.plan);
+      evaluateBadges();
+    }
+
+    window.addEventListener("load", function () { initApp(); });
   </script>
 </body>
 </html>

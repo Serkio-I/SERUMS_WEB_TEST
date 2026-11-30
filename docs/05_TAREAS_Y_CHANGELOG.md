@@ -83,9 +83,32 @@
 **Aceptación:**
 - [ ] URL pública funcionando en el celular.
 
+### T-11 · Practicar + Mi plan + Progreso + medallas — **✅ HECHO 2026-11-30**
+**Qué:** navegación de 3 secciones (Practicar, Mi plan, Progreso). En Practicar viven Libre (Simulacro) y Flash. Plan semanal/mensual/anual desglosado por días, cumplimiento diario, rachas, tiempo en app, medallas y refuerzos tipo compañero.
+**Aceptación:**
+- [x] Nav Practicar/Mi plan/Progreso; 500 tarjetas intactas; Libre y Flash siguen funcionando.
+- [x] Marcar en Simulacro cuenta en el progreso (`trackAnswer`) y dispara “Primer paso”.
+- [x] Plan mensual L–S → 26 días, 520 preguntas; "Hoy", semana y próximos días renderizan.
+- [x] Persistencia tras recarga (plan + progreso + marcas).
+- [x] Flash completo registra sesión y dispara “Primer Flash”.
+- [x] “Rendir simulacro de 100” arranca Flash de 100 con 120:00.
+- [x] “Desmarcar” borra solo marcas (progreso/plan intactos); “Reiniciar progreso” borra solo progreso (marcas intactas).
+- [x] `node --check` OK; 0 errores de consola; móvil 390 px OK.
+- [x] Fix: `flashFinish()` ahora deja `flash.phase = "done"` (ya no pide “Flash en curso” al iniciar otro simulacro).
+
 ---
 
 ## Changelog
+
+### v0.5 — 2026-11-30
+- **Sección Practicar** con dos modos: Libre (Simulacro) y Flash. Navegación de 3 secciones: **Practicar | Mi plan | Progreso**.
+- **Mi plan**: plan semanal (7), mensual (30) o anual (365); días L–V/L–S/todos; meta diaria; enfoque por examen; fecha de inicio. Desglose por días, vista de hoy, semana y próximos días; editar y borrar.
+- **Progreso**: preguntas, acierto, tiempo en la app, racha de actividad, racha/días de plan, simulacros, avance por examen y **medallas** (14 base + 5 por examen completo).
+- **Refuerzos tipo compañero**: mensajes positivos/negativos según avance, rachas y días perdidos.
+- **Persistencia**: `localStorage['serums_progress']` (separado de `serums_marks`). “Desmarcar” no toca progreso; “Reiniciar progreso” no toca marcas.
+- **Flash**: cada sesión terminada se registra (puntaje, tiempo, N) y da medallas. Botón **“Rendir simulacro de 100”** por examen.
+- Fix: `flashFinish()` deja `flash.phase = "done"` (evita el falso “Flash en curso”).
+- Verificado con Playwright: 500 tarjetas, plan, persistencia, Flash, medallas, Desmarcar, Reiniciar progreso, móvil 390 px, 0 errores de consola.
 
 ### v0.4 — 2026-11-30
 - **Arnés del proyecto**: `AGENTS.md` auto-cargado (reglas, invariantes, comandos y registro de decisiones).

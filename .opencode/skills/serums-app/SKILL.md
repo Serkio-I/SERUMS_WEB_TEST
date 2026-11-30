@@ -13,14 +13,19 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 
 | Zona | Ancla | Contenido |
 |---|---|---|
-| Estilos | `<style>` … `</style>` | Variables CSS (`--primary`, etc.), clases `.q-card`, `.chip`, `.flash-*` |
+| Estilos | `<style>` … `</style>` | Variables CSS (`--primary`, etc.), clases `.q-card`, `.chip`, `.flash-*`, `.app-nav*`, `.card`, `.badge*` |
 | Cabecera | `<header>` | Título, subtítulo, `#sourceInfo` |
+| Navegación | `#appNav` | `.app-nav-btn[data-view="practicar|plan|progreso"]` |
+| Practicar | `#viewPracticar` | Envuelve `#todayStrip` + `#modeSwitch` + Simulacro + Flash |
 | Selector de modo | `#modeSwitch` | Botones `.mode-btn[data-mode="simulacro|flash"]` |
-| Modo Simulacro | `#viewSimulacro` | `#examFilter`, `#btnReset`, `#bankContent` |
+| Modo Simulacro (Libre) | `#viewSimulacro` | `#examFilter`, `#btnReset`, `#bankContent` |
 | Modo Flash | `#viewFlash` | `#flashPhaseConfig`, `#flashPhaseExam`, `#flashPhaseDone` |
+| Mi plan | `#viewPlan` | `#planEmpty` (formulario), `#planActive` (resumen/hoy/semana/próximos) |
+| Progreso | `#viewProgreso` | Stats, `#badgeGrid`, `#examProgress`, `#progressReset` |
+| Toasts | `#toastHost` | Refuerzos y medallas |
 | Datos | `const EXAMES = {...}` | 500 preguntas embebidas (no editar a mano) |
 | Etiquetas | `const EXAM_LABELS = {...}` | Nombre visible de cada examen |
-| Lógica | resto del `<script>` | Simulacro + Flash |
+| Lógica | resto del `<script>` | Simulacro + Flash + Progreso/Plan |
 
 ## Funciones clave
 
@@ -45,6 +50,21 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - `flashExit()`, `flashResetAll()`.
 - `#flashSaveImg` → PNG con Canvas (1080×1350).
 
+### Progreso y plan
+- Clave: `localStorage['serums_progress']` (estructura: `{ version, plan, daily, sessions, badges, totals, best }`).
+- `loadProgress()` / `saveProgress(p)` / `defaultProgress()`.
+- `dayRec(p, date)` → registro diario `{ q, ok, sec, keys }`.
+- `trackAnswer(exam, n, ok)` → suma 1 pregunta/día (`keys` evita doble conteo el mismo día), reevalúa medallas.
+- `recordFlashSession(ok, n, exams, ms)` → guarda sesión Flash.
+- `marksStats()` / `totalsFromDaily(p)` → conteos para progreso y avance por examen.
+- `buildPlanDays(start, scope, daysPerWeek, daily, focus)` → días de estudio según horizonte y días permitidos.
+- `planDay()`, `planDayDone()`, `planDaysDone()`, `planMissed()`, `planStreak()`, `activityStreak()`.
+- `evaluateBadges(silent)` → 14 medallas base + 1 por examen completo; `showToast()`.
+- `flushTime()` + `startTimeTracker()` → tiempo solo con pestaña visible (tick 10 s, vuelca cada 30 s).
+- `renderPlan()`, `renderProgress()`, `renderTodayStrip()`, `switchView(view)`, `bindNav()`, `bindPlan()`, `bindProgress()`.
+- `startSimulacroExam(exam)` → arranca Flash de 100 de un examen (botón en Progreso).
+- `initApp()` reemplaza al antiguo `load → render()`.
+
 ## Dónde tocar cada cosa
 
 | Quieres cambiar… | Toca… |
@@ -56,7 +76,11 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 | Colores / tipografía | variables `:root` y clases en `<style>` |
 | Pestañas y etiquetas de examen | `tools/sync_index.py` (`LABELS`, `ORDER`) |
 | Preguntas | `serums_banco_data.js` + `tools/` (skill `serums-datos`) |
-| Comportamiento de "Desmarcar" | `desmarcarBank()` (RN-16) |
+| Comportamiento de "Desmarcar" | `desmarcarBank()` (RN-16/RN-24) |
+| Horas/días del plan | `planHorizon()`, `planAllowed()`, `buildPlanDays()` (RN-22) |
+| Medallas | `baseBadges()` / `examBadges()` (RN-25) |
+| Reglas del conteo diario | `trackAnswer()` (RN-23) |
+| Medición de tiempo | `startTimeTracker()` / `flushTime()` (RN-26) |
 
 ## Reglas de edición (obligatorias)
 
@@ -76,6 +100,11 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - `render()` usa `.chip.active`; los chips de Flash usan `.chip.selected` (no mezclar).
 - El listener de `#bankContent` y el de `#examFilter` pueden dispararse por delegación: usa `closest()`.
 - `flash.marks` se indexa por **posición** (`idx`), no por `exam:n`.
+- `flash` y otras `const` de nivel superior **sí** se pueden leer desde `page.evaluate` (binding global), pero **no** están en `window`. En cambio `EXAMES` no se expone así: no lo busques con `window.EXAMES`.
+- El chip “Desmarcar” (`#btnReset`) también tiene clase `.chip` y vive dentro de `#examFilter`: al contar exámenes, exclúyelo (`data-exam` nulo).
+- `#flashCustomN` define N personalizado; si lo cambias por JS, dispara `input` para actualizar el tiempo estimado.
+- El timer del Flash solo repinta en el primer tick (1 s): tras iniciar, el texto puede quedar un instante con el valor anterior.
+- `serums_progress` y `serums_marks` son **independientes**: no mezcles sus operaciones de borrado (RN-24).
 
 ## Checklist al cerrar
 
@@ -83,7 +112,11 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - [ ] 500 tarjetas en "Todas"; 100 por examen.
 - [ ] Marcar → resultado + respuesta + botón IA.
 - [ ] Recargar → la marca persiste.
-- [ ] "Desmarcar" en examen borra solo ese; en "Todas" borra todo.
+- [ ] "Desmarcar" en examen borra solo ese; en "Todas" borra todo; **no** toca `serums_progress`.
 - [ ] Flash: config → iniciar → responder → siguiente → resultados.
 - [ ] Timer cuenta y termina a 0.
+- [ ] Nav Practicar/Mi plan/Progreso cambia de vista sin romper el banco.
+- [ ] Plan: crear (semanal/mensual/anual) → hoy/semana/próximos; recargar → persiste.
+- [ ] Progreso: medallas, avance por examen y "Rendir simulacro de 100".
+- [ ] "Reiniciar progreso" borra progreso y **no** las marcas.
 - [ ] Sin errores en consola.

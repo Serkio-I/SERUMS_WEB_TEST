@@ -91,6 +91,8 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-11-30 | Crear arnés del proyecto (skills + comandos + AGENTS.md) para que otra IA continúe | `.opencode/`, `ARNES.md` |
 | 2026-11-30 | Idioma de la app y de las respuestas: **tuteo neutro peruano**, sin voseo | este archivo, `AGENTS.md` global |
 | 2026-11-30 | El token del remote se deja como está (decisión del usuario). No imprimirlo ni commitearlo | — |
+| 2026-11-30 | Sección **Practicar** (Libre + Flash), plan semanal/mensual/anual por días, progreso, rachas, tiempo en app, medallas y refuerzos tipo compañero | `index.html`, RN-21…RN-26, T-11 |
+| 2026-11-30 | “Desmarcar” nunca borra preguntas ni progreso; “Reiniciar progreso” nunca borra marcas | `index.html`, RN-24 |
 
 ## 9. Cómo actualizar este arnés
 

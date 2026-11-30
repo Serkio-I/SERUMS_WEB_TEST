@@ -81,6 +81,20 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 
 **RN-20 · Idioma y tono.** Español, tuteo neutro peruano. Sin voseo en textos de la app.
 
+## H. Estudio guiado (Practicar, plan y progreso)
+
+**RN-21 · Tres secciones.** La app se organiza en **Practicar | Mi plan | Progreso**. Todo el estudio vive en **Practicar**, que contiene **Libre** (el antiguo Modo Simulacro) y **Flash**.
+
+**RN-22 · Plan de estudio.** El alumno define: horizonte (**semanal 7 / mensual 30 / anual 365 días**), días de estudio (L–V, L–S o todos), meta diaria de preguntas, enfoque (todos los exámenes o uno) y fecha de inicio. La app lo **desglosa por días** y muestra hoy, la semana y los próximos días.
+
+**RN-23 · Cumplimiento diario.** Una pregunta cuenta **una vez por día** para la meta (clave `examen:n`). Re-practicar la misma pregunta **otro día** vuelve a contar. Un día se cumple cuando las preguntas respondidas ese día **≥ meta**.
+
+**RN-24 · Progreso separado de marcas.** El progreso (tiempo en la app, rachas, plan, simulacros y medallas) se guarda en `localStorage['serums_progress']` y es **independiente** de `serums_marks`. **"Desmarcar"** borra solo marcas; **"Reiniciar progreso"** borra solo progreso. Ninguno toca al otro.
+
+**RN-25 · Refuerzos y medallas.** La app actúa como compañero: mensajes positivos/negativos según el avance, racha de actividad (días seguidos con ≥1 pregunta), racha de plan (días seguidos cumplidos) y **medallas** por hitos (primer paso, examen completo, coleccionista 500, rachas 3/7/30, plan 1/7/30, Flash 1/10, perfecto, precisión 80 %, tiempo 1 h/10 h).
+
+**RN-26 · Tiempo en la app.** Se mide con un tick de 10 s **solo con la pestaña visible**; se vuelca cada 30 s o al ocultar/cerrar la pestaña. No se mide tiempo en segundo plano.
+
 ## Resumen de cambios a implementar (para trazabilidad)
 
 | ID | Cambio | Prioridad |
@@ -90,3 +104,4 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 | RN-08/09 | Timer + puntaje | Alta (T-03) |
 | RN-12 | Pantalla de resultados separada | Alta (T-06) |
 | RN-15 | Guardar resultado como imagen | Media (T-07) |
+| RN-21…RN-26 | Practicar + plan + progreso + medallas | Alta (T-11) ✅ |

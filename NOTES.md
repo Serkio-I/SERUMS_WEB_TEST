@@ -14,6 +14,16 @@ Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`
 - Índice técnico: `.opencode/README.md`. Manual humano: `ARNES.md`.
 - Verificado que OpenCode detecta las 5 skills en vivo.
 
+## Practicar + plan + progreso (2026-11-30)
+
+- **Navegación de 3 secciones**: Practicar | Mi plan | Progreso. Practicar contiene **Libre** (Simulacro) y **Flash**.
+- **Mi plan**: semanal/mensual/anual, días L–V/L–S/todos, meta diaria, enfoque por examen, inicio. Desglose por días + hoy/semana/próximos.
+- **Progreso**: preguntas, acierto, tiempo en app, rachas, días de plan, simulacros, avance por examen y **19 medallas** (14 base + 5 por examen completo).
+- Persistencia en `localStorage['serums_progress']` (separado de `serums_marks`). “Desmarcar” no toca progreso; “Reiniciar progreso” no toca marcas.
+- Flash registra sesiones; “Rendir simulacro de 100” por examen.
+- Verificado con Playwright: plan, persistencia, Flash de 3 y de 100, medallas, Desmarcar, Reiniciar, móvil 390 px, 0 errores de consola.
+- Detalle en `docs/02_REGLAS_NEGOCIO.md` (RN-21…RN-26) y `docs/05_TAREAS_Y_CHANGELOG.md` (T-11, v0.5).
+
 ## Estado actual (2026-11-24)
 
 - **500 preguntas** integradas y verificadas en `index.html`.
@@ -68,10 +78,11 @@ python tools/registro.py check
 
 ## Pendientes
 
-1. **Modo Flash**: T-03 (config) ✅ · T-04 (motor) ✅ · T-05 (timer) ✅ · T-06 (resultados) ✅ · T-07 (guardar imagen) ✅ · T-08 (casos borde) ⬜ · T-09 (docs/tests) ⬜ · T-10 (deploy/PWA) ⬜.
-2. Importar 2024-II · Medicina II (100 oficiales) → banco 600.
-3. Generar 25 desde anemia (ficha lista). Inmunizaciones: OCR pendiente.
-4. Deploy: activar GitHub Pages.
+1. **Modo Flash**: T-03…T-07 ✅ · T-08 (casos borde) ⬜ · T-09 (docs/tests) ⬜ · T-10 (deploy/PWA) ⬜.
+2. **Estudio guiado (T-11)** ✅: Practicar + plan + progreso + medallas, verificado 2026-11-30.
+3. Importar 2024-II · Medicina II (100 oficiales) → banco 600.
+4. Generar 25 desde anemia (ficha lista). Inmunizaciones: OCR pendiente.
+5. Deploy: activar GitHub Pages.
 
 ## Avance 2026-11-24 (subido)
 

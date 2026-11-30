@@ -8,7 +8,7 @@ Cuando la tarea toca la app: interfaz, botones, pestañas, modos, estilos, resul
 
 ## Qué contiene
 - Mapa de `index.html` por zonas (CSS, HTML, datos, lógica).
-- Lista de funciones clave del Simulacro y del Flash.
+- Lista de funciones clave del Simulacro, del Flash y de Progreso/Plan.
 - Tabla "quiero cambiar X → toco Y".
 - Reglas de edición, trampas conocidas y checklist.
 

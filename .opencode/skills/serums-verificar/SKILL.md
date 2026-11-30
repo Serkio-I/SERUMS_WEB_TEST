@@ -63,7 +63,16 @@ python -m http.server 8765 --bind 127.0.0.1
 | 9 | Timer hasta 0 | Termina y va a resultados |
 | 10 | Resultados | Correctas e incorrectas separadas, cada una con IA |
 | 11 | Guardar resultado | Descarga PNG con puntaje, exámenes y N |
-| 12 | Consola | 0 errores |
+| 12 | Nav Practicar / Mi plan / Progreso | Cambia de vista sin errores; banco intacto |
+| 13 | Crear plan (mensual, L–S, 20/día) | 26 días, 520 preguntas; "Hoy", semana y próximos |
+| 14 | Recargar tras crear plan | Plan y progreso persisten |
+| 15 | Marcar 1 pregunta | `serums_progress.daily[hoy].q` = 1 y badge “Primer paso” |
+| 16 | Terminar un Flash de 3 | Sesión registrada (n=3) + badge “Primer Flash” |
+| 17 | “Rendir simulacro de 100” | Flash de 100 con timer 120:00 |
+| 18 | “Desmarcar” | Borra marcas; `serums_progress` y plan intactos |
+| 19 | “Reiniciar progreso” | Borra progreso/plan; `serums_marks` intacto |
+| 20 | Móvil 390 px | Nav, tarjetas, plan y progreso legibles |
+| 21 | Consola | 0 errores |
 
 ### Con Playwright
 
@@ -71,8 +80,10 @@ python -m http.server 8765 --bind 127.0.0.1
 - Contar `.q-card` (500 en "Todas").
 - Clic en `.q-card:first-child .opt:first-child`; verificar `.result` visible y `.deep-btn` visible.
 - Recargar y verificar `.opt.selected` = 1.
-- Clic en `#btnReset` y verificar `localStorage['serums_marks']` = `{}`.
-- Flash: elegir `data-n="3"`, `#flashStart`, responder, `#flashNext`, verificar `#flashPhaseDone` visible.
+- Flash: elegir `data-n="10"` (o `#flashCustomN`), `#flashStart`, responder, `#flashNext`, verificar `#flashPhaseDone` visible.
+- Plan: `#appNav [data-view="plan"]`, set `#planScope/#planDays/#planDaily/#planFocus/#planStart`, clic `#planCreate`; verificar `serums_progress.plan.days.length`.
+- Desmarcar: clic `#btnReset`; `serums_marks` = `{}` pero `serums_progress.daily`/`badges` siguen.
+- Reiniciar: `#appNav [data-view="progreso"]` → `#progressReset` (aceptar confirm); `serums_progress` = null pero `serums_marks` sigue.
 - Limpiar el `localStorage` de prueba al terminar.
 
 ## 4. Publicación
@@ -91,6 +102,7 @@ Solo si corresponde: abrir la URL de Pages y forzar recarga (Ctrl+F5). Debe most
 
 - [ ] `node --check` OK.
 - [ ] `stats` y `check` OK.
-- [ ] Checklist de navegador completo.
+- [ ] Checklist de navegador completo (incluye nav/plan/progreso).
+- [ ] `serums_marks` y `serums_progress` se borran por separado.
 - [ ] Servidor cerrado y temporales propios borrados.
 - [ ] Si cambió el comportamiento: actualiza `docs/05_TAREAS_Y_CHANGELOG.md` y `NOTES.md`.
