@@ -99,7 +99,7 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-11-30 | Las **metas de estudio se fijan en % del examen** (0–100) y la app las **divide en preguntas/día** (`round(pct/100 × preguntas del examen / días del plan)`); el plan guarda `plan.goal = { exam, pct }` | `index.html`, RN-29, T-14 |
 | 2026-11-30 | **Certificar temas con medalla** (miniquiz máx. 20, aprueba con 75 %), **mascota** según el avance del día y **% con colores** rojo/naranja/verde/amarillo | `index.html`, RN-30…RN-33, T-15 |
 | 2026-11-30 | **Todo lo del proyecto se guarda dentro de la carpeta, aunque sea temporal**: pruebas, capturas y respaldos van en `_tmp/` (ignorado por git), nunca en `%TEMP%` ni fuera | `.gitignore`, skill `serums-verificar` |
-| 2026-11-30 | La mascota no usa emojis: es **Doki**, un médico propio en SVG inline (5 estados de ánimo) | `index.html` (`mascotSVG`), RN-32 |
+| 2026-11-30 | Mascota: ni emojis ni “Doki” (médico humano, se veía infantil y muy pequeño). Ahora es **Pacha, alpaca doctora** en SVG propio: animada, estilo app de hábitos, amigable para chicas **sin rosado** (crema + violeta + turquesa), **grande** en Practicar (84 px + globo) y Progreso (120 px). No copiar personajes de otras apps | `index.html` (`mascotSVG`, `moodLine`), RN-32 |
 | 2026-11-30 | Lección: el commit `b0409e9` rompió producción (script anidado, CSS fuera de `<style>`, `docs/05` sobrescrito). **Antes de commitear: 1 solo `<script>` y 1 solo `<style>`, `node --check` y Playwright.** Restaurado y reimplementado | `docs/05` (T-15), skill `serums-verificar` |
 
 ## 9. Cómo actualizar este arnés

@@ -106,13 +106,17 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 
 **RN-31 · Miniquiz de certificación.** Es un Flash con **n = min(20, preguntas del tema)** preguntas al azar del tema, de **todos** los exámenes, con **72 s por pregunta** (RN-08) y el mismo flujo y resultados del Flash. Se **aprueba** con `aciertos ≥ ceil(0,75 × n)` (15 de 20; 7 de 9; 4 de 5). Al terminar, `#flashTopicNote` dice si ganó la medalla o cuántos aciertos le faltaron. Se puede repetir cuantas veces quiera. ✅
 
-**RN-32 · Mascota según el avance del día.** La mascota es **Doki**, un médico dibujado en SVG inline (gorro quirúrgico turquesa con cruz, bata blanca, ambo y estetoscopio; sin imágenes externas). Aparece en **Practicar** (franja de hoy), en **Mi plan** (“Hoy”) y como avatar del compañero en **Progreso**, y su cara refleja el % del día (`dayProgress`):
-- 0–33 %: triste (cejas caídas, lágrima, inclinado y apagado).
-- 34–66 %: neutral (boca recta, de lado).
-- 67–99 %: feliz (ojos cerrados de alegría, sonrisa, rubor; salta suave).
-- Día completo (`dayComplete`): súper (ojos de estrella, estrellas alrededor; salta).
-- Sin meta ni tareas hoy: descanso (ojos cerrados, “z z”, respira).
-Se recalcula en cada repintado (al responder, marcar una meta o cambiar de vista). La animación se desactiva con `prefers-reduced-motion`. ✅
+**RN-32 · Mascota según el avance del día.** La mascota es **Pacha**, una **alpaca doctora** (personaje original y peruano) dibujada en SVG inline: copete de lana, orejas largas con interior lavanda, pestañas, bata blanca, ambo violeta, credencial turquesa y estetoscopio. Paleta crema + violeta + turquesa (amigable, no infantil, sin rosado). Sin imágenes externas.
+- **Dónde y tamaño:** grande en **Practicar** (84 px, con globo de diálogo y la barra del día), 120 px en **Progreso** (compañero) y 40 px en “Hoy” de **Mi plan**.
+- **Siempre viva:** respira/flota, parpadea, mueve una oreja y el estetoscopio se balancea.
+- **Estados según el % del día** (`dayProgress`):
+  - 0–33 %: triste (cejas caídas, párpados bajos, orejas caídas, lágrima que cae, se balancea).
+  - 34–66 %: neutral (concentrada).
+  - 67–99 %: feliz (ojos sonrientes, boca abierta, rubor; salta).
+  - Día completo (`dayComplete`): súper (ojos con brillo de estrella, salto con rebote, confeti y estrellas que titilan).
+  - Sin meta ni tareas hoy: descanso (ojos cerrados, orejas relajadas, “Z z” que suben, respira).
+- **Globo de diálogo** (`moodLine`): frase corta por estado; sin plan ni metas: “Hola, soy Pacha. Crea tu plan en Mi plan y te acompaño cada día.”
+Se recalcula en cada repintado (al responder, marcar una meta o cambiar de vista). Todas las animaciones se apagan con `prefers-reduced-motion`. ✅
 
 **RN-33 · Colores por % de avance.** Barras y porcentajes de avance (franja de hoy, “Hoy” y resumen general de Mi plan, semana) usan:
 - 0–33 %: rojo `#ff5f57`.

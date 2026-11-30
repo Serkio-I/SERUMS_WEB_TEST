@@ -77,7 +77,8 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - `certBadges()` → 1 medalla `cert-<tema>` por tema certificable (entra en `allBadges()`).
 - `addTask()` ofrece el modal; `taskRowHTML()` pinta `[data-cert]` o “Certificado”. Clic en `[data-cert]` → listener en `document` (fase de captura) dentro de `bindPlan()`.
 - `pctLevel(pct)` → `lvl-low|lvl-mid|lvl-high|lvl-max`; `progressBarHTML(pct, style)`; clase `.pct` para el texto.
-- `MOODS`, `moodFor(p)`, `mascotSVG(mood)` (dibujo de **Doki** en SVG inline, viewBox 64×64), `svgStar()`, `mascotHTML(p, size)` (`size = "sm"` para 28 px) → mascota en `#todayStrip`, “Hoy” de Mi plan y `#companionAvatar` (64 px).
+- `MASCOT_NAME = "Pacha"`, `MOODS` (`label` + `line`), `moodFor(p)`, `moodLine(p)`, `mascotSVG(mood)` (alpaca doctora en SVG inline, viewBox 120×120), `svgStar()`, `mascotHTML(p, size)` (`size = "sm"` → 40 px). Tamaños por CSS: `#todayStrip` 84 px (con `.bubble` + `.hero-stats`), `#companionAvatar` 120 px.
+- Animación por clases dentro del SVG: `.mc-char` (cuerpo), `.mc-eyes` (parpadeo), `.mc-ear-l/-r`, `.mc-steth`, `.mc-shadow`, `.mc-tear`, `.mc-z`, `.mc-conf`, `.mc-spark`; estados con `.mascot.m-<estado>`. Usan `transform-box: fill-box`. No pongas `transform` CSS en elementos que ya tengan atributo `transform` (el confeti solo anima `opacity`).
 
 ### Tareas y metas (plan personalizado)
 - `taskId()`, `tasksFor(p, date)`, `tasksDoneCount(p)`, `taskDayDone(p, date)`, `taskStreak(p)`, `dayComplete(p, date)`, `dayProgress(p, date)`, `overallProgress(p)`, `examCountdown(p)`.

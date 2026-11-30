@@ -149,7 +149,7 @@
 ### v0.9 — 2026-11-30
 - **Fix de producción**: `b0409e9` dejó la app sin cargar (script anidado + CSS suelto + función duplicada). Restaurado desde `1ec6a7f`.
 - **Certificación por tema** (RN-30/31): modal al agregar una meta con tema del banco, botón “Certificar” en la meta, miniquiz (máx. 20, 72 s c/u), aprobación con 75 %, medalla “Médico [especialidad]”. Guardado en `serums_progress.certs`.
-- **Mascota** (RN-32): **Doki**, médico en SVG propio (gorro con cruz, bata, estetoscopio) con 5 caras: triste / neutral / feliz / súper / descanso según el % del día. Reemplaza a los emojis por pedido del usuario. Animación respeta `prefers-reduced-motion`.
+- **Mascota** (RN-32): **Pacha**, alpaca doctora en SVG propio (crema + violeta + turquesa), con 5 estados animados (triste / neutral / feliz / súper / descanso), parpadeo, orejas y estetoscopio en movimiento. Grande en Practicar con globo de diálogo (`moodLine`) y en Progreso. Reemplaza a los emojis y luego a “Doki” (médico humano), que al usuario no le gustaron: pidió algo más animado, menos infantil, tipo apps de hábitos, amigable para chicas sin rosado, y visible en grande. Animación respeta `prefers-reduced-motion`.
 - **Colores de avance** (RN-33): rojo / naranja / verde / amarillo en barras y %.
 - `topicOf` con regex por prefijo de palabra (89 → 105 preguntas etiquetadas). Medallas totales: 30.
 - `docs/05` restaurado (había sido sobrescrito con `02`).
