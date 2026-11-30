@@ -83,6 +83,8 @@
 **Aceptación:**
 - [ ] URL pública funcionando en el celular.
 
+### T-12 · Plan personalizado (metas/tareas) — **✅ HECHO 2026-11-30**
+
 ### T-11 · Practicar + Mi plan + Progreso + medallas — **✅ HECHO 2026-11-30**
 **Qué:** navegación de 3 secciones (Practicar, Mi plan, Progreso). En Practicar viven Libre (Simulacro) y Flash. Plan semanal/mensual/anual desglosado por días, cumplimiento diario, rachas, tiempo en app, medallas y refuerzos tipo compañero.
 **Aceptación:**
@@ -96,9 +98,27 @@
 - [x] `node --check` OK; 0 errores de consola; móvil 390 px OK.
 - [x] Fix: `flashFinish()` ahora deja `flash.phase = "done"` (ya no pide “Flash en curso” al iniciar otro simulacro).
 
+### T-12 · Plan personalizado (metas/tareas) — **✅ HECHO 2026-11-30**
+**Qué:** el plan ya no es solo preguntas. El alumno agrega **metas/tareas** propias (tema, tipo, día, meta opcional) con check diario; el día se completa si las tareas y la meta de preguntas se cumplen; % por día y global; racha de metas; cuenta regresiva al examen.
+**Aceptación:**
+- [x] Metas con título, tipo (Teoría/Práctica/Preguntas/Repaso), día y meta opcional.
+- [x] Día completo = tareas del día + meta de preguntas (si existe).
+- [x] % de avance por día y global.
+- [x] Racha de metas + medallas (meta-1, meta-10, tareas-3, tareas-7).
+- [x] Cuenta regresiva al examen (`plan.examDate`).
+- [x] Compañero incorpora tareas pendientes.
+- [x] Verificado con Playwright (agregar, toggle, streak, countdown, plan con examDate).
+
 ---
 
 ## Changelog
+
+### v0.6 — 2026-11-30
+- **Plan personalizado**: metas/tareas propias (tema, tipo, día, meta). Check diario.
+- Día completo = tareas + meta de preguntas. % de avance por día y global.
+- Racha de metas + medallas nuevas (meta-1, meta-10, tareas-3, tareas-7). Badges totales: 23.
+- Cuenta regresiva al examen (`plan.examDate`). Avance general en resumen.
+- Verificado: tareas agregar/toggle/streak, plan con examDate, crear plan (mensual L-S, 15/día).
 
 ### v0.5 — 2026-11-30
 - **Sección Practicar** con dos modos: Libre (Simulacro) y Flash. Navegación de 3 secciones: **Practicar | Mi plan | Progreso**.

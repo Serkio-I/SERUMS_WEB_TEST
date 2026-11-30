@@ -73,6 +73,10 @@ python -m http.server 8765 --bind 127.0.0.1
 | 19 | “Reiniciar progreso” | Borra progreso/plan; `serums_marks` intacto |
 | 20 | Móvil 390 px | Nav, tarjetas, plan y progreso legibles |
 | 21 | Consola | 0 errores |
+| 22 | Metas: agregar | Tarea con título/tipo/día/amount |
+| 23 | Metas: toggle | Marcar hecho → racha y % suben |
+| 24 | Plan con examDate | Cuenta regresiva renderiza |
+| 25 | Badges totales | 23 desbloqueables (19 anteriores + 4 de metas) |
 
 ### Con Playwright
 
@@ -85,6 +89,8 @@ python -m http.server 8765 --bind 127.0.0.1
 - Desmarcar: clic `#btnReset`; `serums_marks` = `{}` pero `serums_progress.daily`/`badges` siguen.
 - Reiniciar: `#appNav [data-view="progreso"]` → `#progressReset` (aceptar confirm); `serums_progress` = null pero `serums_marks` sigue.
 - Limpiar el `localStorage` de prueba al terminar.
+- Metas: `#taskAdd` → set `#taskTitle/#taskType/#taskDate/#taskAmount` → click → verificar `#taskList .task-row` y `#tasksSummary`.
+- Toggle: click en `[data-check]` → verificar `#taskList .task-row.done` y `taskStreak`.
 
 ## 4. Publicación
 

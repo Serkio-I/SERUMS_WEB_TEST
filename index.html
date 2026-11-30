@@ -181,6 +181,22 @@
     .exam-row .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .82rem; font-weight: 700; }
     .exam-row .mini { font-size: .7rem; color: var(--text-light); font-weight: 600; white-space: nowrap; }
     .exam-row button { padding: 8px; border-radius: 8px; border: none; background: var(--primary); color: #fff; font-weight: 700; font-size: .75rem; cursor: pointer; }
+    .countdown { background: linear-gradient(135deg,#e8f5e9,#d7ecdb); border: 1px solid #b7d9bd; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: .82rem; font-weight: 700; color: #2e7d32; }
+    .countdown.warn { background: linear-gradient(135deg,#fff7e6,#ffe9cf); border-color: #f0d9a8; color: #a05a00; }
+    .countdown.bad { background: #fdecea; border-color: #f5c6c2; color: #c62828; }
+    .task-row { display: flex; align-items: flex-start; gap: 10px; border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; background: var(--bg); }
+    .task-row.done { background: var(--correct-bg); border-color: #9ccc9f; }
+    .task-row .chk { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--border); background: #fff; flex: 0 0 auto; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .75rem; color: #fff; margin-top: 1px; }
+    .task-row.done .chk { background: var(--correct); border-color: var(--correct); }
+    .task-body { flex: 1; min-width: 0; }
+    .task-title { font-size: .84rem; font-weight: 700; line-height: 1.3; word-wrap: break-word; }
+    .task-row.done .task-title { text-decoration: line-through; opacity: .7; }
+    .task-meta { font-size: .7rem; color: var(--text-light); margin-top: 3px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .task-del { border: none; background: transparent; color: #c62828; font-size: 1.05rem; cursor: pointer; padding: 0 2px; flex: 0 0 auto; }
+    .tag.type-teoria { background: #e7f0ff; color: #2b5fa8; }
+    .tag.type-practica { background: #fff1e0; color: #a05a00; }
+    .tag.type-preguntas { background: #e9f7ee; color: #2e7d32; }
+    .tag.type-repaso { background: #f3e8ff; color: #6b3fa0; }
     .toast-host { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 100; display: flex; flex-direction: column; gap: 8px; width: min(440px,92vw); }
     .toast { background: #3d2a14; color: #fff; padding: 12px 14px; border-radius: 12px; font-size: .82rem; box-shadow: 0 6px 24px rgba(0,0,0,.25); animation: toastIn .3s ease; }
     .toast.gold { background: linear-gradient(135deg,#a67c4e,#c49c63); }
@@ -280,7 +296,7 @@
       <div class="card">
         <h2>Mi plan de estudio</h2>
         <div id="planEmpty">
-          <p class="muted">Define tu plan y te lo divido por días. Después te ayudo a cumplirlo y te doy medallas.</p>
+          <p class="muted">Arma tu plan como quieras: con preguntas diarias, con tus propios temas y metas, o con ambos. Tú pones el día y yo te sigo.</p>
           <div class="field">
             <label for="planScope">Horizonte</label>
             <select id="planScope">
@@ -300,7 +316,7 @@
             </div>
             <div class="field">
               <label for="planDaily">Preguntas por día</label>
-              <input type="number" id="planDaily" min="1" max="200" value="20" inputmode="numeric">
+              <input type="number" id="planDaily" min="0" max="200" value="20" inputmode="numeric">
             </div>
           </div>
           <div class="form-row">
@@ -313,10 +329,15 @@
               <input type="date" id="planStart">
             </div>
           </div>
+          <div class="field">
+            <label for="planExamDate">Fecha del examen (opcional)</label>
+            <input type="date" id="planExamDate">
+          </div>
           <div class="plan-preview" id="planPreview"></div>
           <button class="btn-primary" id="planCreate" type="button">Crear plan</button>
         </div>
         <div id="planActive" hidden>
+          <div class="countdown" id="planExamCountdown" hidden></div>
           <div id="planSummary"></div>
           <div id="planToday"></div>
           <div class="week-strip" id="planWeek"></div>
@@ -328,6 +349,37 @@
             <button class="btn-danger" id="planDelete" type="button">Borrar plan</button>
           </div>
         </div>
+      </div>
+
+      <div class="card" id="tasksCard">
+        <h2>Mis metas y tareas</h2>
+        <p class="muted">Agrega lo que quieras estudiar: temas, capítulos, práctica, repaso. Tú pones el día y la app te sigue. No necesitas crear un plan de preguntas para usarlo.</p>
+        <div class="field">
+          <label for="taskTitle">Tema / meta</label>
+          <input id="taskTitle" type="text" placeholder="Ej: Terminar capítulo 3 de Pediatría" autocomplete="off">
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="taskType">Tipo</label>
+            <select id="taskType">
+              <option value="teoria">Teoría</option>
+              <option value="practica">Práctica</option>
+              <option value="preguntas">Preguntas</option>
+              <option value="repaso">Repaso</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="taskDate">Día</label>
+            <input type="date" id="taskDate">
+          </div>
+        </div>
+        <div class="field">
+          <label for="taskAmount">Meta (opcional)</label>
+          <input id="taskAmount" type="text" placeholder="Ej: 2 horas · 50 preguntas · 1 capítulo" autocomplete="off">
+        </div>
+        <button class="btn-primary" id="taskAdd" type="button">Agregar meta</button>
+        <div id="tasksSummary" class="muted" style="margin-top:12px"></div>
+        <div class="plan-list" id="taskList" style="margin-top:8px"></div>
       </div>
     </section>
 
@@ -344,6 +396,7 @@
           <div class="stat"><div class="k">Tiempo</div><div class="v" id="statTime">0m</div></div>
           <div class="stat"><div class="k">Racha</div><div class="v" id="statStreak">0</div></div>
           <div class="stat"><div class="k">Días de plan</div><div class="v" id="statPlan">—</div></div>
+          <div class="stat"><div class="k">Metas</div><div class="v" id="statTasks">0</div></div>
           <div class="stat"><div class="k">Simulacros</div><div class="v" id="statSim">0</div></div>
         </div>
       </div>
@@ -1013,11 +1066,12 @@
         version: 1,
         createdAt: new Date().toISOString(),
         plan: null,
+        tasks: [],
         daily: {},
         sessions: [],
         badges: {},
         totals: { sec: 0 },
-        best: { activity: 0, plan: 0 }
+        best: { activity: 0, plan: 0, tasks: 0 }
       };
     }
 
@@ -1028,10 +1082,12 @@
         const p = JSON.parse(raw);
         if (!p || typeof p !== "object") return defaultProgress();
         p.daily = p.daily || {};
+        p.tasks = p.tasks || [];
         p.sessions = p.sessions || [];
         p.badges = p.badges || {};
         p.totals = p.totals || { sec: 0 };
-        p.best = p.best || { activity: 0, plan: 0 };
+        p.best = p.best || { activity: 0, plan: 0, tasks: 0 };
+        if (p.best.tasks === undefined) p.best.tasks = 0;
         return p;
       } catch (e) { return defaultProgress(); }
     }
@@ -1106,6 +1162,84 @@
       }
       return days;
     }
+
+    // ===== Metas y tareas personalizadas =====
+    function taskId() { return "t" + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36); }
+    function tasksFor(p, date) { return (p.tasks || []).filter(function (t) { return t.date === date; }); }
+    function tasksDoneCount(p) { return (p.tasks || []).filter(function (t) { return t.done; }).length; }
+    function taskDayDone(p, date) {
+      const ts = tasksFor(p, date);
+      if (!ts.length) return null;
+      return ts.every(function (t) { return t.done; });
+    }
+    function taskStreak(p) {
+      const tasks = p.tasks || [];
+      if (!tasks.length) return 0;
+      const dates = {};
+      let minDate = null;
+      tasks.forEach(function (t) {
+        dates[t.date] = dates[t.date] || [];
+        dates[t.date].push(t);
+        if (!minDate || t.date < minDate) minDate = t.date;
+      });
+      const t = todayISO();
+      let cur = 0;
+      const d = parseISO(t);
+      while (isoDate(d) >= minDate) {
+        const iso = isoDate(d);
+        const ts = dates[iso];
+        if (ts && !ts.every(function (x) { return x.done; })) {
+          if (iso === t) { d.setDate(d.getDate() - 1); continue; }
+          break;
+        }
+        if (ts) cur++;
+        d.setDate(d.getDate() - 1);
+      }
+      return cur;
+    }
+    function dayComplete(p, date) {
+      const day = planDay(p, date);
+      const ts = tasksFor(p, date);
+      if (!day && !ts.length) return null;
+      const rec = p.daily[date];
+      const qOk = !day || ((rec && (rec.q || 0)) >= day.target);
+      const tOk = !ts.length || ts.every(function (t) { return t.done; });
+      return qOk && tOk;
+    }
+    function dayProgress(p, date) {
+      const day = planDay(p, date);
+      const ts = tasksFor(p, date);
+      const parts = [];
+      if (day && day.target > 0) {
+        const rec = p.daily[date];
+        parts.push(Math.min(1, ((rec && (rec.q || 0)) || 0) / day.target));
+      }
+      if (ts.length) {
+        const done = ts.filter(function (t) { return t.done; }).length;
+        parts.push(done / ts.length);
+      }
+      if (!parts.length) return null;
+      return parts.reduce(function (a, b) { return a + b; }, 0) / parts.length;
+    }
+    function overallProgress(p) {
+      const qTotal = (p.plan && p.plan.days) ? p.plan.days.reduce(function (a, d) { return a + (d.target || 0); }, 0) : 0;
+      let qDone = 0;
+      if (p.plan && p.plan.days) p.plan.days.forEach(function (d) {
+        const rec = p.daily[d.date];
+        qDone += Math.min(d.target || 0, (rec && (rec.q || 0)) || 0);
+      });
+      const tTotal = (p.tasks || []).length;
+      const tDone = tasksDoneCount(p);
+      const total = qTotal + tTotal;
+      const done = qDone + tDone;
+      return { qTotal: qTotal, qDone: qDone, tTotal: tTotal, tDone: tDone, pct: total ? Math.round(done / total * 100) : 0 };
+    }
+    function examCountdown(p) {
+      if (!p.plan || !p.plan.examDate) return null;
+      const diff = Math.round((parseISO(p.plan.examDate) - parseISO(todayISO())) / 86400000);
+      return { days: diff, date: p.plan.examDate };
+    }
+
     function planDay(p, date) {
       if (!p.plan || !p.plan.days) return null;
       for (let i = 0; i < p.plan.days.length; i++) if (p.plan.days[i].date === date) return p.plan.days[i];
@@ -1118,14 +1252,14 @@
     function planDaysDone(p) {
       if (!p.plan || !p.plan.days) return 0;
       let n = 0;
-      p.plan.days.forEach(function (d) { if (planDayDone(p, d)) n++; });
+      p.plan.days.forEach(function (d) { if (dayComplete(p, d.date) === true) n++; });
       return n;
     }
     function planMissed(p) {
       if (!p.plan || !p.plan.days) return 0;
       const t = todayISO();
       let n = 0;
-      p.plan.days.forEach(function (d) { if (d.date < t && !planDayDone(p, d)) n++; });
+      p.plan.days.forEach(function (d) { if (d.date < t && dayComplete(p, d.date) === false) n++; });
       return n;
     }
     function activityStreak(p) {
@@ -1142,15 +1276,16 @@
       const days = p.plan.days.filter(function (d) { return d.date <= t; }).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
       if (!days.length) return 0;
       let i = days.length - 1;
-      if (days[i].date === t && !planDayDone(p, days[i])) i--;
+      if (days[i].date === t && dayComplete(p, days[i].date) !== true) i--;
       let cur = 0;
-      while (i >= 0 && planDayDone(p, days[i])) { cur++; i--; }
+      while (i >= 0 && dayComplete(p, days[i].date) === true) { cur++; i--; }
       return cur;
     }
     function updateBest(p) {
-      const a = activityStreak(p), pl = planStreak(p);
+      const a = activityStreak(p), pl = planStreak(p), tk = taskStreak(p);
       if (a > p.best.activity) p.best.activity = a;
       if (pl > p.best.plan) p.best.plan = pl;
+      if (tk > (p.best.tasks || 0)) p.best.tasks = tk;
       return p;
     }
 
@@ -1169,6 +1304,10 @@
         { id: "precision-80", icon: "🎯", name: "Puntería", desc: "80% de acierto con 50+ preguntas.", test: function (c) { return c.totalQ >= 50 && c.accuracy >= 0.8; } },
         { id: "tiempo-1h", icon: "⏳", name: "Una hora", desc: "Acumula 1 hora en la app.", test: function (c) { return c.sec >= 3600; } },
         { id: "tiempo-10h", icon: "🕰️", name: "Diez horas", desc: "Acumula 10 horas en la app.", test: function (c) { return c.sec >= 36000; } },
+        { id: "meta-1", icon: "📌", name: "Primera meta", desc: "Cumple tu primera meta o tarea.", test: function (c) { return c.tasksDone >= 1; } },
+        { id: "meta-10", icon: "📚", name: "Diez metas", desc: "Cumple 10 metas o tareas.", test: function (c) { return c.tasksDone >= 10; } },
+        { id: "tareas-3", icon: "🧗", name: "Constancia de 3", desc: "3 días seguidos cumpliendo tus metas.", test: function (c) { return c.bestTasks >= 3; } },
+        { id: "tareas-7", icon: "🏔️", name: "Constancia de 7", desc: "7 días seguidos cumpliendo tus metas.", test: function (c) { return c.bestTasks >= 7; } },
         { id: "coleccionista", icon: "🏆", name: "Coleccionista", desc: "Marca las 500 preguntas del banco.", test: function (c) { return c.totalMarks >= 500; } }
       ];
     }
@@ -1201,6 +1340,9 @@
         sessions: p.sessions.length,
         perfect: p.sessions.some(function (s) { return s.n >= 10 && s.ok === s.n; }),
         bestActivity: p.best.activity || 0,
+        bestTasks: p.best.tasks || 0,
+        tasksDone: tasksDoneCount(p),
+        taskStreak: taskStreak(p),
         planDone: planDaysDone(p),
         activity: activityStreak(p),
         planStreak: planStreak(p)
@@ -1307,7 +1449,9 @@
       }
       const start = document.getElementById("planStart");
       if (start && !start.value) start.value = todayISO();
-      ["planScope", "planDays", "planDaily", "planFocus", "planStart"].forEach(function (id) {
+      const taskDate = document.getElementById("taskDate");
+      if (taskDate && !taskDate.value) taskDate.value = todayISO();
+      ["planScope", "planDays", "planDaily", "planFocus", "planStart", "planExamDate"].forEach(function (id) {
         const el = document.getElementById(id);
         if (el) { el.addEventListener("input", planPreview); el.addEventListener("change", planPreview); }
       });
@@ -1317,12 +1461,19 @@
     function planPreview() {
       const scope = (document.getElementById("planScope") || {}).value || "mensual";
       const dpw = parseInt((document.getElementById("planDays") || {}).value || "6", 10);
-      const daily = Math.max(1, parseInt((document.getElementById("planDaily") || {}).value || "20", 10) || 20);
+      const daily = Math.max(0, parseInt((document.getElementById("planDaily") || {}).value || "0", 10) || 0);
       const start = (document.getElementById("planStart") || {}).value || todayISO();
+      const examDate = (document.getElementById("planExamDate") || {}).value || "";
       const days = buildPlanDays(start, scope, dpw, daily, "todas");
       const total = days.reduce(function (a, b) { return a + b.target; }, 0);
+      let txt = "<b>" + days.length + " días de estudio</b> · " + total + " preguntas en total · " + daily + " por día.";
+      if (daily === 0) txt = "<b>" + days.length + " días de estudio</b> · solo metas personales (0 preguntas).";
+      if (examDate) {
+        const diff = Math.round((parseISO(examDate) - parseISO(todayISO())) / 86400000);
+        txt += diff >= 0 ? " · examen en " + diff + " días." : " · la fecha del examen ya pasó.";
+      }
       const el = document.getElementById("planPreview");
-      if (el) el.innerHTML = "<b>" + days.length + " días de estudio</b> · " + total + " preguntas en total · " + daily + " por día.";
+      if (el) el.innerHTML = txt;
     }
 
     function fillPlanForm(plan) {
@@ -1333,24 +1484,134 @@
       set("planDaily", String(plan.daily));
       set("planFocus", plan.focus);
       set("planStart", plan.start);
+      set("planExamDate", plan.examDate || "");
       planPreview();
     }
 
     function createPlan() {
       const scope = document.getElementById("planScope").value;
       const dpw = parseInt(document.getElementById("planDays").value, 10);
-      const daily = Math.max(1, parseInt(document.getElementById("planDaily").value, 10) || 20);
+      const daily = Math.max(0, parseInt(document.getElementById("planDaily").value, 10) || 0);
       const focus = document.getElementById("planFocus").value;
       const start = document.getElementById("planStart").value || todayISO();
+      const examDate = (document.getElementById("planExamDate") || {}).value || "";
       const p = loadProgress();
       if (p.plan && !confirm("Ya tienes un plan. ¿Reemplazarlo?")) return;
       const days = buildPlanDays(start, scope, dpw, daily, focus);
-      p.plan = { scope: scope, start: start, horizon: planHorizon(scope), daysPerWeek: dpw, daily: daily, focus: focus, days: days, createdAt: Date.now() };
+      p.plan = { scope: scope, start: start, horizon: planHorizon(scope), daysPerWeek: dpw, daily: daily, focus: focus, examDate: examDate, days: days, createdAt: Date.now() };
       saveProgress(p);
       renderPlan();
+      renderTasks();
       renderTodayStrip();
       evaluateBadges();
       showToast("Plan creado: " + days.length + " días de estudio.", "gold");
+    }
+
+    function taskRowHTML(t) {
+      const type = t.type || "teoria";
+      const doneCls = t.done ? " done" : "";
+      const checkMark = t.done ? "OK" : "";
+      const sep = t.amount ? " - " + escapeHtml(t.amount) : "";
+      return '<div class="task-row' + doneCls + '" data-task="' + t.id + '">' +
+        '<button type="button" class="chk" data-check="' + t.id + '" aria-label="Marcar">' + checkMark + '</button>' +
+        '<div class="task-body">' +
+          '<div class="task-title">' + escapeHtml(t.title) + '</div>' +
+          '<div class="task-meta"><span class="tag type-' + type + '">' + typeLabel(type) + '</span>' +
+          '<span>' + fmtShortDate(t.date) + '</span>' +
+          (t.amount ? '<span>' + sep + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="task-del" data-del="' + t.id + '" aria-label="Borrar">x</button>' +
+      '</div>';
+    }
+    function typeLabel(type) {
+      return { teoria: "Teoria", practica: "Practica", preguntas: "Preguntas", repaso: "Repaso" }[type] || "Meta";
+    }
+    function escapeHtml(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function bindTaskCheckboxes(scope) {
+      if (!scope) return;
+      scope.querySelectorAll("[data-check]").forEach(function (b) {
+        b.addEventListener("click", function () { toggleTask(b.getAttribute("data-check")); });
+      });
+      scope.querySelectorAll("[data-del]").forEach(function (b) {
+        b.addEventListener("click", function () { deleteTask(b.getAttribute("data-del")); });
+      });
+    }
+
+    function addTask() {
+      const titleEl = document.getElementById("taskTitle");
+      const title = (titleEl ? titleEl.value : "") || "";
+      const t = title.trim();
+      if (!t) { showToast("Escribe el tema o la meta."); if (titleEl) titleEl.focus(); return; }
+      const type = document.getElementById("taskType").value;
+      const date = document.getElementById("taskDate").value || todayISO();
+      const amount = (document.getElementById("taskAmount") || { value: "" }).value || "";
+      const p = loadProgress();
+      p.tasks.push({ id: taskId(), title: t, type: type, date: date, amount: amount, done: false, createdAt: Date.now() });
+      updateBest(p);
+      saveProgress(p);
+      const titleEl2 = document.getElementById("taskTitle");
+      const amountEl = document.getElementById("taskAmount");
+      if (titleEl2) titleEl2.value = "";
+      if (amountEl) amountEl.value = "";
+      renderTasks();
+      renderPlan();
+      renderTodayStrip();
+      evaluateBadges();
+      showToast("Meta agregada para " + fmtShortDate(date) + ".", "gold");
+    }
+    function toggleTask(id) {
+      const p = loadProgress();
+      const t = (p.tasks || []).filter(function (x) { return x.id === id; })[0];
+      if (!t) return;
+      t.done = !t.done;
+      t.doneAt = t.done ? new Date().toISOString() : null;
+      updateBest(p);
+      saveProgress(p);
+      renderTasks();
+      renderPlan();
+      renderTodayStrip();
+      evaluateBadges();
+      const dc = dayComplete(p, t.date);
+      if (t.done) { if (dc === true) showToast("OK: dia completo por tus metas. Bien ahi.", "gold"); else showToast("Meta cumplida: " + escapeHtml(t.title), "gold"); }
+    }
+    function deleteTask(id) {
+      const p = loadProgress();
+      p.tasks = (p.tasks || []).filter(function (x) { return x.id !== id; });
+      updateBest(p);
+      saveProgress(p);
+      renderTasks();
+      renderPlan();
+      renderTodayStrip();
+      showToast("Meta borrada.");
+    }
+    function renderTasks() {
+      const p = loadProgress();
+      const list = document.getElementById("taskList");
+      const sum = document.getElementById("tasksSummary");
+      if (!list) return;
+      list.innerHTML = "";
+      const tasks = (p.tasks || []).slice().sort(function (a, b) {
+        if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+        return (a.done ? 1 : 0) - (b.done ? 1 : 0);
+      });
+      if (!tasks.length) {
+        list.innerHTML = '<div class="muted">Todavia no tienes metas. Agrega la primera arriba.</div>';
+      } else {
+        tasks.forEach(function (t) { list.insertAdjacentHTML("beforeend", taskRowHTML(t)); });
+      }
+      bindTaskCheckboxes(list);
+      if (sum) {
+        const doneCnt = tasksDoneCount(p);
+        const total = tasks.length;
+        const pct = total ? Math.round(doneCnt / total * 100) : 0;
+        let txt = "Metas cumplidas: <b>" + doneCnt + "</b> / " + total + " · " + pct + "%";
+        const st = taskStreak(p);
+        if (st > 0) txt += " · racha de metas: <b>" + st + "</b> OK";
+        sum.innerHTML = txt;
+      }
     }
 
     function renderPlan() {
@@ -1371,29 +1632,57 @@
       const t = todayISO();
       const todayDay = planDay(p, t);
       const todayQ = ((p.daily[t] || {}).q) || 0;
+      const todayTasks = tasksFor(p, t);
       const focusLabel = plan.focus === "todas" ? "Todos los exámenes" : (EXAM_LABELS[plan.focus] ? EXAM_LABELS[plan.focus].label : plan.focus);
+      const ov = overallProgress(p);
+      const cd = examCountdown(p);
+
+      const cdEl = document.getElementById("planExamCountdown");
+      if (cdEl) {
+        if (cd) {
+          cdEl.hidden = false;
+          if (cd.days < 0) { cdEl.className = "countdown bad"; cdEl.textContent = "El examen fue el " + fmtShortDate(cd.date) + " (" + Math.abs(cd.days) + " días atrás)."; }
+          else if (cd.days === 0) { cdEl.className = "countdown warn"; cdEl.textContent = "¡Hoy es el examen! Confía en lo que estudiaste."; }
+          else { cdEl.className = "countdown" + (cd.days <= 7 ? " warn" : ""); cdEl.textContent = "Examen el " + fmtShortDate(cd.date) + " · faltan " + cd.days + " días."; }
+        } else { cdEl.hidden = true; }
+      }
+
       const summary = document.getElementById("planSummary");
       if (summary) {
         summary.innerHTML =
           '<div class="muted">Plan ' + plan.scope + ' · ' + focusLabel + '</div>' +
-          '<div class="progress"><i style="width:' + (total ? Math.round(done / total * 100) : 0) + '%"></i></div>' +
+          '<div class="progress"><i style="width:' + ov.pct + '%"></i></div>' +
+          '<div class="muted">Avance general: <b>' + ov.pct + '%</b> · ' + ov.qDone + '/' + ov.qTotal + ' preguntas · ' + ov.tDone + '/' + ov.tTotal + ' metas</div>' +
           '<div class="muted">' + done + ' de ' + total + ' días cumplidos · ' + plan.daily + ' preguntas/día</div>';
       }
+
       const todayHost = document.getElementById("planToday");
       if (todayHost) {
-        if (todayDay) {
-          const pct = Math.min(100, Math.round(todayQ / todayDay.target * 100));
-          const cls = todayQ >= todayDay.target ? "progress ok" : "progress";
-          todayHost.innerHTML =
-            '<div class="card" style="margin:12px 0;background:var(--bg)">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Hoy · ' + fmtLongDate(t) + '</b><span class="muted">' + todayQ + ' / ' + todayDay.target + '</span></div>' +
-            '<div class="' + cls + '"><i style="width:' + pct + '%"></i></div>' +
-            '<div class="muted">' + (todayQ >= todayDay.target ? "Meta cumplida. Puedes seguir o descansar." : "Te faltan " + (todayDay.target - todayQ) + " preguntas.") + '</div></div>';
+        if (todayDay || todayTasks.length) {
+          const pctDay = dayProgress(p, t);
+          const pct = pctDay === null ? 0 : Math.round(pctDay * 100);
+          const cls = (dayComplete(p, t) === true) ? "progress ok" : "progress";
+          let html = '<div class="card" style="margin:12px 0;background:var(--bg)">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Hoy · ' + fmtLongDate(t) + '</b><span class="muted">' + pct + '%</span></div>' +
+            '<div class="' + cls + '"><i style="width:' + pct + '%"></i></div>';
+          if (todayDay && todayDay.target > 0) {
+            html += '<div class="muted">Preguntas: ' + todayQ + ' / ' + todayDay.target + (todayQ >= todayDay.target ? " OK" : "") + '</div>';
+          }
+          if (todayTasks.length) {
+            const tdone = todayTasks.filter(function (x) { return x.done; }).length;
+            html += '<div class="muted">Metas: ' + tdone + ' / ' + todayTasks.length + '</div>';
+            html += '<div class="plan-list" style="margin-top:8px">' + todayTasks.map(taskRowHTML).join("") + '</div>';
+          }
+          html += '<div class="muted" style="margin-top:6px">' + (dayComplete(p, t) === true ? "Dia completo. Bien ahi." : "Aun falta. Tu puedes.") + '</div></div>';
+          todayHost.innerHTML = html;
         } else {
           const nextDay = plan.days.filter(function (d) { return d.date > t; })[0];
+          const nextTask = (p.tasks || []).filter(function (x) { return x.date > t; }).sort(function(a,b){return a.date<b.date?-1:1;})[0];
           todayHost.innerHTML =
             '<div class="card" style="margin:12px 0;background:var(--bg)"><b>Hoy descansas</b>' +
-            '<div class="muted">' + (nextDay ? "Tu próximo día es " + fmtShortDate(nextDay.date) + " (" + nextDay.target + " preguntas)." : "No quedan días en el plan.") + '</div></div>';
+            '<div class="muted">' + (nextDay ? "Tu proximo dia de plan es " + fmtShortDate(nextDay.date) + "." : "") +
+            (nextTask ? " Proxima meta: " + fmtShortDate(nextTask.date) + " · " + escapeHtml(nextTask.title) + "." : "") +
+            (!nextDay && !nextTask ? "No quedan dias ni metas." : "") + '</div></div>';
         }
       }
       const week = document.getElementById("planWeek");
@@ -1402,16 +1691,16 @@
         const base = parseISO(t);
         for (let i = 0; i < 7; i++) {
           const iso = isoDate(base);
-          const day = planDay(p, iso);
-          const rec = p.daily[iso] || { q: 0 };
+          const dc = dayComplete(p, iso);
+          const pctDay = dayProgress(p, iso);
           const el = document.createElement("div");
           el.className = "week-day" + (iso === t ? " today" : "");
-          if (!day) el.className += " rest";
-          else if (planDayDone(p, day)) el.className += " done";
+          if (dc === null) el.className += " rest";
+          else if (dc === true) el.className += " done";
           else if (iso < t) el.className += " miss";
           el.innerHTML = '<span class="d">' + base.getDate() + '</span>' +
             base.toLocaleDateString("es-PE", { weekday: "short" }) + '<br>' +
-            (day ? ((rec.q || 0) + "/" + day.target) : "—");
+            (pctDay === null ? "-" : Math.round(pctDay * 100) + "%");
           week.appendChild(el);
           base.setDate(base.getDate() + 1);
         }
@@ -1420,19 +1709,21 @@
       if (list) {
         list.innerHTML = "";
         const upcoming = plan.days.filter(function (d) { return d.date >= t; }).slice(0, 10);
-        if (!upcoming.length) list.innerHTML = '<div class="muted">No quedan días en el plan.</div>';
+        if (!upcoming.length) list.innerHTML = '<div class="muted">No quedan dias en el plan.</div>';
         upcoming.forEach(function (d) {
           const rec = p.daily[d.date] || { q: 0 };
-          const st = planDayDone(p, d) ? "done" : "pending";
+          const dc = dayComplete(p, d.date);
+          const st = dc === true ? "done" : "pending";
+          const pctDay = dayProgress(p, d.date);
           const row = document.createElement("div");
           row.className = "plan-row";
-          row.innerHTML = '<span>' + fmtShortDate(d.date) + ' · ' + d.target + ' preguntas</span>' +
-            '<span class="tag ' + st + '">' + (st === "done" ? "Cumplido" : (rec.q || 0) + "/" + d.target) + '</span>';
+          row.innerHTML = '<span>' + fmtShortDate(d.date) + ' · ' + d.target + ' preguntas' + (pctDay !== null ? ' · ' + Math.round(pctDay * 100) + "%" : '') + '</span>' +
+            '<span class="tag ' + st + '">' + (st === "done" ? "Cumplido" : ((rec.q || 0) + "/" + d.target)) + '</span>';
           list.appendChild(row);
         });
       }
       const stats = document.getElementById("planStats");
-      if (stats) stats.innerHTML = "Días cumplidos: <b>" + done + "</b> · Perdidos: <b>" + missed + "</b> · Racha de plan: <b>" + planStreak(p) + "</b>";
+      if (stats) stats.innerHTML = "Dias cumplidos: <b>" + done + "</b> · Perdidos: <b>" + missed + "</b> · Racha de plan: <b>" + planStreak(p) + "</b> · Racha de metas: <b>" + taskStreak(p) + "</b>";
     }
 
     function companionMessage(p) {
@@ -1440,15 +1731,31 @@
       const day = planDay(p, t);
       const q = ((p.daily[t] || {}).q) || 0;
       const aStreak = activityStreak(p);
-      if (!p.plan) return "Crea tu plan y te lo divido por días. Sin plan solo practicas; con plan, avanzas con rumbo.";
+      const ts = tasksFor(p, t);
+      const tdone = ts.filter(function (x) { return x.done; }).length;
+      const tStreak = taskStreak(p);
+      const hasPlan = !!p.plan;
+      const hasTasks = (p.tasks || []).length > 0;
+      if (!hasPlan && !hasTasks) return "Agrega tus metas o crea un plan y yo te sigo dia a dia. Tu tenes el control.";
       const missed = planMissed(p);
       let msg = "";
-      if (!day) msg = "Hoy es día de descanso. Repasa tus fallos o adelanta un poco.";
-      else if (q >= day.target) msg = "¡Meta de hoy cumplida! " + q + " de " + day.target + ". Así se construye.";
-      else if (q === 0) msg = "Aún no arrancas. Haz 10 preguntas y vuelves; yo te espero.";
-      else msg = "Te faltan " + (day.target - q) + " preguntas para cumplir hoy. Vas bien, no aflojes.";
-      if (missed > 0) msg += " Ojo: tienes " + missed + (missed === 1 ? " día perdido" : " días perdidos") + " del plan. Hoy puedes empezar a recuperar.";
-      if (aStreak >= 3) msg += " Racha de " + aStreak + " días 🔥.";
+      const dc = dayComplete(p, t);
+      if (dc === true) msg = "¡Dia completo! Cumpliste todo lo que tenias pa hoy. Asi se construye.";
+      else if (!day && !ts.length) {
+        const nextTask = (p.tasks || []).filter(function (x) { return x.date > t; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
+        msg = "Hoy es descanso." + (nextTask ? " Tu proxima meta es el " + fmtShortDate(nextTask.date) + ": " + nextTask.title + "." : " Repasa tus fallos o adelanta un poco.");
+      }
+      else {
+        const pendQ = (day && day.target > 0) ? Math.max(0, day.target - q) : 0;
+        const pendT = ts.length ? (ts.length - tdone) : 0;
+        if (pendQ === 0 && pendT === 0) msg = "Todo listo para hoy. Sin presion.";
+        else if (pendQ > 0 && pendT === 0) msg = "Te faltan " + pendQ + " preguntas para cumplir hoy. Vas bien, no aflojes.";
+        else if (pendQ === 0 && pendT > 0) msg = "Tus preguntas estan listas y te faltan " + pendT + " metas. Haz las del dia.";
+        else msg = "Hoy te faltan " + pendQ + " preguntas y " + pendT + " metas. Comete lo del plan.";
+      }
+      if (missed > 0) msg += " Ojo: tienes " + missed + (missed === 1 ? " dia perdido" : " dias perdidos") + " del plan. Hoy puedes empezar a recuperar.";
+      if (aStreak >= 3) msg += " Racha de estudio: " + aStreak + " dias 🔥.";
+      if (tStreak >= 3) msg += " Racha de metas: " + tStreak + " dias 🧗.";
       return msg;
     }
 
@@ -1462,16 +1769,17 @@
       const q = ((p.daily[t] || {}).q) || 0;
       const day = planDay(p, t);
       const a = activityStreak(p);
-      if (day) {
-        const pct = Math.min(100, Math.round(q / day.target * 100));
-        host.innerHTML = '<span>Hoy: <b>' + q + '/' + day.target + '</b></span>' +
-          '<div class="progress" style="flex:1;margin:0 8px"><i style="width:' + pct + '%"></i></div>' +
-          '<span class="streak">🔥 ' + a + '</span>';
-      } else if (p.plan) {
-        host.innerHTML = '<span>Hoy descansas</span><span style="flex:1"></span><span class="streak">🔥 ' + a + '</span>';
-      } else {
-        host.innerHTML = '<span>Sin plan todavía</span><span style="flex:1"></span><span class="streak">🔥 ' + a + '</span>';
-      }
+      const ts = tasksFor(p, t);
+      const tdone = ts.filter(function (x) { return x.done; }).length;
+      const pct = dayProgress(p, t);
+      let left = "";
+      if (day && day.target > 0) left += '<span>Hoy: <b>' + q + '/' + day.target + '</b></span>';
+      if (ts.length) left += '<span style="margin-left:8px">Metas: <b>' + tdone + '/' + ts.length + '</b></span>';
+      if (!left) left = '<span>' + (p.plan ? "Hoy descansas" : "Sin plan todavía") + '</span>';
+      const pctVal = (pct === null) ? 0 : Math.round(pct * 100);
+      host.innerHTML = left +
+        (pct === null ? '<span style="flex:1"></span>' : '<div class="progress" style="flex:1;margin:0 8px"><i style="width:' + pctVal + '%"></i></div>') +
+        '<span class="streak">🔥 ' + a + '</span>';
     }
 
     function renderProgress() {
@@ -1485,6 +1793,7 @@
       setText("statTime", fmtDuration(t.sec));
       setText("statStreak", activityStreak(p));
       setText("statPlan", p.plan ? planDaysDone(p) : "—");
+      setText("statTasks", (p.tasks || []).length ? (tasksDoneCount(p) + "/" + p.tasks.length) : "0");
       setText("statSim", p.sessions.length);
       const grid = document.getElementById("badgeGrid");
       if (grid) {
@@ -1580,12 +1889,23 @@
         renderTodayStrip();
         showToast("Plan borrado.");
       });
+      const ta = document.getElementById("taskAdd");
+      if (ta) ta.addEventListener("click", addTask);
+      const tlist = document.getElementById("taskList");
+      if (tlist) {
+        tlist.addEventListener("click", function (ev) {
+          const chk = ev.target.closest("[data-check]");
+          const del = ev.target.closest("[data-del]");
+          if (chk) { toggleTask(chk.getAttribute("data-check")); return; }
+          if (del) { deleteTask(del.getAttribute("data-del")); return; }
+        });
+      }
     }
 
     function bindProgress() {
       const r = document.getElementById("progressReset");
       if (r) r.addEventListener("click", function () {
-        if (!confirm("¿Reiniciar progreso? Se borran tiempo, rachas, medallas y plan. Tus marcas de preguntas NO se tocan.")) return;
+        if (!confirm("¿Reiniciar progreso? Se borran tiempo, rachas, medallas, metas y plan. Tus marcas de preguntas NO se tocan.")) return;
         try { localStorage.removeItem(PROGRESS_KEY); } catch (e) {}
         renderProgress();
         renderPlan();
@@ -1602,6 +1922,7 @@
       bindProgress();
       renderTodayStrip();
       renderPlan();
+      renderTasks();
       renderProgress();
       startTimeTracker();
       const p = loadProgress();

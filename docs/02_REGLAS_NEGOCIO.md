@@ -95,6 +95,8 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 
 **RN-26 · Tiempo en la app.** Se mide con un tick de 10 s **solo con la pestaña visible**; se vuelca cada 30 s o al ocultar/cerrar la pestaña. No se mide tiempo en segundo plano.
 
+**RN-27 · Plan personalizado.** El alumno puede añadir **metas/tareas propias** (tema, tipo: Teoría / Práctica / Preguntas / Repaso, día y meta opcional) en **Mi plan**. El plan puede existir con solo tareas (meta diaria de preguntas = 0). Un día se considera **completo** si la meta de preguntas (si existe) y todas las tareas del día se cumplen. El avance diario se expresa en **%.** La app no inventa contenidos: las tareas son del alumno.
+
 ## Resumen de cambios a implementar (para trazabilidad)
 
 | ID | Cambio | Prioridad |
@@ -104,4 +106,4 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 | RN-08/09 | Timer + puntaje | Alta (T-03) |
 | RN-12 | Pantalla de resultados separada | Alta (T-06) |
 | RN-15 | Guardar resultado como imagen | Media (T-07) |
-| RN-21…RN-26 | Practicar + plan + progreso + medallas | Alta (T-11) ✅ |
+| RN-21…RN-27 | Practicar + plan + progreso + medallas + metas | Alta (T-11…T-12) ✅ |

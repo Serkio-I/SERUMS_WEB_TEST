@@ -22,7 +22,14 @@ Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`
 - Persistencia en `localStorage['serums_progress']` (separado de `serums_marks`). “Desmarcar” no toca progreso; “Reiniciar progreso” no toca marcas.
 - Flash registra sesiones; “Rendir simulacro de 100” por examen.
 - Verificado con Playwright: plan, persistencia, Flash de 3 y de 100, medallas, Desmarcar, Reiniciar, móvil 390 px, 0 errores de consola.
-- Detalle en `docs/02_REGLAS_NEGOCIO.md` (RN-21…RN-26) y `docs/05_TAREAS_Y_CHANGELOG.md` (T-11, v0.5).
+- Detalle en `docs/02_REGLAS_NEGOCIO.md` (RN-21…RN-27) y `docs/05_TAREAS_Y_CHANGELOG.md` (T-11, T-12, v0.5 y v0.6).
+
+## Plan personalizado (T-12, 2026-11-30)
+
+- El plan ya no es solo preguntas: **metas/tareas** propias (tema, tipo, día, meta opcional).
+- Día completo = tareas + meta de preguntas. % por día y global.
+- Racha de metas + 4 medallas nuevas (23 badges en total).
+- Cuenta regresiva al examen. Compañero con pendientes de tareas.
 
 ## Estado actual (2026-11-24)
 

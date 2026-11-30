@@ -65,6 +65,12 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - `startSimulacroExam(exam)` → arranca Flash de 100 de un examen (botón en Progreso).
 - `initApp()` reemplaza al antiguo `load → render()`.
 
+### Tareas y metas (plan personalizado)
+- `taskId()`, `tasksFor(p, date)`, `tasksDoneCount(p)`, `taskDayDone(p, date)`, `taskStreak(p)`, `dayComplete(p, date)`, `dayProgress(p, date)`, `overallProgress(p)`, `examCountdown(p)`.
+- `addTask()` / `toggleTask(id)` / `deleteTask(id)` / `renderTasks()`.
+- `taskRowHTML(t)`, `typeLabel(type)`, `escapeHtml(s)`, `bindTaskCheckboxes(scope)`.
+- HTML: `#tasksCard`, `#taskTitle`, `#taskType`, `#taskDate`, `#taskAmount`, `#taskAdd`, `#taskList`, `#tasksSummary`, `#planExamCountdown`.
+
 ## Dónde tocar cada cosa
 
 | Quieres cambiar… | Toca… |
@@ -117,6 +123,8 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - [ ] Timer cuenta y termina a 0.
 - [ ] Nav Practicar/Mi plan/Progreso cambia de vista sin romper el banco.
 - [ ] Plan: crear (semanal/mensual/anual) → hoy/semana/próximos; recargar → persiste.
+- [ ] Tareas: agregar → toggle → racha; borrar.
+- [ ] Cuenta regresiva: plan con examDate → se muestra.
 - [ ] Progreso: medallas, avance por examen y "Rendir simulacro de 100".
 - [ ] "Reiniciar progreso" borra progreso y **no** las marcas.
 - [ ] Sin errores en consola.
