@@ -107,11 +107,23 @@
 - [x] Racha de metas + medallas (meta-1, meta-10, tareas-3, tareas-7).
 - [x] Cuenta regresiva al examen (`plan.examDate`).
 - [x] Compañero incorpora tareas pendientes.
-- [x] Verificado con Playwright (agregar, toggle, streak, countdown, plan con examDate).
+- [x] Verificado con Playwright (agregar, toggle, streak, countdown, plan con examDate, quiz por tema).
+
+### T-13 · Quiz por tema — **✅ HECHO 2026-11-30**
+**Qué:** Flash filtrado por tema dentro de un examen, con veredicto por tema (aprobado/no → reforzo).
+**Aceptación:**
+- [x] Chips de temas por examen renderizados (`#flashTopicList`).
+- [x] Selección de tema filtra el pool (`flashKeys`).
+- [x] Veredicto: “Tema: X · 1/4 correctas (25%)…” con reforzo.
+- [x] Validado: tema “Endocrinología” de 2024-II-I → 4 preguntas, quiz OK.
 
 ---
 
 ## Changelog
+
+### v0.7 — 2026-11-30
+- **Quiz por tema**: chips de temas por examen (`#flashTopicList`), selección filtra preguntas sorteadas, veredicto por tema al terminar ("No lo lograste: repasa el tema…").
+- Clasificación inicial por palabras clave (`TOPIC_KEYWORDS`); requiere revisión del usuario.
 
 ### v0.6 — 2026-11-30
 - **Plan personalizado**: metas/tareas propias (tema, tipo, día, meta). Check diario.

@@ -260,6 +260,11 @@
           <div id="flashExamList" class="flash-exam-list"></div>
           <button type="button" id="flashExamAll" class="chip">Todos</button>
         </div>
+        <div class="flash-field">
+          <div class="flash-label">Temas (por examen)</div>
+          <div id="flashTopicList" class="flash-exam-list"></div>
+          <button type="button" id="flashTopicAll" class="chip">Todos los temas</button>
+        </div>
         <div class="flash-time">Tiempo total: <b id="flashTime">24:00</b> &nbsp;(<span id="flashTimeR">20 × 72 s = 24:00</span>)</div>
         <button type="button" id="flashStart" class="flash-start">Iniciar</button>
         <p class="flash-note">Se sortean N preguntas al azar del banco seleccionado.</p>
@@ -281,6 +286,7 @@
         <div class="flash-done">
           <h2>Examen terminado</h2>
           <div id="flashScore">0 / 20 · 0%</div>
+          <p class="flash-note" id="flashTopicNote" style="display:none"></p>
           <div id="flashDoneList"></div>
           <button type="button" id="flashSaveImg" class="flash-start">Guardar resultado (imagen)</button>
           <div class="flash-actions">
@@ -686,13 +692,51 @@
       finished: false,
     };
 
+    const TOPIC_KEYWORDS = [
+      { tema: "Pediatría y Neonatología", kw: ["pediatr", "neonatal", "infantil", "lactante", "neonato"] },
+      { tema: "Cardiología", kw: ["cardio", "cardiolog", "miocardio", "miocardo", "arritmi"] },
+      { tema: "Gastroenterología", kw: ["gastro", "hepato", "vesica", "digest"] },
+      { tema: "Nefrología", kw: ["nefro", "rinon"] },
+      { tema: "Endocrinología", kw: ["endocrin", "tiroid", "diabet", "glucos", "cortico", "suprarrenal"] },
+      { tema: "Hematología", kw: ["hemato", "leucocit", "eritro", "trombo", "coag"] },
+      { tema: "Inmunología", kw: ["inmun", "alerg"] },
+      { tema: "Epidemiología", kw: ["epi", "epidem", "vacun", "brote", "preval"] },
+      { tema: "Emergencias", kw: ["urgenc", "emerg", "shock", "sepsis", "reanim"] },
+      { tema: "Medicina Interna", kw: ["clin", "intern"] },
+      { tema: "Ginecología", kw: ["ginec", "obstetr"] },
+      { tema: "Salud Mental", kw: ["psiquiatr", "salud mental"] }
+    ];
+    function topicOf(exam, q) {
+      const stem = String((q && q.stem) || "");
+      for (let i = 0; i < TOPIC_KEYWORDS.length; i++) {
+        const k = TOPIC_KEYWORDS[i];
+        const re = new RegExp("\\b" + k.kw.join("|") + "\\b", "i");
+        if (re.test(stem)) return k.tema;
+      }
+      return "General";
+    }
+    function topicGroups() {
+      const res = {};
+      Object.keys(EXAMES).forEach(function (e) {
+        const map = {};
+        (EXAMES[e] || []).forEach(function (q) {
+          const t = topicOf(e, q);
+          if (!map[t]) map[t] = { tema: t, exam: e, keys: [] };
+          map[t].keys.push(e + ":" + q.n);
+        });
+        res[e] = Object.keys(map).map(function (t) { return map[t]; });
+      });
+      return res;
+    }
     function flashKeys() {
       const all = Object.keys(EXAMES).sort();
       const keys = (flash.exams && flash.exams.length) ? flash.exams : all;
+      const examList = (flash.topic && flash.exams && flash.exams.length) ? flash.exams : keys;
       const items = [];
-      keys.forEach(function (k) {
+      examList.forEach(function (k) {
         const qs = EXAMES[k] || [];
-        for (let i = 0; i < qs.length; i++) items.push({ exam: k, q: qs[i] });
+        const pool = flash.topic ? qs.filter(function (q) { return topicOf(k, q) === flash.topic; }) : qs;
+        for (let i = 0; i < pool.length; i++) items.push({ exam: k, q: pool[i], tema: flash.topic || topicOf(k, pool[i]) });
       });
       return items;
     }
@@ -750,6 +794,34 @@
         });
         list.appendChild(b);
       });
+    }
+
+    function flashRenderTopics() {
+      const list = document.getElementById("flashTopicList");
+      if (!list) return;
+      list.innerHTML = "";
+      const groups = topicGroups();
+      Object.keys(groups).forEach(function (e) {
+        groups[e].forEach(function (g) {
+          const b = document.createElement("button");
+          b.type = "button";
+          const selected = (!flash.exams || flash.exams.length === 0) || flash.exams[0] !== g.exam || flash.topic !== g.tema;
+          b.className = "chip" + (selected ? " selected" : "");
+          b.textContent = g.tema;
+          b.dataset.topic = g.tema;
+          b.dataset.exam = g.exam;
+          b.addEventListener("click", function () {
+            flash.exams = [g.exam];
+            flash.topic = g.tema;
+            flashRenderExamChips();
+            flashRenderTopics();
+            flashRenderConfig();
+          });
+          list.appendChild(b);
+        });
+      });
+      const all = document.getElementById("flashTopicAll");
+      if (all) all.addEventListener("click", function () { flash.topic = null; flashRenderTopics(); flashRenderExamChips(); flashRenderConfig(); });
     }
 
     function flashRenderConfig() {
@@ -947,6 +1019,13 @@
         });
         itemsHtml.forEach(function (r) { listEl.appendChild(r); });
       }
+      const topicEl = document.getElementById("flashTopicNote");
+      if (flash.topic && topicEl) {
+        const okP = okCount;
+        const nP = flash.items ? flash.items.length : 0;
+        topicEl.style.display = "block";
+        topicEl.textContent = "Tema: " + flash.topic + " · " + okP + "/" + nP + " correctas (" + (nP ? Math.round((okP / nP) * 100) : 0) + "%). " + (okP === nP ? "Aprobaste el tema. 🎉" : "No lo lograste: repasa el tema y me dices cuando quieras el reforz.");
+      } else if (topicEl) { topicEl.style.display = "none"; }
       flashSetPhase("done");
     }
 
@@ -957,13 +1036,16 @@
       flash.marks = {};
       flash.status = "running";
       flash.finished = false;
+      flash.topic = null;
       flashRenderConfig();
+      flashRenderTopics();
     }
 
     function flashResetAll() {
       flash.phase = "config";
       flash.n = 20;
       flash.exams = [];
+      flash.topic = null;
       flash.items = [];
       flash.idx = 0;
       flash.picked = null;
@@ -975,6 +1057,7 @@
       flash.finished = false;
       flashSetPhase("config");
       flashRenderExamChips();
+      flashRenderTopics();
       flashRenderConfig();
     }
 
@@ -1863,8 +1946,10 @@
       if (btn) btn.click();
       flash.n = Math.min(100, (EXAMES[exam] || []).length);
       flash.exams = [exam];
+      flash.topic = null;
       flashSetPhase("config");
       flashRenderExamChips();
+      flashRenderTopics();
       flashRenderConfig();
       flashStart();
       window.scrollTo({ top: 0, behavior: "smooth" });

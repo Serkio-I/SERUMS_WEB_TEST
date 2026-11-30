@@ -39,14 +39,16 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - Listeners: `#examFilter`, `#bankContent`, `#modeSwitch`.
 
 ### Flash
-- Estado: `flash = { phase, n, exams, items, idx, picked, marks, status, startedAt, remainingMs, totalMs, finished }`.
-- `flashKeys()`, `flashShuffle()`, `flashFmt()`.
+- Estado: `flash = { phase, n, exams, topic, items, idx, picked, marks, status, startedAt, remainingMs, totalMs, finished }`.
+- `flashKeys()` → sortea N; filtra por `flash.topic` si hay tema.
+- `flashShuffle(arr)`, `flashFmt(ms)`.
 - `flashSetPhase(ph)` → `config` / `exam` / `done`.
-- `flashRenderExamChips()`, `flashRenderConfig()`.
-- `flashStart()` → sortea N y arranca timer.
+- `topicOf(exam, q)`, `topicGroups()` → agrupa por tema (palabras clave `TOPIC_KEYWORDS`).
+- `flashRenderExamChips()`, `flashRenderTopics()`, `flashRenderConfig()`.
+- `flashStart()` → sortea N y arranca timer (respeta tema).
 - `flashRenderExam()`, `flashEvaluateMark()`, `flashMark()`, `flashNext()`.
 - `flashStartTimer()` / `flashStopTimer()` → 1 s; `FLASH_TIME_PER_Q_MS = 72 * 1000`.
-- `flashFinish()` → puntaje + listas correctas/incorrectas.
+- `flashFinish()` → puntaje + listas + veredicto por tema (`#flashTopicNote`).
 - `flashExit()`, `flashResetAll()`.
 - `#flashSaveImg` → PNG con Canvas (1080×1350).
 

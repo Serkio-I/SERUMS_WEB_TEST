@@ -83,7 +83,7 @@ Si no aparece algo:
 | 3. Navegador | Que la app funciona de verdad | `/serums-test` (Playwright o manual) |
 | 4. Publicación | Que Pages sirve la versión nueva | abrir la URL y forzar recarga |
 
-Resultados esperados hoy: **500 preguntas**, **6 pestañas** (Todas + 5 exámenes), **0 duplicados**, **3 secciones** (Practicar, Mi plan, Progreso), **23 medallas** y **metas/tareas** en Mi plan.
+Resultados esperados hoy: **500 preguntas**, **6 pestañas** (Todas + 5 exámenes), **0 duplicados**, **3 secciones** (Practicar, Mi plan, Progreso), **23 medallas**, **metas/tareas**, **quiz por tema**.
 
 ## 7. Cómo pedirle a la IA que mejore el arnés
 

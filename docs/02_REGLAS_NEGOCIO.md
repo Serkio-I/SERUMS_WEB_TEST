@@ -97,6 +97,8 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 
 **RN-27 · Plan personalizado.** El alumno puede añadir **metas/tareas propias** (tema, tipo: Teoría / Práctica / Preguntas / Repaso, día y meta opcional) en **Mi plan**. El plan puede existir con solo tareas (meta diaria de preguntas = 0). Un día se considera **completo** si la meta de preguntas (si existe) y todas las tareas del día se cumplen. El avance diario se expresa en **%.** La app no inventa contenidos: las tareas son del alumno.
 
+**RN-28 · Quiz por tema.** El Flash puede sortear preguntas de un **tema** (por ejemplo “Endocrinología”) dentro de un examen. El veredicto por tema se da al terminar: si aprueba, premio; si no, reforzo para el tema. El etiquetado inicial es por clasificación de contenido (palabras clave); requiere revisión del usuario.
+
 ## Resumen de cambios a implementar (para trazabilidad)
 
 | ID | Cambio | Prioridad |
@@ -107,3 +109,4 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 | RN-12 | Pantalla de resultados separada | Alta (T-06) |
 | RN-15 | Guardar resultado como imagen | Media (T-07) |
 | RN-21…RN-27 | Practicar + plan + progreso + medallas + metas | Alta (T-11…T-12) ✅ |
+| RN-28 | Quiz por tema | Alta (T-13) ✅ |

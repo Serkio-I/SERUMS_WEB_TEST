@@ -94,6 +94,7 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-11-30 | Sección **Practicar** (Libre + Flash), plan semanal/mensual/anual por días, progreso, rachas, tiempo en app, medallas y refuerzos tipo compañero | `index.html`, RN-21…RN-26, T-11 |
 | 2026-11-30 | “Desmarcar” nunca borra preguntas ni progreso; “Reiniciar progreso” nunca borra marcas | `index.html`, RN-24 |
 | 2026-11-30 | El plan debe ser **personalizado** (temas/metas propias, % avance, rachas, cuenta regresiva), no solo preguntas | `index.html`, RN-27, T-12 |
+| 2026-11-30 | El quiz debe ser **por tema** (etiquetar preguntas → reforzo por tema) | `index.html`, RN-28, T-13 |
 
 ## 9. Cómo actualizar este arnés
 

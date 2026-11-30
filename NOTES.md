@@ -31,6 +31,12 @@ Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`
 - Racha de metas + 4 medallas nuevas (23 badges en total).
 - Cuenta regresiva al examen. Compañero con pendientes de tareas.
 
+## Quiz por tema (T-13, 2026-11-30)
+
+- Chips de temas por examen (`#flashTopicList`), selección filtra preguntas sorteadas.
+- Veredicto por tema al terminar: “Aprobaste el tema” o “No lo lograste: repasa el tema…”.
+- Etiquetado inicial por palabras clave (`TOPIC_KEYWORDS`); requiere revisión del usuario.
+
 ## Estado actual (2026-11-24)
 
 - **500 preguntas** integradas y verificadas en `index.html`.

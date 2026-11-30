@@ -77,6 +77,8 @@ python -m http.server 8765 --bind 127.0.0.1
 | 23 | Metas: toggle | Marcar hecho → racha y % suben |
 | 24 | Plan con examDate | Cuenta regresiva renderiza |
 | 25 | Badges totales | 23 desbloqueables (19 anteriores + 4 de metas) |
+| 26 | Quiz por tema | Chips → tema → iniciar → `flash.items` solo del tema |
+| 27 | Veredicto por tema | `#flashTopicNote` muestra “Tema: X · n/n correctas…”. |
 
 ### Con Playwright
 
@@ -110,5 +112,6 @@ Solo si corresponde: abrir la URL de Pages y forzar recarga (Ctrl+F5). Debe most
 - [ ] `stats` y `check` OK.
 - [ ] Checklist de navegador completo (incluye nav/plan/progreso).
 - [ ] `serums_marks` y `serums_progress` se borran por separado.
+- [ ] Quiz por tema probado (chips → tema → inicio → veredicto).
 - [ ] Servidor cerrado y temporales propios borrados.
 - [ ] Si cambió el comportamiento: actualiza `docs/05_TAREAS_Y_CHANGELOG.md` y `NOTES.md`.
