@@ -17,6 +17,7 @@ Este paquete de documentación existe para poder **continuar el proyecto en otra
 | 03 | `03_ESPEC_MODOS.md` | Especificación funcional detallada de **Modo Simulacro** y **Modo Flash**, con criterios de aceptación. |
 | 04 | `04_GUIA_TRASPASO.md` | Guía para retomar en otra IA: invariantes, qué tocar / qué no, checklist de pruebas. |
 | 05 | `05_TAREAS_Y_CHANGELOG.md` | Lista de tareas ordenadas (T-xx) + historial de versiones. |
+| 06 | `../AGENTS.md` + `../ARNES.md` + `../.opencode/` | **Arnés**: reglas auto-cargadas, 5 skills, 4 comandos y manual humano. |
 
 ## Resumen en 10 líneas
 

@@ -4,6 +4,15 @@ Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`
 
 > Plan de mañana (paso a paso): ver **`PLAN_MANANA.md`**.
 > Ficha de anemia coteada: **`normas/FICHA_ANEMIA_213-2024.md`**.
+> **Arnés del proyecto:** `AGENTS.md` (auto-cargado) + skills/comandos en `.opencode/`. Manual: **`ARNES.md`**.
+
+## Arnés (2026-11-30)
+
+- Creado `AGENTS.md` en la raíz (reglas, invariantes, comandos y registro de decisiones).
+- 5 skills en `.opencode/skills/`: `serums-app`, `serums-datos`, `serums-verificar`, `serums-deploy`, `serums-arnes` (cada una con `SKILL.md` + `README.md`).
+- 4 comandos en `.opencode/commands/`: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `/serums-estado`.
+- Índice técnico: `.opencode/README.md`. Manual humano: `ARNES.md`.
+- Verificado que OpenCode detecta las 5 skills en vivo.
 
 ## Estado actual (2026-11-24)
 
@@ -59,7 +68,12 @@ python tools/registro.py check
 
 ## Pendientes
 
-1. Implementar **Modo Flash** (T-02…T-08) según `docs/03_ESPEC_MODOS.md`.
-2. Importar 2024-II · Medicina II (100 oficiales) → 600.
+1. **Modo Flash**: T-03 (config) ✅ · T-04 (motor) ✅ · T-05 (timer) ✅ · T-06 (resultados) ✅ · T-07 (guardar imagen) ✅ · T-08 (casos borde) ⬜ · T-09 (docs/tests) ⬜ · T-10 (deploy/PWA) ⬜.
+2. Importar 2024-II · Medicina II (100 oficiales) → banco 600.
 3. Generar 25 desde anemia (ficha lista). Inmunizaciones: OCR pendiente.
 4. Deploy: activar GitHub Pages.
+
+## Avance 2026-11-24 (subido)
+
+- Commit `d08aba9` subido a GitHub (`Serkio-I/SERUMS_WEB_TEST`, main). Incluye: Modo Flash completo (T-03..T-07), fix deep-link IA (T-01), selector modo (T-02), banco 500 preguntas, docs.
+- Pruebas Playwright: simulacro 500 cards; flash config→start→mark→next→finish→done OK; save imagen OK; "Hacer otro Flash" reset OK.

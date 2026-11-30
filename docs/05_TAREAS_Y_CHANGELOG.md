@@ -87,6 +87,14 @@
 
 ## Changelog
 
+### v0.4 — 2026-11-30
+- **Arnés del proyecto**: `AGENTS.md` auto-cargado (reglas, invariantes, comandos y registro de decisiones).
+- 5 skills en `.opencode/skills/`: `serums-app`, `serums-datos`, `serums-verificar`, `serums-deploy`, `serums-arnes` (cada una con `SKILL.md` + `README.md`).
+- 4 comandos en `.opencode/commands/`: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `/serums-estado`.
+- Manual humano en `ARNES.md`; índice técnico en `.opencode/README.md`.
+- Corregido el idioma global: **tuteo neutro peruano**, sin voseo.
+- Verificado que OpenCode detecta las 5 skills en vivo.
+
 ### v0.2 — 2026-11-24
 - **+100 preguntas** oficiales: SERUMS 2024-II · Medicina I (con clave, 89 con explicación).
 - Banco total: **500** (2024-II-I, 2025-I, 2025-II, 2026-I, 2026-II).
