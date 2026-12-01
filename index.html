@@ -724,6 +724,26 @@
     html[data-theme="dark"] .area-btn.active, html[data-theme="dark"] .mode-btn.active, html[data-theme="dark"] .trato-switch button.active { background: var(--surface); color: var(--primary); }
     html[data-theme="dark"] .toast { background: #2e2a40; }
     html[data-theme="dark"] .ia-btn { color: #fff; }
+    /* T-37: Estudia con música */
+    .flash-music:empty { display: none; }
+    .flash-music { margin: 14px 0 4px; padding: 14px; border-radius: var(--r-lg); color: #fff; background: radial-gradient(circle at 95% 0%, #1ed76055 0 30%, transparent 31%), linear-gradient(135deg, #191414, #2a1f4a); box-shadow: var(--sh-2); }
+    .mu-top { display: flex; align-items: center; gap: 10px; }
+    .mu-ic { font-size: 1.6rem; }
+    .mu-top b { display: block; font-size: .95rem; }
+    .mu-top small, .mu-tier small { display: block; font-size: .74rem; opacity: .8; }
+    .mu-tier { display: flex; align-items: center; gap: 10px; margin: 12px 0 6px; padding: 10px 12px; border-radius: var(--r-md); background: rgba(255,255,255,.08); }
+    .mu-big { font-size: 2rem; line-height: 1; }
+    .mu-tier b { color: #1ed760; font-size: 1.05rem; }
+    .mu-next { margin: 4px 0 10px; font-size: .8rem; opacity: .95; }
+    .mu-next b { color: #c7f464; }
+    .mu-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .mu-play { flex: 1; text-align: center; padding: 11px 14px; border-radius: var(--r-pill); background: #1ed760; color: #0d1a10; font-weight: 800; font-size: .9rem; text-decoration: none; }
+    .flash-music .q-tool { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); color: #fff; }
+    .mu-edit { margin-top: 10px; }
+    .mu-edit[hidden] { display: none; }
+    .mu-edit label { display: block; font-size: .74rem; opacity: .85; margin-bottom: 4px; }
+    .mu-edit input { width: 100%; min-height: 42px; padding: 0 10px; border-radius: var(--r-sm); border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.25); color: #fff; }
+    .mu-note { margin: 8px 0 0; font-size: .68rem; opacity: .7; }
     /* T-36: clóset de Pacha */
     .closet-wrap { display: flex; gap: 12px; align-items: flex-start; margin-top: 8px; }
     .closet-preview { flex: 0 0 104px; height: 104px; border-radius: var(--r-lg); background: linear-gradient(135deg, var(--wool), var(--primary-soft)); display: grid; place-items: center; }
@@ -1014,6 +1034,7 @@
           <div id="flashTopicList" class="flash-exam-list"></div>
           <button type="button" id="flashTopicAll" class="chip">Todos los temas</button>
           <p class="flash-pool" id="flashPoolInfo"></p>
+          <div class="flash-music" id="flashMusic"></div>
         </div>
         <div class="flash-time">Tiempo total: <b id="flashTime">24:00</b> &nbsp;(<span id="flashTimeR">20 × 72 s = 24:00</span>)</div>
         <button type="button" id="flashStart" class="flash-start">¡Empezar ahora! →</button>
@@ -2544,6 +2565,7 @@
       const tstr = (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
       if (timeEl) timeEl.textContent = tstr;
       if (timeREl) timeREl.textContent = (flash.n || 0) + " × 72 s = " + tstr;
+      renderMusic();
       const poolEl = document.getElementById("flashPoolInfo");
       if (poolEl) {
         const sel = flashSelectedTopics();
@@ -5079,6 +5101,63 @@
       renderTodayStrip();
     }
 
+    // ===================== T-37: Estudia con música (enlace a Spotify según la duración de la ronda) =====================
+    // La app no reproduce ni se conecta a nada: solo calcula la duración y abre Spotify (o tu playlist guardada) si tocas el botón.
+    const SONG_MIN = 3.5;
+    const MUSIC_TIERS = [
+      { id: "sencillo", max: 10, q: 5, icon: "🎵", name: "Sencillo", tag: "una ronda exprés", query: "lofi focus" },
+      { id: "ep", max: 25, q: 15, icon: "💿", name: "EP de estudio", tag: "calentando motores", query: "lofi para estudiar" },
+      { id: "album", max: 55, q: 30, icon: "📀", name: "Álbum completo", tag: "modo concentración", query: "música para estudiar concentración" },
+      { id: "concierto", max: 110, q: 60, icon: "🎤", name: "Concierto en vivo", tag: "nivel residente", query: "deep focus estudio" },
+      { id: "festival", max: 1e9, q: 100, icon: "🎪", name: "Festival", tag: "maratón de examen real", query: "música para estudiar 3 horas" }
+    ];
+    function musicTier(min) { for (let i = 0; i < MUSIC_TIERS.length; i++) if (min < MUSIC_TIERS[i].max) return i; return MUSIC_TIERS.length - 1; }
+    function isSpotifyUrl(u) { return /^https:\/\/open\.spotify\.com\/[A-Za-z0-9/_\-?=&%.]+$/.test(String(u || "").trim()) || /^spotify:[A-Za-z0-9:]+$/.test(String(u || "").trim()); }
+    function renderMusic() {
+      const host = document.getElementById("flashMusic");
+      if (!host) return;
+      const n = parseInt(String(flash.n || 0), 10) || 0;
+      if (!n) { host.innerHTML = ""; return; }
+      const min = n * 72 / 60;
+      const ti = musicTier(min), T = MUSIC_TIERS[ti];
+      const songs = Math.max(1, Math.round(min / SONG_MIN));
+      const mine = (loadProfile().playlists || {})[T.id];
+      let next = "";
+      if (ti < MUSIC_TIERS.length - 1) {
+        const N = MUSIC_TIERS[ti + 1];
+        const needQ = Math.max(N.q, Math.ceil(T.max * 60 / 72));
+        next = '<p class="mu-next">Sube a <b>' + needQ + " preguntas</b> y armas un " + N.icon + " <b>" + N.name + "</b> (≈ " + Math.round(needQ * 72 / 60 / SONG_MIN) + " canciones) 🚀</p>";
+      } else next = '<p class="mu-next">Nivel máximo: esto ya es un examen real. ¡Eres una leyenda! 👑</p>';
+      host.innerHTML =
+        '<div class="mu-top"><span class="mu-ic">🎧</span><span><b>¿Estudias con música?</b><small>Esta ronda dura ≈ ' + Math.round(min) + " min ≈ " + songs + (songs === 1 ? " canción" : " canciones") + "</small></span></div>" +
+        '<div class="mu-tier"><span class="mu-big">' + T.icon + "</span><span>Te toca un <b>" + T.name + "</b><small>" + T.tag + "</small></span></div>" + next +
+        '<div class="mu-actions"><a class="mu-play" id="musicPlay" target="_blank" rel="noopener" href="' + escapeHtml(mine || ("https://open.spotify.com/search/" + encodeURIComponent(T.query))) + '">▶️ ' + (mine ? "Abrir mi playlist" : "Abrir en Spotify") + "</a>" +
+        '<button type="button" class="q-tool" id="musicEdit">' + (mine ? "✏️ Cambiar" : "➕ Usar mi playlist") + "</button></div>" +
+        '<div class="mu-edit" id="musicEditBox" hidden><label for="musicUrl">Enlace de tu playlist de Spotify para el ' + T.name + "</label>" +
+        '<input type="url" id="musicUrl" inputmode="url" placeholder="https://open.spotify.com/playlist/…" value="' + escapeHtml(mine || "") + '">' +
+        '<div class="te-actions"><button type="button" id="musicSave" class="te-save">Guardar</button>' + (mine ? '<button type="button" id="musicDel">Quitar</button>' : "") + "</div></div>" +
+        '<p class="mu-note">La música suena en tu Spotify, fuera de la app. En Spotify: playlist › ⋯ › Compartir › Copiar enlace.</p>';
+      host.dataset.tier = T.id;
+    }
+    function bindMusic() {
+      const host = document.getElementById("flashMusic");
+      if (!host) return;
+      host.addEventListener("click", function (ev) {
+        if (ev.target.closest("#musicEdit")) { const bx = document.getElementById("musicEditBox"); if (bx) { bx.hidden = !bx.hidden; if (!bx.hidden) document.getElementById("musicUrl").focus(); } return; }
+        const tier = host.dataset.tier;
+        if (ev.target.closest("#musicSave")) {
+          const u = String(document.getElementById("musicUrl").value || "").trim();
+          if (!isSpotifyUrl(u)) { showToast("Pega un enlace de Spotify (empieza con https://open.spotify.com/).", "bad"); return; }
+          const pr = loadProfile(); pr.playlists = pr.playlists || {}; pr.playlists[tier] = u; saveProfile(pr);
+          showToast("🎧 Listo: tu playlist quedó guardada para este tamaño de ronda.", "ok");
+          renderMusic(); return;
+        }
+        if (ev.target.closest("#musicDel")) {
+          const pr = loadProfile(); if (pr.playlists) delete pr.playlists[tier]; saveProfile(pr); renderMusic();
+        }
+      });
+    }
+
     // ===================== T-36: Pacha evoluciona (accesorios por logros) =====================
     const PACHA_GEAR = [
       { id: "lentes", icon: "👓", name: "Lentes de estudio", req: "Responde 50 preguntas" },
@@ -5930,6 +6009,7 @@
 
     function initApp() {
       applyAppearance();
+      bindMusic();
       bindNotebook();
       bindTts();
       bindRecap();

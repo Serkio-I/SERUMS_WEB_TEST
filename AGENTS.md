@@ -59,7 +59,7 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 8. No persistir datos personales ni credenciales.
 9. **Claves ENAM no oficiales**: nunca presentarlas como oficiales. `meta.status = "clave_no_oficial"` y aviso visible.
 10. **0 duplicados dentro del mismo examen**; las repetidas entre exámenes se conservan y se marcan (`meta.repetida_de`).
-11. **Cero IA y cero servicios dentro de la página.** Ninguna función de la app llama a IA, APIs ni servidores (ni `fetch` a terceros, ni reconocimiento de voz, ni analítica). Todo funciona con el propio código y datos locales. La IA solo se usa **para construir** (programar, etiquetar, generar contenido que queda guardado en los datos). Únicas salidas permitidas, y solo si la usuaria toca: el enlace "Adéntrate con la IA" (abre ChatGPT en otra pestaña) y "Compartir" del Recap (menú del propio celular). `sw.js` solo cachea archivos del mismo origen.
+11. **Cero IA y cero servicios dentro de la página.** Ninguna función de la app llama a IA, APIs ni servidores (ni `fetch` a terceros, ni reconocimiento de voz, ni analítica). Todo funciona con el propio código y datos locales. La IA solo se usa **para construir** (programar, etiquetar, generar contenido que queda guardado en los datos). Únicas salidas permitidas, y solo si la usuaria toca: el enlace "Adéntrate con la IA" (abre ChatGPT en otra pestaña), "Compartir" del Recap (menú del propio celular), "▶️ Abrir en Spotify" del Flash (enlace a Spotify o a su playlist guardada) y los archivos que la app genera localmente (respaldo, PDF, recordatorio .ics). `sw.js` solo cachea archivos del mismo origen.
 
 ## 5. Comandos
 
@@ -132,6 +132,8 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-12-01 | App como **entrenadora personal**: "Mi sesión de hoy" de un toque y "Lo que más toman" con frecuencia real de los exámenes oficiales; cuenta regresiva al examen | `index.html`, T-31 |
 | 2026-12-01 | **Modo escucha sin IA ni internet**: solo voz instalada en el celular; nada se envía ni se comparte. Todo en el código de la app | `index.html` (`ttsSpeak`), T-32 |
 | 2026-12-01 | "Full código: ni por error usar IA en alguna función de la página; la IA solo se usa para construirla". Nada se sube ni se comparte por la app | invariante 11 |
+| 2026-12-01 | Flash con **música**: duración de la ronda en canciones (≈ 3.5 min) con niveles Sencillo/EP/Álbum/Concierto/Festival que motivan a hacer más preguntas; enlace a Spotify y playlists propias guardadas en local | `index.html`, T-37 |
+| 2026-12-01 | Cuaderno de errores imprimible, ritmo por pregunta, recordatorio .ics y accesorios de Pacha | T-33…T-36 |
 | 2026-12-01 | Las repetidas **entre exámenes** se conservan (cada examen completo); el anti-duplicado solo aplica dentro del mismo examen | `tools/registro.py`, RN-03, invariante 10 |
 
 ## 9. Cómo actualizar este arnés

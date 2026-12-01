@@ -271,6 +271,21 @@
 - [x] Apariencia: velocidad (Lenta→Muy rápida, `serums_profile.ttsRate`), voz usada y 🔊 Probar voz. Se calla al cambiar de vista o salir.
 - [x] `e2e_voz.js` 11/11 con voz simulada; total 179/179.
 
+### T-33 · Cuaderno de errores — **✅ HECHO 2026-12-01**
+- [x] Progreso › 📓: falladas (Simulacro + Flash), dudadas, guardadas y con nota, agrupadas por área y tema; tu respuesta ✗, la correcta ✓ y tu nota. Filtros por tipo. 🖨️ Imprimir o guardar PDF con la impresión del propio celular (CSS `@media print`). `e2e_cuaderno.js` 9/9.
+
+### T-34 · Dónde te demoras — **✅ HECHO 2026-12-01**
+- [x] El Flash mide el tiempo de la primera respuesta de cada pregunta; resultado con "⏱️ Promedio X s (meta ≤ 72 s)"; Progreso › ⏱️ Tu ritmo por área (últimas 30 sesiones, ≥ 3 respuestas).
+
+### T-35 · Recordatorio diario en el calendario — **✅ HECHO 2026-12-01**
+- [x] Mi plan › 📅: genera un `.ics` (evento diario con alarma, hora y duración elegidas) que abre el calendario del propio celular. Sin servicios.
+
+### T-36 · Pacha evoluciona — **✅ HECHO 2026-12-01**
+- [x] 5 accesorios por logros (👓 50 preguntas, 🧢 racha 7, ⭐ 5 medallas, 📍 pin de la especialidad soñada en "En práctica", 🩺 dorado con ≥ 75 % en simulacro oficial). Se ven en la tira, Progreso y el Recap; aviso al estrenar; "El clóset de Pacha" para ponerlos o quitarlos. `e2e_extra.js` 14/14.
+
+### T-37 · Estudia con música — **✅ HECHO 2026-12-01**
+- [x] En la configuración del Flash: duración de la ronda (N × 72 s) ≈ canciones de 3.5 min y nivel: 🎵 Sencillo · 💿 EP · 📀 Álbum · 🎤 Concierto · 🎪 Festival; motiva a subir al siguiente. ▶️ abre Spotify (búsqueda) o la playlist propia guardada por nivel (`serums_profile.playlists`, solo enlaces open.spotify.com). La app no reproduce ni se conecta. `e2e_musica.js` 12/12; total 214/214.
+
 ### T-22 · 25 preguntas generadas de anemia (NTS 213) — **✅ HECHO 2026-12-01**
 - [x] `tools/_gen_anemia.json` → examen `GEN-ANEMIA` ("Práctica · Anemia NTS 213 · no oficiales"), cifras verificadas contra `normas/RM-251-2024-anemia.txt`. Banco: **3045**.
 - [x] 2024-II · Medicina II: revisado con `parse_examprazol.py` → sus 100 preguntas son las mismas de Medicina I con opciones reordenadas. **No se importa** (SERUMS oficial 2024+ queda completo en 500).
