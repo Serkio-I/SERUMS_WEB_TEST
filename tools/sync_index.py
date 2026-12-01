@@ -30,8 +30,26 @@ LABELS = {
     "2025-II":   ("SERUMS 2025-II", "Medicina Humana · Evaluación 24/08/2025"),
     "2026-I":    ("SERUMS 2026-I", "Medicina Humana · Evaluación 19/04/2026"),
     "2026-II":   ("SERUMS 2026-II", "Medicina Humana · Evaluación 09/08/2026"),
+    "ENAM-2026-E2": ("ENAM 2026 Extraordinario II", "ENAM · 05/07/2026 · ASPEFAM"),
+    "ENAM-2026-E1": ("ENAM 2026 Extraordinario I", "ENAM · 26/04/2026 · ASPEFAM"),
+    "ENAM-2025-E2": ("ENAM 2025 Extraordinario II", "ENAM · 07/12/2025 · ASPEFAM"),
+    "ENAM-2025-O": ("ENAM 2025 Ordinario", "ENAM · 12/10/2025 · ASPEFAM"),
+    "ENAM-2025-PRE": ("ENAM 2025 Preinternos", "ENAM · 12/10/2025 · versión preinternos"),
+    "ENAM-2025-E1": ("ENAM 2025 Extraordinario I", "ENAM · 30/03/2025 · ASPEFAM"),
+    "ENAM-2024-O": ("ENAM 2024 Ordinario", "ENAM · 17/11/2024 · ASPEFAM"),
+    "ENAM-2024-E2": ("ENAM 2024 Extraordinario II", "ENAM · 14/07/2024 · ASPEFAM"),
+    "ENAM-2024-E1": ("ENAM 2024 Extraordinario I", "ENAM · 17/03/2024 · ASPEFAM"),
+    "ENAM-2023-O": ("ENAM 2023 Ordinario", "ENAM · 03/12/2023 · ASPEFAM"),
+    "ENAM-2021-E2": ("ENAM 2021 Extraordinario II", "ENAM · 29/08/2021 · ASPEFAM"),
+    "ENAM-2021-E1": ("ENAM 2021 Extraordinario I", "ENAM · 05/06/2021 · ASPEFAM"),
+    "ENAM-2020-O": ("ENAM 2020 Ordinario", "ENAM · 25/04/2021 · ASPEFAM"),
+    "ENAM-2020-E": ("ENAM 2020 Extraordinario I", "ENAM · 08/03/2020 · ASPEFAM"),
 }
-ORDER = ["2024-II-I", "2025-I", "2025-II", "2026-I", "2026-II"]
+ORDER = ["2024-II-I", "2025-I", "2025-II", "2026-I", "2026-II",
+         "ENAM-2026-E2", "ENAM-2026-E1", "ENAM-2025-E2", "ENAM-2025-O", "ENAM-2025-PRE",
+         "ENAM-2025-E1", "ENAM-2024-O", "ENAM-2024-E2", "ENAM-2024-E1", "ENAM-2023-O",
+         "ENAM-2021-E2", "ENAM-2021-E1", "ENAM-2020-O", "ENAM-2020-E"]
+
 
 
 def load_data():
@@ -71,15 +89,18 @@ def main():
     lines.append("};\n\n    ")
     t = t[:j0] + "\n".join(lines) + t[j1:]
 
-    # 3) chips del filtro
-    c0 = t.index('data-exam="todas">Todas</button>') + len('data-exam="todas">Todas</button>')
-    c1 = t.index('<button class="chip reset-btn"')
-    chips = [""]
-    for k in exams:
-        lab = LABELS.get(k, (k, ""))[0]
-        chips.append('      <button class="chip" data-exam="%s">%s</button>' % (k, lab))
-    chips.append("      ")
-    t = t[:c0] + "\n".join(chips) + t[c1:]
+    # 3) chips del filtro — ahora se generan en tiempo de ejecución (por área),
+    # así que solo se limpian si quedaron botones estáticos de versiones previas.
+    marker = 'data-exam="todas">Todas</button>'
+    if marker in t and '<button class="chip reset-btn"' in t:
+        c0 = t.index(marker) + len(marker)
+        c1 = t.index('<button class="chip reset-btn"')
+        chips = [""]
+        for k in exams:
+            lab = LABELS.get(k, (k, ""))[0]
+            chips.append('      <button class="chip" data-exam="%s">%s</button>' % (k, lab))
+        chips.append("      ")
+        t = t[:c0] + "\n".join(chips) + t[c1:]
 
     # 4) textos con el conteo
     t = re.sub(r"Evaluaciones 20\d\d[^\s·]*?20\d\d", "Evaluaciones 2024–2026", t)

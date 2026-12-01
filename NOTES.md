@@ -5,6 +5,22 @@ Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`
 > Plan de mañana (paso a paso): ver **`PLAN_MANANA.md`**.
 > Ficha de anemia coteada: **`normas/FICHA_ANEMIA_213-2024.md`**.
 > **Arnés del proyecto:** `AGENTS.md` (auto-cargado) + skills/comandos en `.opencode/`. Manual: **`ARNES.md`**.
+> **Etiquetado de preguntas:** `docs/06_ETIQUETADO.md`.
+
+## Dos secciones + ENAM completo (2026-12-01)
+
+- **3020 preguntas** en dos secciones: **Salud Ocupacional** (500 SERUMS/ENCAPS) y **ENAM** (14 exámenes oficiales ASPEFAM 2020–2026, 2520 preguntas).
+- Cada sección tiene panel general (exámenes + preguntas) y práctica **Simulacro | Flash**.
+- **Clave ENAM no oficial**: ASPEFAM no publica clave; las respuestas son elaboradas y así se avisa en la app.
+- **Etiquetado manual** por pregunta (`🏷 Tema ✎`), persistente en `serums_topics`, con exportar/importar JSON para trabajar con apoyo.
+- Clasificación automática ampliada a **26 temas** (~200 palabras clave): “General” bajó de 63 % a 24 %.
+- Banco renderizado por tandas de 30 con “Mostrar más” para no colgar el móvil.
+- Detalle: `docs/02` RN-34…RN-36, `docs/05` T-16…T-18 / v0.10.
+
+## Cierre del día (2026-11-30 ~18:00)
+
+- Producción sana: `fbc06ed` en vivo (500 preguntas, Pacha visible, 0 errores de consola).
+- Retoma y pendientes: bloque **PUNTO DE RETOMA** al inicio de `PLAN_MANANA.md`.
 
 ## Arnés (2026-11-30)
 

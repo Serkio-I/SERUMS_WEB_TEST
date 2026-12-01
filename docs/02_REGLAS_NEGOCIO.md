@@ -5,11 +5,15 @@
 
 ## A. Alcance y fuentes
 
-**RN-01 · Carrera y examen.** La app es para **Medicina Humana** (SERUMS/ENCAPS, Perú). No mezclar otras carreras en el mismo banco.
+**RN-01 · Carrera y examen.** La app es para **Medicina Humana** (Perú) y tiene **dos secciones**:
+- **Salud Ocupacional** = exámenes SERUMS/ENCAPS del MINSA (lo que antes era todo el banco).
+- **ENAM** = Examen Nacional de Medicina de ASPEFAM (internos y egresados).
 
-**RN-02 · Vigencia de fuentes.** Solo preguntas de exámenes **≥ 2024** (antes cambió el examen). Oficiales = con clave MINSA. Generadas = desde normas MINSA vigentes, marcadas `meta.origen = "generada"`.
+Cada sección tiene su panel general (exámenes y conteo) y sus dos formas de practicar: **Simulacro** y **Flash**. No mezclar otras carreras en el mismo banco.
 
-**RN-03 · Anti-duplicado.** Toda pregunta se indexa por `sha1(norm(stem))`. Si la huella ya existe, **no se agrega** (evita solape entre exámenes y entre oficiales/generadas).
+**RN-02 · Vigencia de fuentes.** SERUMS/ENCAPS: solo preguntas de exámenes **≥ 2024** (antes cambió el examen). Oficiales = con clave MINSA. Generadas = desde normas MINSA vigentes, marcadas `meta.origen = "generada"`. ENAM: se cargan todos los cuadernillos oficiales publicados por ASPEFAM (2020–2026).
+
+**RN-03 · Anti-duplicado.** Toda pregunta se indexa por `sha1(norm(stem))`. **Dentro de un mismo examen** no se permiten duplicados: si la huella ya existe en ese examen, no se agrega. **Entre exámenes distintos** una pregunta repetida **sí se conserva** (cada examen debe quedar completo) y se marca `meta.repetida_de` con el examen donde apareció primero. `registro.py check` debe dar **0 duplicados dentro del mismo examen**.
 
 **RN-04 · Integridad.** Cada pregunta: 4 opciones con prefijo `"X. "`, `ans.letra` válida, `ans.texto` correcto. Se valida con `registro.py check`.
 
@@ -125,6 +129,12 @@ Se recalcula en cada repintado (al responder, marcar una meta o cambiar de vista
 - 100 %: amarillo `#f1c40f`.
 Las **barras** usan el color exacto; el **texto del %** usa un tono más oscuro de la misma familia (`#c62828`, `#a05a00`, `#1e8449`, `#9a7400`) para que se lea sobre fondo claro. Función: `pctLevel(pct)`. ✅
 
+**RN-34 · Etiquetado manual por pregunta.** Cada pregunta tiene una etiqueta de tema visible (`🏷 Tema ✎`) que **no interrumpe** el estudio: al tocarla se abre un editor dentro de la misma tarjeta. El usuario (o su apoyo) puede **escribir cualquier tema** (máx. 40 caracteres), guardarlo, o volver al tema automático. Se guarda en `localStorage['serums_topics']` como `{"EXAMEN:n": "Tema"}`, manda sobre el tema automático en banco, Flash, plan y certificación, y **nunca** toca `serums_marks` ni `serums_progress`. Se exporta/importa como JSON para trabajar entre dispositivos. ✅ (ver `docs/06_ETIQUETADO.md`)
+
+**RN-35 · Secciones Salud Ocupacional y ENAM.** La app abre con un selector de sección. Cada sección filtra su propio banco, sus chips de examen, el listado de Flash y el panel general (n.º de exámenes y preguntas). La sección activa se recuerda en `localStorage['serums_area']`. “Mi plan” y “Progreso” siguen siendo globales. Los exámenes se identifican por prefijo: `ENAM-*` = sección ENAM; el resto = Salud Ocupacional. ✅
+
+**RN-36 · Clave ENAM no oficial.** ASPEFAM publica el cuadernillo del ENAM pero **no la clave**. Las respuestas cargadas son **elaboradas** (fuente ExamPrazol), se marcan `meta.origen = "examprazol"` y `meta.status = "clave_no_oficial"`, y la app lo dice en el panel de la sección y en la fuente de cada pregunta. Prohibido presentarlas como oficiales. Los enunciados sí son oficiales y se conservan completos. ✅
+
 ## Resumen de cambios a implementar (para trazabilidad)
 
 | ID | Cambio | Prioridad |
@@ -138,3 +148,6 @@ Las **barras** usan el color exacto; el **texto del %** usa un tono más oscuro 
 | RN-28 | Quiz por tema | Alta (T-13) ✅ |
 | RN-29 | Meta en % del examen (división en preguntas/día) | Alta (T-14) ✅ |
 | RN-30…RN-33 | Certificación por tema, mascota y colores de avance | Media (T-15) ✅ |
+| RN-34 | Etiquetado manual por pregunta + exportar/importar JSON | Alta (T-16) ✅ |
+| RN-35 | Secciones Salud Ocupacional y ENAM con panel propio | Alta (T-17) ✅ |
+| RN-36 | Carga completa de 14 ENAM con clave marcada como no oficial | Alta (T-18) ✅ |

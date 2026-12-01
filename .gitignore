@@ -1,5 +1,7 @@
 .playwright-mcp/
 node_modules/
+__pycache__/
+*.pyc
 
 # Backups locales y artefactos de prueba
 *.bak-*.js

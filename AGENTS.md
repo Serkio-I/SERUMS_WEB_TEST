@@ -8,16 +8,19 @@
 
 App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practicar preguntas del examen **SERUMS/ENCAPS de Medicina Humana (Perú)**. Corre en el navegador, sin login ni backend. El único tráfico externo es el deep-link a ChatGPT.
 
-## 2. Estado actual (2026-11-30)
+## 2. Estado actual (2026-12-01)
 
-- **500 preguntas** oficiales con clave MINSA: `2024-II-I`, `2025-I`, `2025-II`, `2026-I`, `2026-II` (100 cada una). 0 duplicados.
-- **Dos modos**:
-  - **Simulacro**: se recorre el banco, se marca y se corrige al instante.
-  - **Flash**: N preguntas al azar contra reloj (**72 s por pregunta**), resultados al final.
+- **3020 preguntas** en **dos secciones**:
+  - **Salud Ocupacional** (ex-SERUMS/ENCAPS): **500** oficiales con clave MINSA — `2024-II-I`, `2025-I`, `2025-II`, `2026-I`, `2026-II` (100 cada uno).
+  - **ENAM**: **2520** de **14 exámenes oficiales ASPEFAM** (2020–2026, 180 c/u), enunciados oficiales y **clave elaborada (no oficial)**.
+- **0 duplicados dentro del mismo examen**; 152 repetidas entre exámenes (versión preinternos 2025) conservadas para no mutilar exámenes, marcadas `meta.repetida_de`.
+- **Dos modos**: **Simulacro** (recorrer y corregir al instante) y **Flash** (N al azar, 72 s/pregunta).
+- **Etiquetado manual por pregunta** (RN-34): `🏷 Tema ✎` por tarjeta, editor no invasivo, `localStorage['serums_topics']`, exportar/importar JSON. Protocolo: `docs/06_ETIQUETADO.md`.
 - Marcas del Simulacro persisten en `localStorage['serums_marks']`. Flash es efímero.
+- Sección activa en `localStorage['serums_area']`.
 - Deploy: **GitHub Pages** del repo `Serkio-I/SERUMS_WEB_TEST`, entrada `index.html`.
-- **Practicar | Mi plan | Progreso**: plan con metas y meta en %, quiz por tema, **certificación por tema** con medallas, mascota y % con colores (T-11…T-15). 30 medallas.
-- Pendientes: T-08 (casos borde), T-09 (docs/tests), T-10 (deploy/PWA), importar 2024-II-II (→600), generar 25 de anemia.
+- **Practicar | Mi plan | Progreso**: plan con metas, meta en %, quiz por tema, **certificación por tema** con medallas, mascota **Pacha** y % con colores. **30 medallas**.
+- Pendientes: T-08 (casos borde), T-09 (docs/tests), T-10 (deploy/PWA), importar 2024-II-II (→600 SERUMS), generar 25 de anemia, etiquetado manual asistido de ENAM.
 
 ## 3. Dónde está todo
 
@@ -28,8 +31,9 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 | `tools/registro.py` | `build` / `stats` / `check` / `import` + anti-duplicado SHA-1 | Sí |
 | `tools/sync_index.py` | Re-embebe datos en `index.html` y regenera pestañas | Sí |
 | `tools/parse_examprazol.py` | Extrae exámenes oficiales de examprazol | Sí |
-| `banco_registro.json` | Huellas SHA-1 (500), anti-solape | No a mano |
+| `banco_registro.json` | Huellas SHA-1 por examen, anti-solape | No a mano |
 | `docs/` | Arquitectura, reglas (RN-xx), spec de modos, traspaso, tareas | Sí |
+| `docs/06_ETIQUETADO.md` | Protocolo y taxonomía para etiquetar preguntas con apoyo | Sí |
 | `PLAN_MANANA.md` | Plan operativo del día siguiente | Sí |
 | `NOTES.md` | Estado corto del proyecto | Sí |
 | `normas/` | PDFs oficiales + fichas coteadas | No |
@@ -42,10 +46,12 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 2. Cada pregunta: **4 opciones** con prefijo `"X. "` y `ans.letra` válida.
 3. Después de `registro.py import` → **siempre** `python tools/sync_index.py`.
 4. La app debe abrir con **doble clic** (sin servidor) y en GitHub Pages.
-5. No romper `localStorage['serums_marks']` (marcas del Simulacro).
+5. No romper `localStorage['serums_marks']` (marcas), `['serums_progress']` (plan/progreso) ni `['serums_topics']` (etiquetas manuales).
 6. Mobile-first (~360–480 px). **Sin frameworks, sin CDN, sin build.**
 7. Textos en **español, tuteo neutro peruano**. Sin voseo.
 8. No persistir datos personales ni credenciales.
+9. **Claves ENAM no oficiales**: nunca presentarlas como oficiales. `meta.status = "clave_no_oficial"` y aviso visible.
+10. **0 duplicados dentro del mismo examen**; las repetidas entre exámenes se conservan y se marcan (`meta.repetida_de`).
 
 ## 5. Comandos
 
@@ -101,6 +107,10 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-11-30 | **Todo lo del proyecto se guarda dentro de la carpeta, aunque sea temporal**: pruebas, capturas y respaldos van en `_tmp/` (ignorado por git), nunca en `%TEMP%` ni fuera | `.gitignore`, skill `serums-verificar` |
 | 2026-11-30 | Mascota: ni emojis ni “Doki” (médico humano, se veía infantil y muy pequeño). Ahora es **Pacha, alpaca doctora** en SVG propio: animada, estilo app de hábitos, amigable para chicas **sin rosado** (crema + violeta + turquesa), **grande** en Practicar (84 px + globo) y Progreso (120 px). No copiar personajes de otras apps | `index.html` (`mascotSVG`, `moodLine`), RN-32 |
 | 2026-11-30 | Lección: el commit `b0409e9` rompió producción (script anidado, CSS fuera de `<style>`, `docs/05` sobrescrito). **Antes de commitear: 1 solo `<script>` y 1 solo `<style>`, `node --check` y Playwright.** Restaurado y reimplementado | `docs/05` (T-15), skill `serums-verificar` |
+| 2026-12-01 | **Dos secciones**: todo lo SERUMS pasa a llamarse **Salud Ocupacional**; **ENAM** es sección nueva. Cada una con panel general y práctica (Simulacro/Flash) | `index.html`, RN-35, T-17 |
+| 2026-12-01 | **Material ENAM completo**: los 14 exámenes oficiales ASPEFAM 2020–2026 (2520 preguntas) cargados enteros en Simulacros. Clave **no oficial** (ASPEFAM no publica clave), dicho en la app | `serums_banco_data.js`, RN-36, T-18 |
+| 2026-12-01 | **Etiquetado por pregunta**: botón `🏷 Tema ✎` no invasivo, el usuario/apoyo escribe el tema, se guarda y re-etiqueta la pregunta; exportar/importar JSON | `index.html`, RN-34, `docs/06_ETIQUETADO.md`, T-16 |
+| 2026-12-01 | Las repetidas **entre exámenes** se conservan (cada examen completo); el anti-duplicado solo aplica dentro del mismo examen | `tools/registro.py`, RN-03, invariante 10 |
 
 ## 9. Cómo actualizar este arnés
 

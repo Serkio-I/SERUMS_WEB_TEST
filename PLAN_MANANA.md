@@ -1,12 +1,15 @@
 # Plan de trabajo — mañana (continuación del banco SERUMS)
 
-Actualizado: **2026-11-24**. Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`.
+Actualizado: **2026-11-30 (cierre ~18:00)**. Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`.
 
-> ## ⏸️ MARCADO PARA MAÑANA (2026-11-24)
-> - **Hoy cerró:** T-01 (fix deep-link IA) ✅ · T-02 (selector Simulacro/Flash) ✅.
-> - **Siguiente:** **T-03** — Modo Flash: configuración (N + exámenes + tiempo estimado). 72 s/pregunta confirmado.
-> - **Otros pendientes (fuera de app):** importar 2024-II-II (100 oficiales) → 600; generar 25 desde anemia; inmunizaciones OCR.
-> - **Subido:** ✅ commit + push de todo el avance del día (selector de modo, fix IA, docs, banco 500).
+> ## ⏸️ PUNTO DE RETOMA (cierre 2026-11-30) — empezar directo acá, sin preguntar
+> - **Hoy cerró:** fix de producción del commit roto `b0409e9` (T-15 reimplementado limpio, `2c2481a`) ✅ · certificación por tema con medallas y % con colores (RN-30…33) ✅ · mascota **Pacha** (alpaca doctora animada, grande en Practicar y Progreso) publicada en `fbc06ed` y **verificada en vivo** ✅.
+> - **Subido:** todo commiteado y pusheado a `main`; GitHub Pages sirve la versión con Pacha.
+> - **Orden:** respaldos sueltos (`index_backup.html`, `*.bak-400.*`) movidos a `_tmp/respaldos/`; capturas `_preview_*.png` a `_tmp/capturas/`. Raíz limpia. Los cambios de cierre (`PLAN_MANANA.md`, `NOTES.md`, skill `serums-datos`) quedaron **sin commitear**: subirlos junto con el próximo commit. Temporales y pruebas Playwright en `_tmp/` (ignorado por git; scripts en `_tmp/pruebas/`).
+> - **Primer paso de mañana:** **importar 2024-II · Medicina II** (Paso 1 abajo) → banco a 600 → `sync_index.py` → `registro.py check` → e2e → commit/push solo si el usuario lo pide.
+> - **Después, en orden:** revisar etiquetado `TOPIC_KEYWORDS` (General = 395 de 500, muy alto: ampliar palabras clave para que más temas sean certificables) · T-08 casos borde · T-09 docs/tests · T-10 PWA · generar 25 de anemia.
+> - **Si el usuario da feedback de Pacha** (nombre/colores): eso va primero; tocar `mascotSVG`/`MOODS`/CSS y correr `_tmp/pruebas/preview.js` + `e2e.js`.
+> - **Antes de cualquier commit:** 1 solo `<script>`, 1 solo `<style>`, `node --check`, Playwright `_tmp/pruebas/e2e.js` (30 checks).
 
 ## Estado al cerrar hoy
 

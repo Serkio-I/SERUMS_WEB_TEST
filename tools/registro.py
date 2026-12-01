@@ -92,23 +92,24 @@ def save_registro(reg):
 
 def cmd_build(_args):
     data = load_data()
-    reg = {"version": 1, "fingerprint_algo": "sha1(norm(stem))",
+    reg = {"version": 2, "fingerprint_algo": "sha1(norm(stem))",
            "items": {}}
     dup = 0
+    repeats = 0
+    by_fp = {}
     for exam, qs in data.items():
         for q in qs:
             h = fp(q["stem"])
-            if h in reg["items"]:
-                dup += 1
-                print("  [dup] %s n=%s" % (exam, q.get("n")))
-                continue
+            n = q.get("n")
+            rid = "%s:%s" % (exam, n)
             meta = q.get("meta", {})
-            reg["items"][h] = {
-                "id": "%s-%03d" % (exam, q.get("n", 0)),
+            item = {
+                "id": rid,
+                "fp": h,
                 "origin": meta.get("origen", "oficial"),
                 "source": meta.get("fuente", "MINSA - SERUMS " + exam),
                 "exam": exam,
-                "n": q.get("n"),
+                "n": n,
                 "area": meta.get("area"),
                 "tema": meta.get("tema"),
                 "ref": meta.get("ref"),
@@ -116,9 +117,20 @@ def cmd_build(_args):
                 "added": meta.get("added", "2026-11-20"),
                 "preview": q["stem"][:110],
             }
+            prev = by_fp.get(h)
+            if prev:
+                if prev["exam"] == exam:
+                    dup += 1
+                    print("  [dup mismo examen] %s n=%s" % (exam, n))
+                    continue
+                repeats += 1
+                item["repetida_de"] = prev["id"]
+            else:
+                by_fp[h] = item
+            reg["items"][rid] = item
     save_registro(reg)
-    print("Registro reconstruido: %d preguntas, %d duplicados saltados."
-          % (len(reg["items"]), dup))
+    print("Registro reconstruido: %d preguntas, %d duplicados dentro del mismo examen, %d repetidas entre examenes."
+          % (len(reg["items"]), dup, repeats))
 
 
 def cmd_stats(_args):
@@ -140,16 +152,21 @@ def cmd_check(_args):
     data = load_data()
     seen = {}
     dups = 0
+    repeats = 0
     for exam, qs in data.items():
         for q in qs:
             h = fp(q["stem"])
             if h in seen:
-                dups += 1
-                print("DUPLICADO: %s n=%s == %s n=%s"
-                      % (exam, q.get("n"), seen[h][0], seen[h][1]))
+                if seen[h][0] == exam:
+                    dups += 1
+                    print("DUPLICADO (mismo examen): %s n=%s == n=%s"
+                          % (exam, q.get("n"), seen[h][1]))
+                else:
+                    repeats += 1
             else:
                 seen[h] = (exam, q.get("n"))
-    print("Revisadas %d preguntas, %d duplicados." % (sum(len(v) for v in data.values()), dups))
+    print("Revisadas %d preguntas, %d duplicados dentro del mismo examen, %d repetidas entre examenes (permitidas para conservar cada examen completo)."
+          % (sum(len(v) for v in data.values()), dups, repeats))
 
 
 def cmd_import(args):
@@ -165,23 +182,27 @@ def cmd_import(args):
 
     data = load_data()
     reg = load_registro()
-    existentes = set(reg["items"].keys())
-    # también huellas de lo que ya está en data.js (por si el registro quedó viejo)
-    for qs in data.values():
-        for q in qs:
-            existentes.add(fp(q["stem"]))
+    if reg.get("version") != 2:
+        # normaliza el registro al formato por examen antes de importar
+        cmd_build(None)
+        reg = load_registro()
 
     destino = data.setdefault(exam, [])
     usados = {q.get("n") for q in destino}
     siguiente_n = max(usados) + 1 if usados else 1
+    same_exam_fp = {fp(q["stem"]) for q in destino}
+    all_by_fp = {}
+    for e2, qs2 in data.items():
+        for q2 in qs2:
+            all_by_fp.setdefault(fp(q2["stem"]), (e2, q2.get("n")))
 
-    agregadas, saltadas = 0, 0
+    agregadas, saltadas, repetidas = 0, 0, 0
     for q in nuevas:
         h = fp(q["stem"])
-        if h in existentes:
+        if h in same_exam_fp:
             saltadas += 1
-            print("  [skip dup] %s" % q["stem"][:70])
             continue
+        prev = all_by_fp.get(h)
         n = q.get("n")
         if not n or n in usados:
             n = siguiente_n
@@ -193,10 +214,16 @@ def cmd_import(args):
             q["meta"].setdefault(k, v)
         q["meta"].setdefault("status", "verificada")
         q["meta"].setdefault("added", date.today().isoformat())
+        if prev:
+            repetidas += 1
+            q["meta"]["repetida_de"] = "%s:%s" % prev
         destino.append(q)
-        existentes.add(h)
-        reg["items"][h] = {
-            "id": "%s-%03d" % (exam, n),
+        same_exam_fp.add(h)
+        all_by_fp.setdefault(h, (exam, n))
+        rid = "%s:%s" % (exam, n)
+        reg["items"][rid] = {
+            "id": rid,
+            "fp": h,
             "origin": q["meta"].get("origen", "?"),
             "source": q["meta"].get("fuente", "?"),
             "exam": exam,
@@ -208,12 +235,14 @@ def cmd_import(args):
             "added": q["meta"].get("added"),
             "preview": q["stem"][:110],
         }
+        if prev:
+            reg["items"][rid]["repetida_de"] = "%s:%s" % prev
         agregadas += 1
 
     save_data(data)
     save_registro(reg)
-    print("\nImportadas: %d | Saltadas por duplicado: %d | Total examen %s: %d"
-          % (agregadas, saltadas, exam, len(destino)))
+    print("\nImportadas: %d | Saltadas (mismo examen): %d | Repetidas entre examenes (conservadas): %d | Total examen %s: %d"
+          % (agregadas, saltadas, repetidas, exam, len(destino)))
     print("Total banco: %d" % sum(len(v) for v in data.values()))
     return 0
 

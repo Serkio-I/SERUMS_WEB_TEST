@@ -144,7 +144,45 @@
 
 ---
 
+### T-16 · Etiquetado manual por pregunta (RN-34) — **✅ HECHO 2026-12-01**
+**Qué:** cada tarjeta muestra `🏷 Tema ✎`; al tocarla se abre un editor dentro de la tarjeta para escribir el tema, guardarlo o volver al automático. Persistencia local + exportar/importar JSON para trabajar con apoyo.
+**Aceptación:**
+- [x] Botón no invasivo: no cambia de pantalla ni interrumpe Simulacro/Flash.
+- [x] Guarda en `localStorage['serums_topics']` (`{"EXAMEN:n": "Tema"}`), separado de marcas y progreso.
+- [x] El tema manual manda en banco, filtros de Flash, plan y certificación (`topicOf`).
+- [x] “Usar automático” borra la corrección; “Cancelar” no cambia nada.
+- [x] Exportar descarga JSON; importar mezcla sin borrar lo existente.
+- [x] Protocolo de etiquetado y taxonomía en `docs/06_ETIQUETADO.md`.
+
+### T-17 · Dos secciones: Salud Ocupacional y ENAM (RN-35) — **✅ HECHO 2026-12-01**
+**Qué:** selector de sección arriba; cada una con panel general (exámenes + preguntas) y sus dos formas de practicar (Simulacro/Flash). El contenido SERUMS pasa a llamarse **Salud Ocupacional**.
+**Aceptación:**
+- [x] Chips de examen, banco y Flash se filtran por sección.
+- [x] `localStorage['serums_area']` recuerda la última sección.
+- [x] Plan y Progreso siguen siendo globales.
+- [x] Banco se renderiza por tandas de 30 con “Mostrar más” (3020 tarjetas no cuelgan el móvil).
+
+### T-18 · Carga completa de ENAM (RN-36) — **✅ HECHO 2026-12-01**
+**Qué:** 14 exámenes ENAM oficiales de ASPEFAM (2020–2026) con 180 preguntas cada uno, completos, con clave elaborada marcada como no oficial.
+**Aceptación:**
+- [x] 2520 preguntas, 14 exámenes, numeración 1–180 sin huecos, 4 opciones por pregunta.
+- [x] `meta.origen = "examprazol"`, `meta.status = "clave_no_oficial"`, fuente y URL por pregunta.
+- [x] Aviso visible en el panel ENAM y en la fuente: respuestas no oficiales.
+- [x] `registro.py check`: 0 duplicados dentro del mismo examen; 152 repetidas entre exámenes (conservadas, es la versión preinternos 2025).
+- [x] Importado con `registro.py import` + `sync_index.py`.
+
+---
+
 ## Changelog
+
+### v0.10 — 2026-12-01
+- **Dos secciones**: **Salud Ocupacional** (SERUMS/ENCAPS, 500) y **ENAM** (14 exámenes oficiales ASPEFAM, 2520). Panel general por sección con conteo y práctica (Simulacro | Flash). Total: **3020 preguntas**.
+- **ENAM completo**: 2020-E, 2020-O, 2021-E1, 2021-E2, 2023-O, 2024-E1, 2024-E2, 2024-O, 2025-E1, 2025-O, 2025-PRE, 2025-E2, 2026-E1, 2026-E2. Enunciados oficiales; **claves elaboradas por ExamPrazol, no oficiales** (ASPEFAM no publica clave).
+- **Etiquetado manual por pregunta** (RN-34): editor dentro de la tarjeta, tema libre, persistencia en `serums_topics`, exportar/importar JSON. Protocolo en `docs/06_ETIQUETADO.md`.
+- **Clasificación automática ampliada**: 26 temas (antes 12) con ~200 palabras clave clínicas; “General” bajó de 63 % a 24 %.
+- **Anti-duplicado revisado** (RN-03): 0 duplicados dentro del mismo examen; repetidas entre exámenes se conservan y se marcan (`meta.repetida_de`).
+- **Rendimiento**: banco por tandas de 30 + “Mostrar más”.
+- **Título, subtítulo, footer y deep-link** actualizados a las dos secciones.
 
 ### v0.9 — 2026-11-30
 - **Fix de producción**: `b0409e9` dejó la app sin cargar (script anidado + CSS suelto + función duplicada). Restaurado desde `1ec6a7f`.

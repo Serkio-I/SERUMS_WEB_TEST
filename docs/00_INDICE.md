@@ -1,9 +1,9 @@
-# Documentación — Banco SERUMS / ENCAPS Medicina Humana
+# Documentación — Banco de preguntas · Salud Ocupacional y ENAM (Medicina Humana, Perú)
 
-> **Proyecto:** app web móvil de práctica de preguntas para el examen SERUMS/ENCAPS (Medicina Humana, Perú).
+> **Proyecto:** app web móvil de práctica de preguntas para **Salud Ocupacional (SERUMS/ENCAPS)** y **ENAM** (Medicina Humana, Perú).
 > **Ubicación:** `C:\Users\sambrosio_hnc\MOCKUP`
-> **Versión documentada:** v0.2 (500 preguntas, modo Simulacro) — 2026-11-24.
-> **Próxima versión:** v0.3 (Modo Flash + arreglos) — ver `03_ESPEC_MODOS.md` y `05_TAREAS_Y_CHANGELOG.md`.
+> **Versión documentada:** v0.10 (3020 preguntas, dos secciones, Simulacro + Flash, plan, progreso y etiquetado) — 2026-12-01.
+> **Próxima versión:** v0.11 (casos borde T-08, tests T-09, deploy/PWA T-10) — ver `05_TAREAS_Y_CHANGELOG.md`.
 
 Este paquete de documentación existe para poder **continuar el proyecto en otra IA o en otra sesión** sin perder reglas, decisiones ni contexto.
 
@@ -17,18 +17,24 @@ Este paquete de documentación existe para poder **continuar el proyecto en otra
 | 03 | `03_ESPEC_MODOS.md` | Especificación funcional detallada de **Modo Simulacro** y **Modo Flash**, con criterios de aceptación. |
 | 04 | `04_GUIA_TRASPASO.md` | Guía para retomar en otra IA: invariantes, qué tocar / qué no, checklist de pruebas. |
 | 05 | `05_TAREAS_Y_CHANGELOG.md` | Lista de tareas ordenadas (T-xx) + historial de versiones. |
-| 06 | `../AGENTS.md` + `../ARNES.md` + `../.opencode/` | **Arnés**: reglas auto-cargadas, 5 skills, 4 comandos y manual humano. |
+| 06 | `06_ETIQUETADO.md` | Protocolo de etiquetado por pregunta, taxonomía base y flujo con apoyo. |
+| 07 | `../AGENTS.md` + `../ARNES.md` + `../.opencode/` | **Arnés**: reglas auto-cargadas, 5 skills, 4 comandos y manual humano. |
 
-## Resumen en 10 líneas
+## Resumen en 12 líneas
 
 - App estática (HTML/CSS/JS puro, sin framework ni build).
-- **500 preguntas** oficiales (MINSA) con clave: 2024-II-I, 2025-I, 2025-II, 2026-I, 2026-II.
+- **3020 preguntas** en **dos secciones**:
+  - **Salud Ocupacional** (ex-SERUMS/ENCAPS): **500** oficiales MINSA con clave — 2024-II-I, 2025-I, 2025-II, 2026-I, 2026-II.
+  - **ENAM**: **2520** de **14 exámenes oficiales ASPEFAM** (2020–2026, 180 c/u). Enunciados oficiales; **clave elaborada, no oficial** (ASPEFAM no publica clave).
+- Cada sección tiene panel general (exámenes + preguntas) y práctica dividida en **Simulacro | Flash**.
 - Datos en `serums_banco_data.js` (fuente única) y **embebidos** en `index.html` (app autocontenida).
-- **Modo Simulacro** (actual): filtra por examen, marca → corrige al instante + botón IA; marcas persisten.
-- **Modo Flash** (a implementar): el alumno elige N preguntas y (opcional) exámenes; miniexamen con **conteo regresivo**; feedback solo correcto/incorrecto; al final repaso completo + botón IA + guardar resultado como imagen.
-- Regla temporal: **72 s por pregunta** (1:12, confirmado) → total = N × 72 s.
+- **Simulacro**: filtra por examen, marca → corrige al instante + botón IA; marcas persisten.
+- **Flash**: N preguntas al azar (filtrable por examen y tema), conteo regresivo de **72 s por pregunta**; resultado al final.
+- **Mi plan | Progreso**: metas por días con meta en % del examen, quiz y certificación por tema, medallas y mascota Pacha.
+- **Etiquetado manual por pregunta** (`🏷 Tema ✎`): tema libre por tarjeta, persistente y exportable/importable como JSON.
+- **0 duplicados dentro del mismo examen**; 152 repetidas entre exámenes se conservan y se marcan (`meta.repetida_de`).
+- Anti-duplicado por huella SHA-1 del enunciado normalizado; banco renderizado por tandas de 30.
 - Sin login, sin backend. Solo el enlace a ChatGPT sale a internet.
-- Anti-duplicado por huella SHA-1 del enunciado normalizado.
 - Herramientas: `tools/registro.py`, `tools/sync_index.py`, `tools/parse_examprazol.py`.
 
 ## Cómo correr la app localmente
@@ -48,12 +54,19 @@ Ver `01_ARQUITECTURA_Y_DATOS.md` §"Agregar preguntas" y `PLAN_MANANA.md` en la 
 
 | Capacidad | Estado |
 |---|---|
-| Banco 500 preguntas / 6 pestañas | ✅ Implementado |
-| Marcar → corregir al instante (Modo Simulacro) | ✅ Implementado |
+| Dos secciones (Salud Ocupacional y ENAM) con panel propio | ✅ Implementado (RN-35, T-17) |
+| Banco 500 SERUMS + 2520 ENAM (3020) | ✅ Implementado (T-18) |
+| Marcar → corregir al instante (Simulacro) | ✅ Implementado |
 | Botón "Adentrarse con IA" | ✅ Implementado (deep-link corregido, RN-13) |
 | Persistencia de marcas (`localStorage`) | ✅ Implementado |
-| "Desmarcar" | ✅ Implementado |
-| Modo Flash (N preguntas + timer) | 🟡 En progreso (T-02, T-03, T-04, T-05, T-06, T-07 hechos en 2026-11-24) |
-| Resultados separados correctas/incorrectas | 🟡 Planificado |
-| Guardar resultado como imagen | 🟡 Planificado |
-| Arreglo del texto a la IA (opción marcada) | ✅ Hecho (T-01, RN-13) |
+| "Desmarcar" (solo marcas de la sección activa) | ✅ Implementado |
+| Modo Flash (N preguntas + timer 72 s) | ✅ Implementado (RN-08) |
+| Flash por examen y por tema | ✅ Implementado (RN-28) |
+| Resultados del Flash al final | ✅ Implementado |
+| Mi plan (días, metas, meta en % del examen) | ✅ Implementado (RN-21, RN-29) |
+| Progreso, rachas, % con colores, mascota Pacha | ✅ Implementado (RN-30…RN-33) |
+| Certificación por tema con medallas | ✅ Implementado (RN-30) |
+| Etiquetado manual por pregunta + exportar/importar JSON | ✅ Implementado (RN-34, T-16) |
+| Guardar resultado del Flash como imagen | 🟡 Planificado |
+| Casos borde y tests automáticos | 🟡 Pendiente (T-08, T-09) |
+| PWA / deploy afinado | 🟡 Pendiente (T-10) |
