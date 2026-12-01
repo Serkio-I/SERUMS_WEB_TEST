@@ -759,7 +759,7 @@
           <input type="number" id="flashCustomN" class="flash-custom-n" min="1" max="500" placeholder="Otra cantidad" inputmode="numeric">
         </div>
         <div class="flash-field">
-          <div class="flash-label">Exámenes</div>
+          <div class="flash-label">Exámenes <span class="flash-hint-inline">· puedes elegir varios</span></div>
           <div id="flashExamList" class="flash-exam-list"></div>
           <button type="button" id="flashExamAll" class="chip">Todos</button>
         </div>
@@ -1108,7 +1108,20 @@
     }
     let activeArea = "salud";
     try { const saved = localStorage.getItem(AREA_KEY); if (saved && AREAS[saved]) activeArea = saved; } catch (e) {}
-    const areaExamFilter = { salud: "todas", enam: "todas" };
+    // Exámenes elegidos en Simulacro por sección (opción múltiple). Lista vacía = "Todas".
+    const areaExamFilter = { salud: [], enam: [] };
+    function bankSelectedExams() {
+      const sel = areaExamFilter[activeArea];
+      const all = examsOfArea(activeArea);
+      if (!Array.isArray(sel) || !sel.length) return all;
+      return all.filter(function (k) { return sel.indexOf(k) !== -1; });
+    }
+    function bankSelLabel() {
+      const sel = areaExamFilter[activeArea] || [];
+      if (!sel.length) return "todas las preguntas de " + AREAS[activeArea].label;
+      if (sel.length === 1) return (EXAM_LABELS[sel[0]] && EXAM_LABELS[sel[0]].label) || sel[0];
+      return sel.length + " exámenes elegidos";
+    }
 
     // ===== Etiquetado manual por pregunta (RN-34) =====
     const TOPIC_KEY = "serums_topics";
@@ -1333,9 +1346,7 @@
       const content = document.getElementById("bankContent");
       if (!content) return;
       content.innerHTML = "";
-      const key = areaExamFilter[activeArea] || "todas";
-      const areaKeys = examsOfArea(activeArea);
-      const exams = (key === "todas") ? areaKeys : areaKeys.filter(function (k) { return k === key; });
+      const exams = bankSelectedExams();
       RENDER_Q = { items: [], pos: 0 };
       exams.forEach(function (e) {
         (EXAMES[e] || []).forEach(function (q) { RENDER_Q.items.push([e, q]); });
@@ -1362,8 +1373,7 @@
       if (!source) return;
       const n = (typeof total === "number") ? total : areaExamCount(activeArea);
       const label = AREAS[activeArea].label;
-      const key = areaExamFilter[activeArea] || "todas";
-      const nEx = (key === "todas") ? examsOfArea(activeArea).length : 1;
+      const nEx = bankSelectedExams().length;
       if (activeArea === "enam") {
         source.textContent = n + " preguntas · " + nEx + (nEx === 1 ? " examen" : " exámenes") + " · ASPEFAM";
       } else {
@@ -1401,14 +1411,16 @@
       const filter = document.getElementById("examFilter");
       if (!filter) return;
       filter.innerHTML = "";
-      const current = areaExamFilter[activeArea] || "todas";
+      const sel = areaExamFilter[activeArea] || [];
       const keys = ["todas"].concat(examsOfArea(activeArea));
       keys.forEach(function (k) {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "chip" + (k === current ? " active" : "");
+        const on = k === "todas" ? sel.length === 0 : sel.indexOf(k) !== -1;
+        b.className = "chip" + (on ? " active" : "");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
         b.dataset.exam = k;
-        b.textContent = k === "todas" ? "Todas" : ((EXAM_LABELS[k] && EXAM_LABELS[k].label) || k);
+        b.textContent = (k === "todas" ? "Todas" : ((EXAM_LABELS[k] && EXAM_LABELS[k].label) || k)) + (on && k !== "todas" ? " ✓" : "");
         filter.appendChild(b);
       });
       const reset = document.createElement("button");
@@ -1522,13 +1534,12 @@
 
     function desmarcarBank() {
       const marks = getMarks();
-      const key = areaExamFilter[activeArea] || "todas";
-      const scope = (key === "todas") ? examsOfArea(activeArea) : [key];
+      const scope = bankSelectedExams();
       const affected = Object.keys(marks).filter(function (k) {
         return scope.some(function (e) { return k.indexOf(e + ":") === 0; });
       });
       if (!affected.length) { showToast("No hay marcas que borrar aquí."); return; }
-      const where = key === "todas" ? "todas las preguntas de " + AREAS[activeArea].label : ((EXAM_LABELS[key] && EXAM_LABELS[key].label) || key);
+      const where = bankSelLabel();
       if (!confirm("¿Desmarcar " + affected.length + " respuestas de " + where + "? Tus medallas y tu progreso no se tocan.")) return;
       const backup = JSON.stringify(marks);
       affected.forEach(function (k) { delete marks[k]; });
@@ -1727,9 +1738,19 @@
       if (ev.target.closest(".reset-btn")) { desmarcarBank(); return; }
       const chip = ev.target.closest(".chip");
       if (!chip) return;
-      areaExamFilter[activeArea] = chip.dataset.exam || "todas";
-      document.querySelectorAll("#examFilter .chip").forEach(function (c) { c.classList.remove("active"); });
-      chip.classList.add("active");
+      const k = chip.dataset.exam || "todas";
+      let sel = (areaExamFilter[activeArea] || []).slice();
+      if (k === "todas") sel = [];
+      else {
+        const i = sel.indexOf(k);
+        if (i >= 0) sel.splice(i, 1); else sel.push(k);
+        if (sel.length === examsOfArea(activeArea).length) sel = []; // todos elegidos = "Todas"
+      }
+      areaExamFilter[activeArea] = sel;
+      const strip = document.getElementById("examFilter");
+      const sl = strip ? strip.scrollLeft : 0;
+      renderExamChips();
+      if (strip) strip.scrollLeft = sl; // el carrusel no vuelve al inicio al marcar otro examen
       render();
     });
 
@@ -2029,6 +2050,7 @@
       document.body.classList.toggle("in-exam", ph === "exam");
     }
 
+    function flashExamKeysAll() { return examsOfArea(activeArea); }
     function flashExamKeys() {
       if (flash.exams && flash.exams.length) return flash.exams.slice();
       return examsOfArea(activeArea);
@@ -2038,19 +2060,23 @@
       const list = document.getElementById("flashExamList");
       if (!list) return;
       list.innerHTML = "";
-      flashExamKeys().forEach(function (k) {
+      const allBtn = document.getElementById("flashExamAll");
+      if (allBtn) allBtn.classList.toggle("selected", !flash.exams || flash.exams.length === 0);
+      // Siempre se listan TODOS los exámenes de la sección (antes solo los ya elegidos y no se podía sumar otro)
+      flashExamKeysAll().forEach(function (k) {
         const b = document.createElement("button");
         b.type = "button";
-        const selected = (!flash.exams || flash.exams.length === 0) || flash.exams.indexOf(k) !== -1;
+        // Opción múltiple: sin ninguno marcado = "Todos" (el botón de abajo queda resaltado)
+        const selected = !!flash.exams && flash.exams.indexOf(k) !== -1;
         b.className = "chip" + (selected ? " selected" : "");
-        b.textContent = (EXAM_LABELS[k] && EXAM_LABELS[k].label) || k;
+        b.setAttribute("aria-pressed", selected ? "true" : "false");
+        b.textContent = ((EXAM_LABELS[k] && EXAM_LABELS[k].label) || k) + (selected ? " ✓" : "");
         b.dataset.exam = k;
         b.addEventListener("click", function () {
-          if (!flash.exams || flash.exams.length === 0) { flash.exams = [k]; }
-          else {
-            const i = flash.exams.indexOf(k);
-            if (i >= 0) flash.exams.splice(i, 1); else flash.exams.push(k);
-          }
+          flash.exams = (flash.exams || []).slice();
+          const i = flash.exams.indexOf(k);
+          if (i >= 0) flash.exams.splice(i, 1); else flash.exams.push(k);
+          if (flash.exams.length === flashExamKeysAll().length) flash.exams = [];
           flashRenderExamChips();
           flashRenderTopics();
           flashRenderConfig();
@@ -2484,7 +2510,7 @@
         a.click();
       } catch (e) { /* sin canvas: ignorar */ }
     });
-    document.getElementById("flashExamAll").addEventListener("click", function () { flash.exams = []; flashRenderExamChips(); flashRenderConfig(); });
+    document.getElementById("flashExamAll").addEventListener("click", function () { flash.exams = []; flashRenderExamChips(); flashRenderTopics(); flashRenderConfig(); });
     document.getElementById("flashCustomN").addEventListener("input", function () { flash.n = parseInt(String(this.value || 20), 10) || 20; flashRenderConfig(); });
     document.querySelectorAll("#flashPhaseConfig .q-chip").forEach(function (b) {
       b.addEventListener("click", function () { flash.n = parseInt(b.getAttribute("data-n"), 10) || 20; flashRenderConfig(); });

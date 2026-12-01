@@ -214,6 +214,11 @@
 - [x] Con 2+ temas, el resultado trae desglose por tema (el más flojo primero) y "Refuerza primero". Con 1 tema se mantiene el veredicto clásico y la certificación.
 - [x] Al cambiar exámenes se recalculan los temas. `_tmp/pruebas/e2e_multi.js` 9/9.
 
+### T-24 · Exámenes de opción múltiple (Simulacro y Flash) — **✅ HECHO 2026-12-01**
+- [x] Simulacro: `areaExamFilter[area]` pasa a lista (vacía = "Todas"); chips con ✓; tocar de nuevo quita; si se eligen todos vuelve a "Todas"; el carrusel conserva su posición. "Desmarcar" actúa solo sobre los exámenes elegidos.
+- [x] Flash: bug corregido (al marcar un examen la lista mostraba solo los elegidos y no se podía sumar otro). Ahora se listan siempre todos, con ✓ y "Todos" resaltado cuando no hay selección.
+- [x] `_tmp/pruebas/e2e_examenes.js` 9/9; resto de suites en verde.
+
 ### T-22 · 25 preguntas generadas de anemia (NTS 213) — **✅ HECHO 2026-12-01**
 - [x] `tools/_gen_anemia.json` → examen `GEN-ANEMIA` ("Práctica · Anemia NTS 213 · no oficiales"), cifras verificadas contra `normas/RM-251-2024-anemia.txt`. Banco: **3045**.
 - [x] 2024-II · Medicina II: revisado con `parse_examprazol.py` → sus 100 preguntas son las mismas de Medicina I con opciones reordenadas. **No se importa** (SERUMS oficial 2024+ queda completo en 500).
