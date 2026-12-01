@@ -620,6 +620,34 @@
     .flash-list-item.bad .ans { background: var(--bad-soft); }
     .flash-list-item.ok .ans { background: var(--ok-soft); }
     .flash-list-item .ans b { color: var(--ink); }
+    /* Estudio inteligente (T-27) */
+    .bank-tools { margin: -4px 0 14px; }
+    .bank-search { width: 100%; min-height: 46px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: var(--r-pill); background: var(--surface); font-size: .95rem; }
+    .bank-search:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(91,70,214,.15); }
+    .bank-views { display: flex; gap: 6px; overflow-x: auto; margin: 10px -16px 0; padding: 0 16px 4px; scrollbar-width: none; }
+    .bank-views::-webkit-scrollbar { display: none; }
+    .view-chip { flex: 0 0 auto; min-height: 34px; padding: 5px 12px; font-size: .8rem; }
+    .view-chip small { opacity: .65; font-weight: 700; margin-left: 2px; }
+    .bank-review-flash { margin-top: 10px; }
+    .bank-review-flash[hidden] { display: none; }
+    .q-star { margin: 0 auto 0 -6px; border: 0; background: transparent; font-size: 1.25rem; line-height: 1; color: #b9b2cc; cursor: pointer; padding: 2px 4px; transition: transform .2s var(--ease-spring), color .2s; }
+    .q-star.on { color: #e0a800; transform: scale(1.12); }
+    .q-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .q-tool { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: var(--r-pill); padding: 5px 11px; font-size: .76rem; font-weight: 700; cursor: pointer; }
+    .q-tool.on { background: var(--warn-soft); border-color: #f0d9a8; color: var(--warn); }
+    .q-note-btn.on { background: var(--primary-soft); border-color: #d8d0ff; color: var(--primary); }
+    .q-srs { font-size: .72rem; font-weight: 700; color: var(--teal); margin-left: auto; }
+    .q-srs[hidden], .q-note[hidden] { display: none; }
+    .q-note { margin-top: 8px; padding: 9px 12px; border-radius: var(--r-sm); background: var(--primary-soft); color: var(--ink); font-size: .84rem; line-height: 1.45; white-space: pre-wrap; }
+    .note-editor { margin-top: 8px; }
+    .note-editor textarea { width: 100%; padding: 10px; border: 1.5px solid var(--line); border-radius: var(--r-sm); font-size: .9rem; resize: vertical; }
+    .flash-feedback .flash-doubt { display: inline-block; margin-left: 8px; vertical-align: middle; }
+    .flash-list-item .flash-star { margin-top: 8px; }
+    .flash-list-item .flash-star.on { background: var(--gold-soft); border-color: #f1c40f; color: var(--gold); }
+    .due-pill { display: flex; align-items: center; gap: 6px; width: 100%; margin-top: 10px; padding: 9px 12px; border: 1px solid #bfe3d8; border-radius: var(--r-pill); background: var(--teal-soft); color: var(--teal); font-size: .84rem; cursor: pointer; text-align: left; }
+    .due-pill .arrow { margin-left: auto; }
+    .backup-info { margin: 0 0 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--ok-soft); color: var(--ink); font-size: .84rem; line-height: 1.45; }
+    .backup-info.warn { background: var(--warn-soft); }
     /* Flash: temas de opción múltiple */
     .flash-hint-inline { font-weight: 500; color: var(--ink-2); font-size: .78rem; }
     .chip-check { margin-left: 2px; font-weight: 800; }
@@ -745,6 +773,11 @@
 
     <section id="viewSimulacro">
     <div class="exam-filter" id="examFilter"></div>
+    <div class="bank-tools" id="bankTools">
+      <input type="search" id="bankSearch" class="bank-search" placeholder="🔍 Buscar: preeclampsia, dengue, anemia…" autocomplete="off" enterkeyhint="search">
+      <div class="bank-views" id="bankViews"></div>
+      <button type="button" class="btn-ghost bank-review-flash" id="bankReviewFlash" hidden>⚡ Practicar esta lista en modo Flash</button>
+    </div>
 
     <main id="bankContent">
       <div class="empty">Cargando banco de preguntas...</div>
@@ -969,7 +1002,14 @@
         <div id="examProgress"></div>
       </div>
       <div class="card">
-        <h2>Datos</h2>
+        <h2>Respaldo y datos</h2>
+        <p class="backup-info" id="backupInfo"></p>
+        <div class="btn-row">
+          <button class="btn-primary" id="backupDown" type="button">⬇️ Descargar respaldo</button>
+          <button class="btn-ghost" id="backupUpBtn" type="button">⬆️ Restaurar</button>
+        </div>
+        <input type="file" id="backupUp" accept=".json,application/json" hidden>
+        <p class="muted" style="margin-top:12px">El respaldo guarda todo: respuestas, plan, medallas, repaso, notas, temas y preferencias. Sirve también para pasar tu avance a otro celular.</p>
         <p class="muted">Las marcas se reinician con “Desmarcar” en Practicar. El progreso (tiempo, rachas y medallas) se reinicia aparte.</p>
         <button class="btn-danger" id="progressReset" type="button">Reiniciar progreso</button>
     <details class="label-tools" id="labelTools">
@@ -1259,6 +1299,11 @@
       tbtn.appendChild(ttxt);
       tbtn.appendChild(tpen);
       head.appendChild(tbtn);
+      if (!card._sinClave) {
+        const star = document.createElement("button");
+        star.type = "button"; star.className = "q-star"; star.title = "Guardar esta pregunta"; star.textContent = "☆";
+        head.insertBefore(star, tag);
+      }
 
       card.appendChild(head);
 
@@ -1315,8 +1360,10 @@
       link.textContent = "Adéntrate en esta pregunta con la IA";
       link.classList.add("hidden");
       card.appendChild(link);
+      buildCardTools(card);
 
       applyMark(card, q);
+      paintCardTools(card);
       return card;
     }
 
@@ -1357,16 +1404,24 @@
       if (!content) return;
       content.innerHTML = "";
       const exams = bankSelectedExams();
-      RENDER_Q = { items: [], pos: 0 };
+      const base = [];
       exams.forEach(function (e) {
-        (EXAMES[e] || []).forEach(function (q) { RENDER_Q.items.push([e, q]); });
+        (EXAMES[e] || []).forEach(function (q) { base.push([e, q]); });
       });
+      // Filtro (sin responder, falladas, dudadas, guardadas, repaso) + buscador (T-27)
+      const ff = bankFilterFn(BANK_VIEW.f);
+      const sf = bankSearchFn(BANK_VIEW.q);
+      const items = base.filter(function (it) { return ff(it[0], it[1]) && (!sf || sf(it[0], it[1])); });
+      RENDER_Q = { items: items, pos: 0, base: base };
+      renderBankViews(base);
+      const rvBtn = document.getElementById("bankReviewFlash");
+      if (rvBtn) rvBtn.hidden = !(BANK_VIEW.f !== "all" && BANK_VIEW.f !== "pend" && items.length);
       if (!RENDER_Q.items.length) {
         const empty = document.createElement("div");
         empty.className = "area-empty";
-        empty.innerHTML = activeArea === "enam"
+        empty.innerHTML = base.length ? bankEmptyText() : (activeArea === "enam"
           ? "Todavía no hay exámenes ENAM cargados en este banco."
-          : "No hay exámenes en esta sección todavía.";
+          : "No hay exámenes en esta sección todavía.");
         content.appendChild(empty);
         updateSourceInfo(0);
         return;
@@ -1773,6 +1828,7 @@
       if (tbtn && cardEl) { openTopicEditor(cardEl, tbtn); return; }
       const te = ev.target.closest(".topic-editor");
       if (te && cardEl) { handleTopicEditorClick(ev, te, cardEl); return; }
+      if (cardEl && !cardEl._sinClave && handleCardTool(ev, cardEl)) return;
       if (!optEl || !cardEl) return;
       const q = cardEl._q;
       const marks = getMarks();
@@ -1786,6 +1842,9 @@
         const link = cardEl.querySelector(".deep-btn"); link.style.display = "none";
         const ansEl = cardEl.querySelector(".ans"); ansEl.style.display = "none";
         fxAnswer(cardEl, null);
+        srsUndo(markKey(cardEl._exam, q.n));
+        paintCardTools(cardEl);
+        refreshBankViewCounts();
         return;
       }
       optEl.classList.add("selected");
@@ -1807,6 +1866,9 @@
       marks[markKey(cardEl._exam, q.n)] = { picked: cardEl._picked };
       saveMarks(marks);
       trackAnswer(cardEl._exam, q.n, ok);
+      srsAnswer(markKey(cardEl._exam, q.n), ok, !!(rvGet(markKey(cardEl._exam, q.n)) || {}).doubt);
+      paintCardTools(cardEl);
+      refreshBankViewCounts();
       if (temaQ !== "General") {
         const lvAfter = specLevelOf(activeArea, temaQ);
         if (lvAfter > lvBefore && lvAfter >= 2) {
@@ -2020,6 +2082,12 @@
       return res;
     }
     function flashKeys() {
+      if (flash.keysOverride && flash.keysOverride.length) {
+        const idxK = qIndex();
+        return flash.keysOverride.filter(function (k) { return idxK[k]; }).map(function (k) {
+          const ex = examOfKey(k); return { exam: ex, q: idxK[k], tema: topicOf(ex, idxK[k]) };
+        });
+      }
       const all = examsOfArea(activeArea);
       const keys = (flash.exams && flash.exams.length) ? flash.exams : all;
       const examList = keys;
@@ -2251,7 +2319,8 @@
       flash.picked = picked;
       const item = flash.items[flash.idx];
       const ok = picked === item.q.ans.letra;
-      flash.marks[flash.idx] = { picked: picked, correct: ok, answered: true };
+      const prevDoubt = !!(flash.marks[flash.idx] && flash.marks[flash.idx].doubt);
+      flash.marks[flash.idx] = { picked: picked, correct: ok, answered: true, doubt: prevDoubt };
       // Las respuestas del Flash también cuentan para "preguntas de hoy" y la meta diaria (no tocan serums_marks)
       trackAnswer(item.exam, item.q.n, ok);
       fxSession(ok);
@@ -2263,6 +2332,11 @@
         b.textContent = ok ? "¡Correcto! " : "Incorrecto. ";
         fb.appendChild(b);
         fb.appendChild(document.createTextNode(ok ? pickLine(PRAISE) : "Puedes cambiar tu respuesta antes de seguir; al final verás la clave."));
+        const dz = document.createElement("button");
+        dz.type = "button"; dz.className = "q-tool flash-doubt" + (flash.marks[flash.idx].doubt ? " on" : "");
+        dz.textContent = "🤔 La dudé";
+        dz.title = "Si la respondiste con duda, volverá en tu repaso";
+        fb.appendChild(dz);
       }
       host.querySelectorAll(".opt.flash-opt").forEach(function (o) { o.classList.remove("correct", "wrong"); });
       if (pickedEl) pickedEl.classList.add(ok ? "correct" : "wrong");
@@ -2320,6 +2394,11 @@
         if (m && m.answered && m.correct) okCount++;
       }
       if (!flash.recorded) {
+        // Repaso espaciado: cada respuesta del Flash entra al sistema (falladas y dudadas vuelven mañana)
+        flash.items.forEach(function (it, i) {
+          const m = flash.marks[i];
+          if (m && m.answered) srsAnswer(it.exam + ":" + it.q.n, !!m.correct, !!m.doubt);
+        });
         flash.recorded = true;
         recordFlashSession(okCount, total, flash.exams, Math.max(0, (flash.totalMs || 0) - (flash.remainingMs || 0)));
       }
@@ -2381,6 +2460,12 @@
           ia.rel = "noopener";
           ia.textContent = "Adéntrate en esta pregunta con la IA";
           row.appendChild(ia);
+          const kk = it.exam + ":" + it.q.n;
+          const starred = !!(rvGet(kk) || {}).star;
+          const sb = document.createElement("button");
+          sb.type = "button"; sb.className = "q-tool flash-star" + (starred ? " on" : ""); sb.dataset.key = kk;
+          sb.textContent = starred ? "★ Guardada" : "☆ Guardar";
+          row.appendChild(sb);
           itemsHtml.push(row);
         });
         const bads = itemsHtml.filter(function (r) { return r.classList.contains("bad"); });
@@ -2457,6 +2542,7 @@
       flash.topic = null; flash.topics = [];
       flash.cert = null;
       flash.offArea = null;
+      flash.keysOverride = null;
       flashRenderConfig();
       flashRenderTopics();
     }
@@ -2464,6 +2550,7 @@
     function flashResetAll() {
       flash.phase = "config";
       flash.offArea = null;
+      flash.keysOverride = null;
       flash.n = 20;
       flash.exams = [];
       flash.topic = null; flash.topics = [];
@@ -3502,6 +3589,8 @@
         favPill = '<button type="button" class="fav-pill" id="favPill" style="--sc:' + (SPEC_ART[fav] || SPEC_ART.General).c + '">' + specArt(fav, "sm") +
           '<span>Camino a ' + escapeHtml(fav) + (fs ? ' · <b>' + SPEC_LEVELS[fs.level].name + '</b>' : '') + '</span></button>';
       }
+      const dueN = reviewDueKeys(activeArea).length;
+      const duePill = dueN ? '<button type="button" class="due-pill" id="duePill">🔁 <b>' + dueN + '</b> ' + (dueN === 1 ? "pregunta" : "preguntas") + ' para repasar hoy <span class="arrow">→</span></button>' : "";
       const ctaTxt = (day && day.target > 0 && q < day.target) ? "Hacer mis " + (day.target - q) + " de hoy" : (q > 0 ? "Seguir donde quedé" : "Empezar a practicar");
       host.innerHTML = '<div class="hero-row">' + mascotHTML(p) +
         '<div class="hero-body">' +
@@ -3512,11 +3601,13 @@
             '<span class="streak" title="Días seguidos estudiando">🔥 ' + a + '</span>' +
             '<span class="session-chip" id="sessionChip"' + (sessionStreak < 2 ? " hidden" : "") + '>🔥 ' + sessionStreak + ' seguidas</span>' +
           '</div>' +
-        '</div></div>' + favPill +
+        '</div></div>' + favPill + duePill +
         '<button type="button" class="hero-cta" id="heroCta">' + escapeHtml(ctaTxt) + ' <span class="arrow">→</span></button>';
       fxRingRun(host);
       const cta = document.getElementById("heroCta");
       if (cta) cta.addEventListener("click", goToNextPending);
+      const dp = document.getElementById("duePill");
+      if (dp) dp.addEventListener("click", goToReview);
       const fp = document.getElementById("favPill");
       if (fp) fp.addEventListener("click", function () { startTopicFlash(fav); });
     }
@@ -3531,6 +3622,7 @@
       if (av) av.innerHTML = mascotHTML(p);
       renderOfficial();
       renderSpecialties();
+      renderBackupInfo();
       fxCountUp(document.getElementById("statQuestions"), t.q);
       if (t.q) fxCountUp(document.getElementById("statAccuracy"), Math.round(t.ok / t.q * 100), "%");
       else setText("statAccuracy", "—");
@@ -3696,6 +3788,316 @@
         renderTodayStrip();
         showToast("Progreso reiniciado.");
       });
+    }
+
+    // ===================== Estudio inteligente (T-27): repaso espaciado, dudas, guardadas, notas, filtros, respaldo =====================
+    // serums_review = { "EXAM:N": { box, due, lapses, mastered, doubt, star, note, last, snap } }
+    // box 1..5 = cajas de repaso (vuelve a los 1, 3, 7, 21, 60 días); acertar en la caja 5 = dominada.
+    const REVIEW_KEY = "serums_review";
+    const SRS_DAYS = [1, 3, 7, 21, 60];
+    let REVIEW_CACHE = null;
+    function loadReview() {
+      if (REVIEW_CACHE) return REVIEW_CACHE;
+      try { REVIEW_CACHE = JSON.parse(localStorage.getItem(REVIEW_KEY) || "{}") || {}; } catch (e) { REVIEW_CACHE = {}; }
+      return REVIEW_CACHE;
+    }
+    function saveReview(rv) { REVIEW_CACHE = rv; try { localStorage.setItem(REVIEW_KEY, JSON.stringify(rv)); } catch (e) {} }
+    function addDaysISO(n) { const d = new Date(); d.setDate(d.getDate() + n); return isoDate(d); }
+    function rvGet(key) { return loadReview()[key] || null; }
+    function rvKeep(r) { return !!(r && (r.box || r.star || r.note || r.doubt || r.mastered)); }
+    function rvPatch(key, patch) {
+      const rv = loadReview();
+      const r = Object.assign({}, rv[key] || {}, patch);
+      if (rvKeep(r)) rv[key] = r; else delete rv[key];
+      saveReview(rv);
+      return rv[key] || null;
+    }
+    // Registra una respuesta en el repaso. Re-responder el mismo día parte del estado previo (no avanza dos cajas).
+    function srsAnswer(key, ok, doubt) {
+      const rv = loadReview();
+      const t = todayISO();
+      let r = Object.assign({}, rv[key] || {});
+      if (r.last === t && r.snap) r = Object.assign(r, r.snap);
+      const snap = { box: r.box || 0, due: r.due || null, lapses: r.lapses || 0, mastered: r.mastered || null };
+      if (!ok) { r.box = 1; r.due = addDaysISO(1); r.lapses = (r.lapses || 0) + 1; r.mastered = null; }
+      else if (doubt) { r.box = Math.max(1, Math.min(r.box || 1, 2)); r.due = addDaysISO(1); r.mastered = null; }
+      else if (r.box) {
+        if (r.box >= SRS_DAYS.length) { r.box = 0; r.due = null; r.mastered = t; }
+        else { r.due = addDaysISO(SRS_DAYS[r.box]); r.box = r.box + 1; }
+      }
+      r.last = t; r.snap = snap;
+      if (rvKeep(r)) rv[key] = r; else delete rv[key];
+      saveReview(rv);
+    }
+    function srsUndo(key) {
+      const rv = loadReview();
+      const r = rv[key];
+      if (!r || r.last !== todayISO() || !r.snap) return;
+      Object.assign(r, r.snap); delete r.snap; delete r.last;
+      if (rvKeep(r)) rv[key] = r; else delete rv[key];
+      saveReview(rv);
+    }
+    function examOfKey(k) { return k.slice(0, k.lastIndexOf(":")); }
+    function reviewDueKeys(area) {
+      const t = todayISO(), rv = loadReview(), idx = qIndex();
+      return Object.keys(rv).filter(function (k) {
+        const r = rv[k];
+        return r.box && r.due && r.due <= t && idx[k] && AREAS[area].match(examOfKey(k));
+      });
+    }
+    function plainText(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+
+    // ---- Filtros y buscador del banco (Simulacro) ----
+    let BANK_VIEW = { f: "all", q: "" };
+    const BANK_FILTERS = [
+      { id: "all", label: "Todas" },
+      { id: "pend", label: "Sin responder" },
+      { id: "bad", label: "❌ Falladas" },
+      { id: "doubt", label: "🤔 Dudadas" },
+      { id: "star", label: "⭐ Guardadas" },
+      { id: "due", label: "🔁 Para repasar hoy" }
+    ];
+    function bankFilterFn(f) {
+      const marks = getMarks(), rv = loadReview(), t = todayISO();
+      return function (e, q) {
+        const k = e + ":" + q.n, m = marks[k], r = rv[k];
+        if (f === "pend") return !(m && m.picked);
+        if (f === "bad") return !!(m && m.picked && m.picked !== q.ans.letra);
+        if (f === "doubt") return !!(r && r.doubt);
+        if (f === "star") return !!(r && r.star);
+        if (f === "due") return !!(r && r.box && r.due && r.due <= t);
+        return true;
+      };
+    }
+    function bankSearchFn(text) {
+      const words = plainText(text).split(/\s+/).filter(function (w) { return w.length > 1; });
+      if (!words.length) return null;
+      return function (e, q) {
+        const hay = plainText(q.stem + " " + q.opts.join(" ") + " " + topicOf(e, q));
+        return words.every(function (w) { return hay.indexOf(w) !== -1; });
+      };
+    }
+    function renderBankViews(base) {
+      const host = document.getElementById("bankViews");
+      if (!host) return;
+      host.innerHTML = "";
+      BANK_FILTERS.forEach(function (f) {
+        const n = f.id === "all" ? base.length : base.filter(function (it) { return bankFilterFn(f.id)(it[0], it[1]); }).length;
+        if (f.id !== "all" && f.id !== "pend" && n === 0 && BANK_VIEW.f !== f.id) return; // sin ruido: solo filtros con algo
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip view-chip" + (BANK_VIEW.f === f.id ? " active" : "");
+        b.dataset.view = f.id;
+        b.innerHTML = escapeHtml(f.label) + ' <small>' + n + "</small>";
+        host.appendChild(b);
+      });
+    }
+    function bankEmptyText() {
+      const map = {
+        pend: "¡Respondiste todas las de esta selección! 🎉",
+        bad: "No tienes falladas aquí. Así se hace.",
+        doubt: "Ninguna marcada como dudada. Cuando dudes, toca 🤔 en la pregunta.",
+        star: "Aún no guardas preguntas. Toca ☆ en una pregunta para tenerla a mano.",
+        due: "Nada pendiente de repaso hoy. Vuelve mañana: las falladas reaparecen solas."
+      };
+      if (BANK_VIEW.q) return "Sin resultados para «" + escapeHtml(BANK_VIEW.q) + "». Prueba con otra palabra.";
+      return map[BANK_VIEW.f] || "No hay preguntas en esta selección.";
+    }
+    function goToReview() {
+      switchView("practicar");
+      const simBtn = document.querySelector('.mode-btn[data-mode="simulacro"]');
+      if (document.getElementById("viewSimulacro").hidden && simBtn) simBtn.click();
+      BANK_VIEW.f = "due";
+      render();
+      const t = document.getElementById("bankTools");
+      if (t) t.scrollIntoView({ behavior: fxReduced() ? "auto" : "smooth", block: "start" });
+    }
+    // Flash con una lista fija de preguntas (repaso)
+    function startKeysFlash(keys, label) {
+      const idx = qIndex();
+      const items = keys.filter(function (k) { return idx[k]; });
+      if (!items.length) { showToast("No hay preguntas para repasar."); return; }
+      if (flash.phase === "exam" && !flash.finished && !confirm("Hay un Flash en curso. ¿Salir y repasar?")) return;
+      switchView("practicar");
+      const btn = document.querySelector('.mode-btn[data-mode="flash"]');
+      if (btn) btn.click();
+      flash.keysOverride = items;
+      flash.n = Math.min(items.length, 30);
+      flashSetPhase("config"); flashRenderConfig();
+      flashStart();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast((label || "Repaso") + ": " + flash.n + " preguntas.", "ok");
+    }
+
+    // ---- Estrella, duda y nota en la tarjeta ----
+    function cardKey(card) { return card._exam + ":" + card._q.n; }
+    function paintCardTools(card) {
+      const r = rvGet(cardKey(card)) || {};
+      const st = card.querySelector(".q-star");
+      if (st) { st.textContent = r.star ? "★" : "☆"; st.classList.toggle("on", !!r.star); st.setAttribute("aria-pressed", r.star ? "true" : "false"); }
+      const db = card.querySelector(".q-doubt");
+      if (db) { db.classList.toggle("on", !!r.doubt); db.setAttribute("aria-pressed", r.doubt ? "true" : "false"); }
+      const nb = card.querySelector(".q-note-btn");
+      if (nb) nb.classList.toggle("on", !!r.note);
+      const box = card.querySelector(".q-note");
+      if (box) { box.hidden = !r.note; box.textContent = r.note ? "📝 " + r.note : ""; }
+      const lv = card.querySelector(".q-srs");
+      if (lv) {
+        let txt = "";
+        if (r.mastered && !r.box) txt = "✅ Dominada";
+        else if (r.box) txt = "🔁 Repaso " + (r.due <= todayISO() ? "hoy" : "el " + fmtShortDate(r.due));
+        lv.textContent = txt; lv.hidden = !txt;
+      }
+    }
+    function buildCardTools(card) {
+      const row = document.createElement("div");
+      row.className = "q-tools";
+      row.innerHTML = '<button type="button" class="q-tool q-doubt" title="Marca si respondiste con duda: volverá en el repaso">🤔 La dudé</button>' +
+        '<button type="button" class="q-tool q-note-btn" title="Escribe una nota tuya para esta pregunta">📝 Nota</button>' +
+        '<span class="q-srs" hidden></span>';
+      card.appendChild(row);
+      const note = document.createElement("div");
+      note.className = "q-note"; note.hidden = true;
+      card.appendChild(note);
+    }
+    function handleCardTool(ev, card) {
+      const key = cardKey(card);
+      if (ev.target.closest(".q-star")) {
+        const r = rvGet(key) || {};
+        rvPatch(key, { star: !r.star });
+        if (!r.star) fxHaptic(10);
+        showToast(!r.star ? "⭐ Guardada. La encuentras en el filtro «Guardadas»." : "Quitada de guardadas.", "ok", { tag: "star" });
+      } else if (ev.target.closest(".q-doubt")) {
+        const r = rvGet(key) || {};
+        const doubt = !r.doubt;
+        rvPatch(key, { doubt: doubt });
+        if (card._picked) srsAnswer(key, card._picked === card._q.ans.letra, doubt);
+      } else if (ev.target.closest(".q-note-btn")) {
+        openNoteEditor(card); return true;
+      } else if (ev.target.closest(".ne-save")) {
+        const ta = card.querySelector(".note-editor textarea");
+        rvPatch(key, { note: String(ta.value || "").trim().slice(0, 500) });
+        card.querySelector(".note-editor").remove();
+      } else if (ev.target.closest(".ne-cancel")) {
+        card.querySelector(".note-editor").remove(); return true;
+      } else return false;
+      paintCardTools(card);
+      refreshBankViewCounts();
+      return true;
+    }
+    function openNoteEditor(card) {
+      const old = card.querySelector(".note-editor");
+      if (old) { old.remove(); return; }
+      const r = rvGet(cardKey(card)) || {};
+      const ed = document.createElement("div");
+      ed.className = "note-editor";
+      ed.innerHTML = '<textarea maxlength="500" rows="3" placeholder="Ej: ojo, la dosis preventiva es 2 mg/kg/día"></textarea>' +
+        '<div class="te-actions"><button type="button" class="ne-save">Guardar nota</button><button type="button" class="ne-cancel">Cancelar</button></div>';
+      ed.querySelector("textarea").value = r.note || "";
+      const tools = card.querySelector(".q-tools");
+      tools.insertAdjacentElement("afterend", ed);
+      ed.querySelector("textarea").focus();
+    }
+    function refreshBankViewCounts() {
+      if (typeof RENDER_Q !== "undefined" && RENDER_Q.base) renderBankViews(RENDER_Q.base);
+      renderTodayStrip();
+    }
+
+    // ---- Respaldo de todo el avance (T-27) ----
+    function backupKeys() {
+      const out = [];
+      for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("serums_") === 0) out.push(k); }
+      return out;
+    }
+    function downloadBackup() {
+      const data = {};
+      const prof = loadProfile(); prof.lastBackup = todayISO(); saveProfile(prof);
+      backupKeys().forEach(function (k) { data[k] = localStorage.getItem(k); });
+      const payload = { app: "pacha-med", version: 1, fecha: new Date().toISOString(), data: data };
+      const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "pacha-med-respaldo-" + todayISO() + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      showToast("✅ Respaldo descargado. Guárdalo en tu Drive o mándatelo por WhatsApp.", "ok");
+      renderBackupInfo();
+    }
+    function restoreBackup(file) {
+      const fr = new FileReader();
+      fr.onload = function () {
+        let p;
+        try { p = JSON.parse(fr.result); } catch (e) { p = null; }
+        if (!p || p.app !== "pacha-med" || !p.data) { showToast("Ese archivo no es un respaldo de la app.", "bad"); return; }
+        const when = (p.fecha || "").slice(0, 10);
+        if (!confirm("Esto reemplaza tu avance en este dispositivo por el del respaldo del " + when + ". ¿Continuar?")) return;
+        backupKeys().forEach(function (k) { localStorage.removeItem(k); });
+        Object.keys(p.data).forEach(function (k) { if (k.indexOf("serums_") === 0 && typeof p.data[k] === "string") localStorage.setItem(k, p.data[k]); });
+        location.reload();
+      };
+      fr.readAsText(file);
+    }
+    function renderBackupInfo() {
+      const el = document.getElementById("backupInfo");
+      if (!el) return;
+      const last = loadProfile().lastBackup;
+      const hasData = Object.keys(getMarks()).length > 0 || Object.keys(loadProgress().daily || {}).length > 0;
+      let days = null;
+      if (last) days = Math.round((new Date(todayISO() + "T00:00:00") - new Date(last + "T00:00:00")) / 86400000);
+      el.classList.toggle("warn", hasData && (days === null || days >= 7));
+      el.textContent = !last ? (hasData ? "Aún no tienes respaldo. Tu avance vive solo en este navegador: si se borra, se pierde. Descárgalo y guárdalo en tu Drive o WhatsApp." : "Cuando empieces a avanzar, descarga un respaldo de vez en cuando.")
+        : (days === 0 ? "Último respaldo: hoy. ¡Bien!" : "Último respaldo: hace " + days + (days === 1 ? " día." : " días.") + (days >= 7 ? " Te conviene uno nuevo." : ""));
+    }
+
+    function bindStudyTools() {
+      const s = document.getElementById("bankSearch");
+      let tmr = null;
+      if (s) s.addEventListener("input", function () {
+        clearTimeout(tmr);
+        tmr = setTimeout(function () { BANK_VIEW.q = s.value.trim(); render(); }, 220);
+      });
+      const v = document.getElementById("bankViews");
+      if (v) v.addEventListener("click", function (ev) {
+        const c = ev.target.closest(".view-chip");
+        if (!c) return;
+        BANK_VIEW.f = c.dataset.view === BANK_VIEW.f ? "all" : c.dataset.view;
+        render();
+      });
+      const rf = document.getElementById("bankReviewFlash");
+      if (rf) rf.addEventListener("click", function () {
+        const keys = RENDER_Q.items.map(function (it) { return it[0] + ":" + it[1].n; });
+        const lab = (BANK_FILTERS.filter(function (f) { return f.id === BANK_VIEW.f; })[0] || {}).label || "Repaso";
+        startKeysFlash(flashShuffle(keys), lab);
+      });
+      const fe = document.getElementById("flashPhaseExam");
+      if (fe) fe.addEventListener("click", function (ev) {
+        const d = ev.target.closest(".flash-doubt");
+        if (!d || !flash.marks[flash.idx]) return;
+        flash.marks[flash.idx].doubt = !flash.marks[flash.idx].doubt;
+        d.classList.toggle("on", flash.marks[flash.idx].doubt);
+      });
+      const dl = document.getElementById("flashDoneList");
+      if (dl) dl.addEventListener("click", function (ev) {
+        const b = ev.target.closest(".flash-star");
+        if (!b) return;
+        const r = rvGet(b.dataset.key) || {};
+        rvPatch(b.dataset.key, { star: !r.star });
+        b.classList.toggle("on", !r.star);
+        b.textContent = !r.star ? "★ Guardada" : "☆ Guardar";
+      });
+      const bd = document.getElementById("backupDown");
+      if (bd) bd.addEventListener("click", downloadBackup);
+      const bu = document.getElementById("backupUp");
+      const bub = document.getElementById("backupUpBtn");
+      if (bub && bu) bub.addEventListener("click", function () { bu.click(); });
+      if (bu) bu.addEventListener("change", function () { if (bu.files && bu.files[0]) restoreBackup(bu.files[0]); bu.value = ""; });
+      // "Sin clave" solo aparece si hay preguntas sin clave cargadas
+      const sc = document.querySelector('.mode-btn[data-mode="sinclave"]');
+      if (sc) {
+        let any = false;
+        Object.keys(EXAMES).some(function (e) { return (any = EXAMES[e].some(isSinClave)); });
+        sc.hidden = !any;
+      }
     }
 
     // ===================== Personalización · especialidades (T-20) =====================
@@ -4180,6 +4582,7 @@
 
     function initApp() {
       setupPWA();
+      bindStudyTools();
       // Avisar antes de cerrar o recargar con un Flash en curso (RN-17: la sesión se pierde)
       window.addEventListener("beforeunload", function (ev) {
         if (typeof flash !== "undefined" && flash.phase === "exam" && !flash.finished) { ev.preventDefault(); ev.returnValue = ""; }
