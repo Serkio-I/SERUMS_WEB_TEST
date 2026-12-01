@@ -7,6 +7,14 @@ Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`
 > **Arnés del proyecto:** `AGENTS.md` (auto-cargado) + skills/comandos en `.opencode/`. Manual: **`ARNES.md`**.
 > **Etiquetado de preguntas:** `docs/06_ETIQUETADO.md`.
 
+## Temario oficial + cierre de pendientes (2026-12-01, T-20…T-22)
+
+- **Mi consultorio**: íconos SVG por especialidad, niveles, especialidad soñada, medallas Médica/Médico/Especialista (`serums_profile`).
+- **3020 preguntas etiquetadas** con la Tabla de especificaciones ASPEFAM (ENAM) y los 5 bloques MINSA (SERUMS): `meta.tema/area/subarea`. Progreso › "Temario oficial" con peso y prioridad.
+- **GEN-ANEMIA**: 25 generadas y cotejadas con la NTS 213 (no oficiales). Banco **3045**.
+- Casos borde del Flash, Flash suma a la meta diaria, **PWA** (Pacha Med), pruebas 28/28 + 28/28 + 15/15.
+- 2024-II Medicina II = duplicado de Medicina I (no se importa).
+
 ## Rediseño v2 (2026-12-01, T-19)
 
 - Nueva identidad "Pacha lila" (sin rosado), nav inferior, feedback ✓/✕ en opciones, modo concentración en Flash, resultados con anillo, confeti en logros, Desmarcar con deshacer, CTA "Seguir donde quedé", racha de sesión, medallas reordenadas.

@@ -91,7 +91,7 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 
 **RN-22 · Plan de estudio.** El alumno define: horizonte (**semanal 7 / mensual 30 / anual 365 días**), días de estudio (L–V, L–S o todos), meta diaria de preguntas, enfoque (todos los exámenes o uno) y fecha de inicio. La app lo **desglosa por días** y muestra hoy, la semana y los próximos días.
 
-**RN-23 · Cumplimiento diario.** Una pregunta cuenta **una vez por día** para la meta (clave `examen:n`). Re-practicar la misma pregunta **otro día** vuelve a contar. Un día se cumple cuando las preguntas respondidas ese día **≥ meta**.
+**RN-23 · Cumplimiento diario.** Una pregunta cuenta **una vez por día** para la meta (clave `examen:n`). Re-practicar la misma pregunta **otro día** vuelve a contar. Un día se cumple cuando las preguntas respondidas ese día **≥ meta**. Desde 2026-12-01 cuentan **Simulacro y Flash** (antes solo Simulacro); el Flash no escribe en `serums_marks`.
 
 **RN-24 · Progreso separado de marcas.** El progreso (tiempo en la app, rachas, plan, simulacros y medallas) se guarda en `localStorage['serums_progress']` y es **independiente** de `serums_marks`. **"Desmarcar"** borra solo marcas; **"Reiniciar progreso"** borra solo progreso. Ninguno toca al otro.
 
@@ -134,6 +134,10 @@ Las **barras** usan el color exacto; el **texto del %** usa un tono más oscuro 
 **RN-35 · Secciones Salud Ocupacional y ENAM.** La app abre con un selector de sección. Cada sección filtra su propio banco, sus chips de examen, el listado de Flash y el panel general (n.º de exámenes y preguntas). La sección activa se recuerda en `localStorage['serums_area']`. “Mi plan” y “Progreso” siguen siendo globales. Los exámenes se identifican por prefijo: `ENAM-*` = sección ENAM; el resto = Salud Ocupacional. ✅
 
 **RN-36 · Clave ENAM no oficial.** ASPEFAM publica el cuadernillo del ENAM pero **no la clave**. Las respuestas cargadas son **elaboradas** (fuente ExamPrazol), se marcan `meta.origen = "examprazol"` y `meta.status = "clave_no_oficial"`, y la app lo dice en el panel de la sección y en la fuente de cada pregunta. Prohibido presentarlas como oficiales. Los enunciados sí son oficiales y se conservan completos. ✅
+
+**RN-37 · Temas según el temario oficial.** Cada pregunta lleva `meta.tema` (especialidad de la app), `meta.area` (ENAM: área de la Tabla de especificaciones ASPEFAM; SERUMS: bloque temático MINSA) y, en ENAM, `meta.subarea` oficial. Taxonomía y reglas en `tools/taxonomia_oficial.json`. El etiquetado fue asistido por IA (`meta.tema_fuente = "ia_revisada"`); el tema que la usuaria ponga con `🏷 Tema ✎` siempre manda. ✅
+
+**RN-38 · Preguntas generadas.** Solo se generan desde una ficha cotejada con la norma oficial, con `ref` a la tabla/sección y `meta.origen = "generada"`; van en un examen propio (`GEN-…`) cuya etiqueta dice "no oficiales". ✅
 
 ## Resumen de cambios a implementar (para trazabilidad)
 

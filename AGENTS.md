@@ -10,8 +10,8 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 
 ## 2. Estado actual (2026-12-01)
 
-- **3020 preguntas** en **dos secciones**:
-  - **Salud Ocupacional** (ex-SERUMS/ENCAPS): **500** oficiales con clave MINSA — `2024-II-I`, `2025-I`, `2025-II`, `2026-I`, `2026-II` (100 cada uno).
+- **3045 preguntas** (3020 oficiales + 25 generadas de anemia) en **dos secciones**:
+  - **Salud Ocupacional** (ex-SERUMS/ENCAPS): **500** oficiales con clave MINSA — `2024-II-I`, `2025-I`, `2025-II`, `2026-I`, `2026-II` (100 cada uno) + `GEN-ANEMIA` (25 generadas, cotejadas con NTS 213, no oficiales). 2024-II · Medicina II = mismo examen que Medicina I (no se importa).
   - **ENAM**: **2520** de **14 exámenes oficiales ASPEFAM** (2020–2026, 180 c/u), enunciados oficiales y **clave elaborada (no oficial)**.
 - **0 duplicados dentro del mismo examen**; 152 repetidas entre exámenes (versión preinternos 2025) conservadas para no mutilar exámenes, marcadas `meta.repetida_de`.
 - **Dos modos**: **Simulacro** (recorrer y corregir al instante) y **Flash** (N al azar, 72 s/pregunta).
@@ -20,7 +20,9 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 - Sección activa en `localStorage['serums_area']`.
 - Deploy: **GitHub Pages** del repo `Serkio-I/SERUMS_WEB_TEST`, entrada `index.html`.
 - **Practicar | Mi plan | Progreso**: plan con metas, meta en %, quiz por tema, **certificación por tema** con medallas, mascota **Pacha** y % con colores. **30 medallas**.
-- Pendientes: T-08 (casos borde), T-09 (docs/tests), T-10 (deploy/PWA), importar 2024-II-II (→600 SERUMS), generar 25 de anemia, etiquetado manual asistido de ENAM.
+- **Todo etiquetado según el temario oficial** (RN-37): `meta.tema/area/subarea`; Progreso › "Temario oficial" (peso ASPEFAM y prioridad) y "Mi consultorio".
+- PWA instalable ("Pacha Med", `manifest.webmanifest` + `sw.js`).
+- Pendientes: subtemas oficiales SERUMS de Medicina (PDF de gob.pe que la usuaria debe bajar), OCR NTS 246 (inmunizaciones) para generar más.
 
 ## 3. Dónde está todo
 
@@ -31,6 +33,9 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 | `tools/registro.py` | `build` / `stats` / `check` / `import` + anti-duplicado SHA-1 | Sí |
 | `tools/sync_index.py` | Re-embebe datos en `index.html` y regenera pestañas | Sí |
 | `tools/parse_examprazol.py` | Extrae exámenes oficiales de examprazol | Sí |
+| `tools/etiquetar.py` + `tools/taxonomia_oficial.json` | Etiquetado por temario oficial (export/apply/report) | Sí |
+| `tools/servidor_pruebas.js` | Servidor local para Playwright (reemplaza `python -m http.server`) | Sí |
+| `manifest.webmanifest`, `sw.js`, `icon-*.png` | PWA instalable y sin internet | Sí, con cuidado |
 | `banco_registro.json` | Huellas SHA-1 por examen, anti-solape | No a mano |
 | `docs/` | Arquitectura, reglas (RN-xx), spec de modos, traspaso, tareas | Sí |
 | `docs/06_ETIQUETADO.md` | Protocolo y taxonomía para etiquetar preguntas con apoyo | Sí |
@@ -61,7 +66,8 @@ python tools/registro.py stats      # conteos por examen
 python tools/registro.py check      # duplicados (debe dar 0)
 python tools/registro.py import <archivo.json>
 python tools/sync_index.py          # re-embebe datos en index.html
-python -m http.server 8765 --bind 127.0.0.1   # probar en navegador
+node tools/servidor_pruebas.js 8765            # probar en navegador (el de Python cuelga a ratos con 3.7 MB)
+python tools/etiquetar.py report                # temas/áreas por sección
 node --check <archivo.js>           # validar sintaxis del JS extraído
 ```
 
@@ -112,6 +118,8 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-12-01 | **Etiquetado por pregunta**: botón `🏷 Tema ✎` no invasivo, el usuario/apoyo escribe el tema, se guarda y re-etiqueta la pregunta; exportar/importar JSON | `index.html`, RN-34, `docs/06_ETIQUETADO.md`, T-16 |
 | 2026-12-01 | **Rediseño v2** ("sin miedo a ser disruptivos"): UI/UX pensada para médicas ~25 años que las motive en cada pantalla, conservando la esencia (Pacha, secciones, modos, plan, medallas). Paleta "Pacha lila" sin rosado, nav inferior, feedback ✓/✕, confeti, Desmarcar con deshacer. En Flash **no** se revela la clave hasta el final | `index.html`, T-19, `_tmp/pruebas/e2e_v2.js` |
 | 2026-12-01 | **Personalización por especialidad** sin infantilizar: íconos SVG de línea por área médica, "Mi consultorio" con niveles, especialidad soñada y medallas "Médica / Médico / Especialista". Preferencias en `serums_profile` (no se borra con Reiniciar progreso) | `index.html`, T-20 |
+| 2026-12-01 | **Etiquetar guiándose por los temarios oficiales** (ENAM y SERUMS, "para internado de médicos"), especialmente ENAM, manteniendo el botón de edición | `tools/taxonomia_oficial.json`, `tools/etiquetar.py`, RN-37, T-21 |
+| 2026-12-01 | "Revisa todo lo que nos falta para culminar": casos borde Flash, PWA, pruebas, 25 de anemia, 2024-II-II (resultó duplicado) | T-08…T-10, T-22 |
 | 2026-12-01 | Las repetidas **entre exámenes** se conservan (cada examen completo); el anti-duplicado solo aplica dentro del mismo examen | `tools/registro.py`, RN-03, invariante 10 |
 
 ## 9. Cómo actualizar este arnés

@@ -67,21 +67,22 @@
 - [x] Contiene puntaje + exámenes + N.
 - [x] Funciona en móvil sin librerías.
 
-### T-08 · Casos borde y pulido
+### T-08 · Casos borde y pulido — **✅ HECHO 2026-12-01**
 **Qué:** validaciones (N=0, N>pool, doble clic, timer a 0 con pendientes), estilos móviles, textos.
 **Aceptación:**
-- [ ] Tabla de casos borde de `03_ESPEC_MODOS.md` §3 cumplida.
+- [x] Tabla de casos borde de `03_ESPEC_MODOS.md` §3 cumplida: N vacío/0 bloquea con aviso; N > disponibles avisa "Solo hay M"; filtro sin preguntas avisa y no arranca; desmarcar en Flash vuelve a "sin responder"; aviso del navegador al cerrar/recargar con Flash en curso (RN-17); doble clic en Siguiente ya era seguro.
 
-### T-09 · Documentación + pruebas finales
+### T-09 · Documentación + pruebas finales — **✅ HECHO 2026-12-01**
 **Qué:** actualizar docs y CHANGELOG; correr checklist de `04_GUIA_TRASPASO.md` §6.
 **Aceptación:**
-- [ ] Checklist completo en verde.
-- [ ] Docs actualizados.
+- [x] Checklist completo en verde: `_tmp/pruebas/e2e.js` 28/28 (actualizado: tanda de 30, mínimo de certificación dinámico, Desmarcar con confirmación), `e2e_v2.js` 28/28, `e2e_esp.js` 15/15.
+- [x] Docs actualizados. Servidor de pruebas: `node tools/servidor_pruebas.js 8765` (el de Python colgaba a ratos con el HTML de 3.7 MB).
 
-### T-10 · (Opcional) Deploy y PWA
+### T-10 · (Opcional) Deploy y PWA — **✅ HECHO 2026-12-01**
 **Qué:** publicar en GitHub Pages; evaluar manifest/service worker para uso offline.
 **Aceptación:**
-- [ ] URL pública funcionando en el celular.
+- [x] URL pública funcionando en el celular (GitHub Pages).
+- [x] PWA: `manifest.webmanifest` ("Pacha Med", íconos con Pacha 192/512/maskable) + `sw.js` (red primero para la página, copia guardada sin conexión). Solo se activa por http(s): con doble clic no hace nada.
 
 ### T-12 · Plan personalizado (metas/tareas) — **✅ HECHO 2026-11-30**
 
@@ -198,9 +199,26 @@
 - [x] `topicOf` memoriza el tema automático (rendimiento).
 - [x] `_tmp/pruebas/e2e_esp.js` 15/15 y `e2e_v2.js` 28/28, 0 errores de consola.
 
+### T-21 · Temario oficial y etiquetado de las 3020 preguntas — **✅ HECHO 2026-12-01**
+**Qué:** la usuaria pidió etiquetar (sobre todo ENAM) guiándose por los temarios oficiales.
+**Aceptación:**
+- [x] Taxonomía oficial en `tools/taxonomia_oficial.json`: ENAM = Tabla de especificaciones ASPEFAM (12/10/2025: 10 áreas, subáreas y n.º de preguntas); SERUMS = 5 bloques MINSA. El PDF de subtemas SERUMS de Medicina (gob.pe) no se pudo descargar desde el agente: queda pendiente que la usuaria lo baje.
+- [x] 4 temas nuevos: Infectología, Salud Pública, Ciencias Básicas, Investigación (con ícono y medalla). Medicina Interna ya no captura "internamiento".
+- [x] `tools/etiquetar.py export|apply|report`: 2868 preguntas leídas una por una (8 lotes en paralelo) + 152 repetidas heredadas. 0 inválidas, 0 en "General". La distribución ENAM calza con el peso oficial (Medicina 25 % vs 22 %, Pediatría 20 % vs 19 %, Cirugía 17 % vs 17 %, GO 16 % vs 17 %).
+- [x] Progreso › **Temario oficial**: cada área con su peso oficial, % dominado y "Tu prioridad ahora" (peso × lo que falta). Tocar un área → Flash de 10 de esa área (`flash.offArea`).
+- [x] Fix: el miniquiz de certificación medía su tamaño en todo el banco pero sacaba preguntas de la sección activa.
+- [x] Flash cuenta para "preguntas de hoy" y la meta (RN-23). Avisos de racha se reemplazan, no se apilan.
+
+### T-22 · 25 preguntas generadas de anemia (NTS 213) — **✅ HECHO 2026-12-01**
+- [x] `tools/_gen_anemia.json` → examen `GEN-ANEMIA` ("Práctica · Anemia NTS 213 · no oficiales"), cifras verificadas contra `normas/RM-251-2024-anemia.txt`. Banco: **3045**.
+- [x] 2024-II · Medicina II: revisado con `parse_examprazol.py` → sus 100 preguntas son las mismas de Medicina I con opciones reordenadas. **No se importa** (SERUMS oficial 2024+ queda completo en 500).
+
 ---
 
 ## Changelog
+
+### v0.13 — 2026-12-01
+- Temario oficial ASPEFAM/MINSA, 3020 preguntas etiquetadas (tema, área, subárea), tarjeta "Temario oficial" con prioridad, 4 temas nuevos, 25 de anemia generadas (3045), casos borde del Flash, PWA instalable, pruebas al día.
 
 ### v0.12 — 2026-12-01
 - **Mi consultorio (T-20)**: íconos SVG por especialidad, niveles de dominio con anillo, especialidad soñada, títulos Médica/Médico/Especialista, aviso de subida de nivel. Nueva clave `serums_profile`.

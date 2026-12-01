@@ -3,13 +3,14 @@
 Actualizado: **2026-12-01**. Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`.
 
 > ## ⏸️ PUNTO DE RETOMA (2026-12-01) — empezar directo acá
-> - **Cerrado y publicado:** commit `185732d` en `main` y **verificado en vivo** en GitHub Pages.
-> - **Qué hay ahora:** **3020 preguntas** en dos secciones — **Salud Ocupacional** (500 SERUMS/ENCAPS) y **ENAM** (14 exámenes oficiales ASPEFAM 2020–2026, 2520). Panel por sección, práctica Simulacro | Flash, etiquetado por pregunta con exportar/importar JSON.
+> - **Hecho hoy (T-19…T-22):** rediseño v2, Mi consultorio, temario oficial con las 3020 etiquetadas (tema/área/subárea), 25 de anemia (banco **3045**), casos borde del Flash, PWA, pruebas al día. Detalle en `docs/05`.
+> - **2024-II · Medicina II ya NO es pendiente:** son las mismas 100 de Medicina I con opciones reordenadas.
 > - **Clave ENAM:** no existe oficial; las respuestas son elaboradas (ExamPrazol) y la app lo avisa. No cambiar ese aviso.
 > - **Siguiente, en orden:**
->   1. **Etiquetado manual asistido de ENAM** (2520 preguntas): empezar por las que caen en “General” (725 en todo el banco) y por `ENAM-2025-O` + `ENAM-2025-PRE` (se solapan 152). Flujo en `docs/06_ETIQUETADO.md`.
->   2. **Importar 2024-II · Medicina II** (Paso 1 abajo) → Salud Ocupacional a 600.
->   3. T-08 casos borde · T-09 docs/tests · T-10 PWA.
+>   1. Cuando la usuaria entregue el PDF de **subtemas SERUMS de Medicina** (gob.pe, `5911827-medicina.PDF`): agregarlos a `tools/taxonomia_oficial.json` (`serums_bloques`) y asignar `meta.subarea` en SERUMS con `tools/etiquetar.py`.
+>   2. OCR de la NTS 246-2026 (inmunizaciones) → generar más preguntas cotejadas (mismo flujo que `GEN-ANEMIA`).
+>   3. Feedback de la usuaria sobre el rediseño (dijo que mandaría mejoras).
+> - **Pruebas:** `node tools/servidor_pruebas.js 8765` + `_tmp/pruebas/e2e.js`, `e2e_v2.js`, `e2e_esp.js`.
 > - **Si el usuario da feedback de Pacha** (nombre/colores): tocar `mascotSVG`/`MOODS`/CSS y correr `_tmp/pruebas/preview.js` + `e2e.js`.
 > - **Antes de cualquier commit:** 1 solo `<script>`, 1 solo `<style>`, `node --check`, `registro.py check` y Playwright.
 > - **Ojo con la caché:** si el usuario ve la versión vieja, `Ctrl+F5` (o abrir con `?v=fecha`).

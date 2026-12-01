@@ -41,17 +41,18 @@ python tools/registro.py check
 
 Esperado hoy:
 
-- Total **500**.
-- 5 exámenes × 100: `2024-II-I`, `2025-I`, `2025-II`, `2026-I`, `2026-II`.
-- `check` → `0 duplicados`.
+- Total **3045**: SERUMS 5 × 100 + `GEN-ANEMIA` 25 + ENAM 14 × 180.
+- `check` → `0 duplicados dentro del mismo examen` (152 repetidas entre exámenes, permitidas).
+- `python tools/etiquetar.py report` → 0 "sin tema" en ambas secciones.
 
 ## 3. Navegador
 
 ### Servir
 
 ```powershell
-python -m http.server 8765 --bind 127.0.0.1
+node tools/servidor_pruebas.js 8765
 # abrir http://127.0.0.1:8765/index.html
+# NO usar "python -m http.server": en Windows deja colgado a ratos index.html (3.7 MB) → "page.goto: Timeout"
 ```
 
 > `file://` está bloqueado en el navegador embebido. Doble clic en `index.html` funciona en un navegador común.
@@ -98,7 +99,9 @@ python -m http.server 8765 --bind 127.0.0.1
 
 Scripts listos en `_tmp/pruebas/` (carpeta ignorada por git):
 
-- `e2e.js` → 30 checks locales (banco, marcas, certificación, mascota, colores, Desmarcar). Requiere el servidor en 8765.
+- `e2e.js` → 28 checks (banco, marcas, certificación, mascota, colores, Desmarcar). Requiere el servidor en 8765.
+- `e2e_v2.js <carpeta>` → 28 checks del rediseño (feedback ✓/✕, CTA, Desmarcar+Deshacer, Flash, resultados, ENAM no oficial, 390 px).
+- `e2e_esp.js <carpeta>` → 15 checks de Mi consultorio (íconos, niveles, soñada, Médica/Médico/Especialista, `serums_profile`).
 - `preview.js` → captura de las 5 caras de Doki en `$env:SHOT`.
 - `live.js` → espera a que GitHub Pages publique la versión nueva y la valida.
 

@@ -1,0 +1,95 @@
+{
+  "version": "2026-12-01",
+  "fuentes": {
+    "ENAM": "ASPEFAM · Examen Nacional de Medicina · Tabla de especificaciones (aspefam.org.pe/enam/enam2026e/tabla_enam_12.10.2025.pdf). 180 preguntas: 90 clínico médicas, 60 clínico quirúrgicas, 30 transversales. Evalúa conocimientos de un Interno de Medicina.",
+    "SERUMS": "MINSA · Evaluación SERUMS (ENCAPS) · 100 preguntas en 5 bloques temáticos (Plan de implementación R.M. 544-2024/MINSA). Detalle de subtemas de Medicina Humana pendiente: el PDF oficial (cdn.www.gob.pe/.../5911827-medicina.PDF) no es descargable desde el agente."
+  },
+  "enam_areas": [
+    { "bloque": "Clínico médicas", "area": "Medicina", "preguntas": 40, "subareas": [
+      { "subarea": "Problemas infecciosos", "preguntas": 6, "temas": "VIH-SIDA; tuberculosis; ITS; malaria; insectos, artrópodos y ofidios venenosos; parasitosis; salmonelosis-brucelosis; cólera-EDA; leishmaniasis; dengue-fiebre amarilla; herpes-mononucleosis; rabia; bartonelosis; leptospirosis; infecciones intrahospitalarias" },
+      { "subarea": "Problemas del aparato respiratorio", "preguntas": 4, "temas": "TB pulmonar; asma; neumonía adquirida en la comunidad; pleura; falla respiratoria; neumonía intrahospitalaria; EPOC; enfermedades ocupacionales; cáncer pulmonar; intersticial difusa; micosis pulmonar; edema pulmonar agudo y de altura" },
+      { "subarea": "Problemas del aparato cardiovascular", "preguntas": 4, "temas": "HTA; insuficiencia cardiaca; cardiopatía isquémica; choque; arresto cardiopulmonar; arritmias; endocarditis; cardiomiopatías; pericardio; embolia pulmonar; insuficiencia venosa profunda" },
+      { "subarea": "Problemas de las vías digestivas", "preguntas": 4, "temas": "hemorragia digestiva; diarrea aguda y crónica; úlcera péptica; hepatitis; cirrosis; TB digestiva; cáncer gástrico, de colon y de páncreas; EII; pancreatitis; trastornos funcionales; ERGE" },
+      { "subarea": "Problemas del sistema nervioso", "preguntas": 4, "temas": "ECV; infecciones del SNC; cefalea; epilepsia; coma; intoxicaciones crónicas y agudas; demencia; tumores del SNC; neuropatías periféricas; movimientos involuntarios" },
+      { "subarea": "Problemas hormonales y metabólicos", "preguntas": 3, "temas": "diabetes; hiper/hipotiroidismo; tiroiditis; dislipidemia; obesidad; desnutrición y avitaminosis; bocio; nódulos tiroideos; osteoporosis; Addison; Sheehan; prolactinoma; acromegalia; patologías gonadales" },
+      { "subarea": "Problemas articulares", "preguntas": 3, "temas": "osteoartritis; hombro doloroso; fibromialgia; artritis reumatoide; LES; gota/pseudogota; artritis infecciosa; polimiositis-dermatomiositis; vasculitis; espondiloartropatías" },
+      { "subarea": "Problemas de la salud mental y psiquiatría", "preguntas": 4, "temas": "ansiedad; depresión; psicosis; adicciones; violencia familiar; trastornos de la personalidad" },
+      { "subarea": "Problemas renales", "preguntas": 4, "temas": "ITU; nefrolitiasis; IRA; ERC; síndrome nefrótico y nefrítico; riñón en enfermedad metabólica e inmune; diálisis; hidroelectrolítico" },
+      { "subarea": "Problemas de la piel", "preguntas": 2, "temas": "micosis; acné; bacterianas; neoplasias dérmicas; parasitarias; virales; vitíligo; psoriasis; alérgica" },
+      { "subarea": "Problemas de la sangre y coagulación", "preguntas": 2, "temas": "anemias ferropénica, megaloblástica, hemolítica, aplásica; púrpuras; coagulación; leucemias; linfomas; mieloma; policitemia" }
+    ]},
+    { "bloque": "Clínico médicas", "area": "Pediatría", "preguntas": 34, "subareas": [
+      { "subarea": "Problemas en el recién nacido", "preguntas": 8, "temas": "asfixia y RCP neonatal; sepsis, neumonía, meningitis y conjuntivitis neonatal; onfalitis; hipoglicemia y policitemia; membrana hialina; displasia broncopulmonar; ROP; hemorragia intracraneal; trisomías; cardiopatías congénitas; galactosemia; atresias; hernia diafragmática; tubo neural; malformación anorrectal; ectopia testicular; hiperplasia suprarrenal" },
+      { "subarea": "Problemas de salud del niño y del adolescente", "preguntas": 20, "temas": "malnutrición; anemia; déficit de vit A, D y zinc; obesidad; niño febril; exantemáticas; hepatitis A y B; tos ferina; influenza; neumonía; IRA altas; EDA y deshidratación; escabiosis, pediculosis, piodermitis, micosis, urticaria, dermatitis atópica, prurigo, acné; asma/SOBA; parasitosis; ITU; TB; leucemia linfocítica aguda; PTI; nefrítico/nefrótico; displasia de cadera; pie equino varo; escoliosis; pie plano; TCA; dengue; malaria; VIH" },
+      { "subarea": "Urgencias y emergencias pediátricas", "preguntas": 5, "temas": "arresto cardiopulmonar; abdomen agudo; insuficiencia cardiaca; choque hipovolémico; convulsiones; meningoencefalitis; intoxicaciones (organofosforados, lejía, paracetamol, antihistamínicos); loxocelismo; latrodectus; mordeduras; alacrán; maltrato infantil; intento de suicidio" },
+      { "subarea": "Ética y deontología en pediatría", "preguntas": 1, "temas": "consentimiento y asentimiento; información terapéutica; obstinación terapéutica; reporte de maltrato" }
+    ]},
+    { "bloque": "Clínico médicas", "area": "Emergencias y críticos adultos", "preguntas": 16, "subareas": [
+      { "subarea": "Paro cardiorrespiratorio", "preguntas": 2 },
+      { "subarea": "Falla circulatoria / shock", "preguntas": 2 },
+      { "subarea": "Falla respiratoria aguda y crónica", "preguntas": 2 },
+      { "subarea": "Falla renal aguda y crónica", "preguntas": 2 },
+      { "subarea": "Falla hepática aguda y crónica", "preguntas": 2 },
+      { "subarea": "Falla endocrina aguda y crónica", "preguntas": 1 },
+      { "subarea": "Falla neurológica aguda y crónica", "preguntas": 1 },
+      { "subarea": "Falla traumática aguda", "preguntas": 1 },
+      { "subarea": "Falla del medio interno", "preguntas": 1 },
+      { "subarea": "Intoxicaciones y envenenamientos agudos", "preguntas": 2 }
+    ]},
+    { "bloque": "Clínico quirúrgicas", "area": "Gíneco-obstetricia", "preguntas": 30, "subareas": [
+      { "subarea": "Ginecología", "preguntas": 6, "temas": "tumores pélvicos; piso pélvico; infecciones ginecológicas; reproducción humana (planificación familiar, climaterio, infertilidad, violencia sexual); ciclo menstrual; cáncer ginecológico (cérvix, mama, endometrio)" },
+      { "subarea": "Obstetricia", "preguntas": 24, "temas": "control prenatal; complicaciones del embarazo (emesis, RPM, anemia, prolongado, RCIU, HIE/HELLP, múltiple, ABO-Rh); parto (trabajo de parto, distocias, alumbramiento, pretérmino); intercurrentes (TBC, VIH, diabetes); infecciones (ITU, corioamnionitis, puerperal); hemorragias (aborto, ectópico, mola, DPP, previa, posparto)" },
+      { "subarea": "Ética en gíneco-obstetricia", "preguntas": 1 }
+    ]},
+    { "bloque": "Clínico quirúrgicas", "area": "Cirugía", "preguntas": 30, "subareas": [
+      { "subarea": "Cirugía general", "preguntas": 6 },
+      { "subarea": "Traumatología", "preguntas": 4 },
+      { "subarea": "Urología", "preguntas": 3 },
+      { "subarea": "Oftalmología", "preguntas": 3 },
+      { "subarea": "Otorrinolaringología", "preguntas": 3 },
+      { "subarea": "Cirugía de tórax y cardiovascular", "preguntas": 3 },
+      { "subarea": "Neurocirugía", "preguntas": 3 },
+      { "subarea": "Cirugía pediátrica", "preguntas": 3 },
+      { "subarea": "Quemados", "preguntas": 2 }
+    ]},
+    { "bloque": "Transversales", "area": "Salud pública y prevención", "preguntas": 14, "subareas": [
+      { "subarea": "Salud comunitaria", "preguntas": 6 },
+      { "subarea": "Promoción y prevención", "preguntas": 6 },
+      { "subarea": "Bioestadística y epidemiología", "preguntas": 2 }
+    ]},
+    { "bloque": "Transversales", "area": "Ciencias básicas", "preguntas": 10, "subareas": [
+      { "subarea": "Morfológicas", "preguntas": 4, "temas": "anatomía, histología, embriología aplicadas" },
+      { "subarea": "Dinámicas", "preguntas": 6, "temas": "biología molecular, bioquímica, fisiología, farmacología aplicadas" }
+    ]},
+    { "bloque": "Transversales", "area": "Ética", "preguntas": 2, "subareas": [ { "subarea": "Marco conceptual de ética y deontología", "preguntas": 1 }, { "subarea": "Conflictos éticos", "preguntas": 1 } ] },
+    { "bloque": "Transversales", "area": "Investigación", "preguntas": 2, "subareas": [ { "subarea": "Marco conceptual de investigación", "preguntas": 1 }, { "subarea": "Proyectos y diseño de investigación", "preguntas": 1 } ] },
+    { "bloque": "Transversales", "area": "Gestión", "preguntas": 2, "subareas": [ { "subarea": "Gestión de establecimientos del I nivel", "preguntas": 1 }, { "subarea": "Liderazgo, comunicación, motivación y trabajo en equipo", "preguntas": 1 } ] }
+  ],
+  "serums_bloques": [
+    { "area": "Salud pública", "nota": "conceptos básicos, epidemiología, bioestadística, vigilancia, determinantes, promoción de la salud, participación comunitaria, APS" },
+    { "area": "Cuidado integral de salud", "nota": "atención por curso de vida, salud sexual y reproductiva, inmunizaciones, anemia y nutrición, enfermedades transmisibles y no transmisibles, prevención y control del cáncer, salud mental, en el primer nivel" },
+    { "area": "Ética e interculturalidad", "nota": "código de ética, derechos del paciente, consentimiento, identidad cultural, interculturalidad" },
+    { "area": "Gestión de servicios de salud", "nota": "gestión del establecimiento del primer nivel, referencia y contrarreferencia, calidad, recursos, sistemas de información" },
+    { "area": "Investigación", "nota": "metodología, diseño, proyectos científicos, ética en investigación" }
+  ],
+  "temas": [
+    "Infectología", "Neumología", "Cardiología", "Gastroenterología", "Neurología", "Endocrinología", "Reumatología",
+    "Salud Mental", "Nefrología", "Dermatología", "Hematología", "Inmunología", "Oncología", "Medicina Interna",
+    "Pediatría y Neonatología", "Emergencias", "Ginecología",
+    "Cirugía", "Traumatología", "Urología", "Oftalmología", "Otorrinolaringología",
+    "Salud Pública", "Epidemiología", "Bioestadística", "Ciencias Básicas", "Ética y Legal", "Investigación", "Gestión"
+  ],
+  "reglas_tema": [
+    "El tema es la especialidad que hay que dominar para responder, no la palabra que aparece en el enunciado.",
+    "Pacientes pediátricos (RN, lactante, niño, adolescente) → Pediatría y Neonatología, salvo que la pregunta sea claramente quirúrgica (→ Cirugía o la subespecialidad quirúrgica).",
+    "Gestante, puérpera, ginecología → Ginecología (área oficial Gíneco-obstetricia).",
+    "Adulto crítico (PCR, shock, falla aguda de órgano, intoxicación aguda, envenenamiento) → Emergencias.",
+    "Infecciones sistémicas y tropicales (VIH, TB extrapulmonar o sistémica, malaria, dengue, leptospirosis, bartonelosis, rabia, ITS, parasitosis sistémicas, ofidismo) → Infectología. Neumonía → Neumología; ITU → Nefrología; meningitis → Neurología.",
+    "Cáncer: según el órgano y el enfoque (cáncer gástrico clínico → Gastroenterología; quirúrgico → Cirugía; cérvix/mama → Ginecología). Oncología solo para paliativos o temas oncológicos generales.",
+    "Quirúrgico: cirugía general, tórax, cardiovascular, neurocirugía, cirugía pediátrica y quemados → Cirugía; fracturas → Traumatología; próstata/testículo → Urología; ojo → Oftalmología; oído/nariz/garganta → Otorrinolaringología.",
+    "Promoción, prevención, APS, salud comunitaria, inmunizaciones como programa, determinantes, salud ambiental y ocupacional, sistema de salud → Salud Pública. Indicadores, brotes, vigilancia, tamizaje (sensibilidad/especificidad) → Epidemiología. Estadística pura → Bioestadística. Diseño y metodología de investigación → Investigación.",
+    "Anatomía, histología, embriología, fisiología, bioquímica, biología molecular, farmacología básica → Ciencias Básicas.",
+    "Ética, deontología, consentimiento, interculturalidad, medicina legal → Ética y Legal. Gestión, administración, calidad, referencia, liderazgo → Gestión.",
+    "Medicina Interna solo si es clínica general de adultos que no encaja en ninguna especialidad."
+  ]
+}

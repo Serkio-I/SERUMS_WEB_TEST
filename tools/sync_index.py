@@ -44,8 +44,9 @@ LABELS = {
     "ENAM-2021-E1": ("ENAM 2021 Extraordinario I", "ENAM · 05/06/2021 · ASPEFAM"),
     "ENAM-2020-O": ("ENAM 2020 Ordinario", "ENAM · 25/04/2021 · ASPEFAM"),
     "ENAM-2020-E": ("ENAM 2020 Extraordinario I", "ENAM · 08/03/2020 · ASPEFAM"),
+    "GEN-ANEMIA": ("Práctica · Anemia NTS 213", "Generadas y cotejadas con la NTS 213-MINSA-2024 · no oficiales"),
 }
-ORDER = ["2024-II-I", "2025-I", "2025-II", "2026-I", "2026-II",
+ORDER = ["2024-II-I", "2025-I", "2025-II", "2026-I", "2026-II", "GEN-ANEMIA",
          "ENAM-2026-E2", "ENAM-2026-E1", "ENAM-2025-E2", "ENAM-2025-O", "ENAM-2025-PRE",
          "ENAM-2025-E1", "ENAM-2024-O", "ENAM-2024-E2", "ENAM-2024-E1", "ENAM-2023-O",
          "ENAM-2021-E2", "ENAM-2021-E1", "ENAM-2020-O", "ENAM-2020-E"]

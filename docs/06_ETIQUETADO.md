@@ -72,6 +72,14 @@ Ritmo sugerido: **50 preguntas por sesión de 30 min**. Con dos personas, un exa
 - Las etiquetas son **locales al dispositivo**: el JSON exportado es la copia de seguridad. Guardarlo en `_tmp/` o donde el usuario decida.
 - No se suben etiquetas con datos personales: solo `examen:número` → `tema`.
 
+## 7. Etiquetado asistido con el temario oficial (2026-12-01)
+
+Todo el banco ya viene etiquetado en los datos (`meta.tema`, `meta.area`, `meta.subarea`, `meta.tema_fuente = "ia_revisada"`): cada pregunta se leyó completa (enunciado, opciones y clave) y se clasificó con la **Tabla de especificaciones ASPEFAM** (ENAM) y los **5 bloques MINSA** (SERUMS). Taxonomía y reglas: `tools/taxonomia_oficial.json`.
+
+- Corregir una pregunta en la app (`🏷 Tema ✎`) sigue funcionando y **manda** sobre lo de los datos.
+- Para etiquetar preguntas nuevas: `python tools/etiquetar.py export` → etiquetar los `_tmp/etiquetado/lote_*.jsonl` (escribir `out_*.json`) → `python tools/etiquetar.py apply` → `python tools/sync_index.py`. `report` muestra conteos.
+- Casos frontera ya decididos (para mantener coherencia): paciente pediátrico → Pediatría salvo cirugía pediátrica; gestante/puérpera → Ginecología salvo que lo evaluado sea otra especialidad (p. ej. dengue en gestante → Infectología); TB pulmonar/pleural → Neumología, sistémica → Infectología; quemaduras → Cirugía (Quemados); TEC quirúrgico → Neurocirugía; vacunas como programa → Salud Pública; bioseguridad y exposición ocupacional → Salud Pública; normas del establecimiento → Gestión.
+
 ## 6. Por qué no se etiqueta con IA automática
 
 El etiquetado automático por palabras clave es rápido pero falla en preguntas clínicas con varias especialidades. La app lo usa como **punto de partida**; la corrección humana es la que vale. Por eso el botón es pequeño y está en cada pregunta: se corrige mientras se estudia, sin salir del flujo.
