@@ -4,7 +4,7 @@
 Etiquetado asistido por tema siguiendo el temario oficial (tools/taxonomia_oficial.json).
 
 Uso:
-    python tools/etiquetar.py export [--lote 400]   # escribe _tmp/etiquetado/lote_XX.jsonl
+    python tools/etiquetar.py export [--lote 400] [--pendientes]   # --pendientes: solo las que aún no tienen tema revisado
     python tools/etiquetar.py apply                 # lee _tmp/etiquetado/out_XX.json y escribe meta en serums_banco_data.js
     python tools/etiquetar.py report                # conteos por tema / área
 
@@ -44,7 +44,7 @@ def is_enam(exam):
     return exam.startswith("ENAM")
 
 
-def cmd_export(lote):
+def cmd_export(lote, solo_pendientes=False):
     data = load_data()
     os.makedirs(OUT_DIR, exist_ok=True)
     for old in glob.glob(os.path.join(OUT_DIR, "lote_*.jsonl")):
@@ -53,6 +53,8 @@ def cmd_export(lote):
     for exam, qs in data.items():
         for q in qs:
             if (q.get("meta") or {}).get("repetida_de"):
+                continue
+            if solo_pendientes and (q.get("meta") or {}).get("tema"):
                 continue
             groups["enam" if is_enam(exam) else "serums"].append({
                 "key": "%s:%s" % (exam, q["n"]),
@@ -152,8 +154,8 @@ def cmd_report():
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "report"
     if cmd == "export":
-        lote = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[2] == "--lote" else 400
-        cmd_export(lote)
+        lote = int(sys.argv[sys.argv.index("--lote") + 1]) if "--lote" in sys.argv else 400
+        cmd_export(lote, "--pendientes" in sys.argv)
     elif cmd == "apply":
         cmd_apply()
     else:

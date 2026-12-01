@@ -219,6 +219,12 @@
 - [x] Flash: bug corregido (al marcar un examen la lista mostraba solo los elegidos y no se podía sumar otro). Ahora se listan siempre todos, con ✓ y "Todos" resaltado cuando no hay selección.
 - [x] `_tmp/pruebas/e2e_examenes.js` 9/9; resto de suites en verde.
 
+### T-25 · Banco Selecto (Qx Medic) dentro de ENAM — **✅ HECHO 2026-12-01**
+- [x] Los PDF "Banco Selecto" estaban en `_tmp/Bancos` y nunca se importaron (la otra IA no encontró la clave). La clave está en los solucionarios "(1)" resaltada en verde: `tools/parse_qxmedic.py` la lee por color y la empareja con cada pregunta.
+- [x] 344 preguntas (Anestesiología 8, Cardiología 72, Cirugía de tórax y CV 40, Cirugía general 88, Cirugía pediátrica 24, Cirugía plástica 16, Dermatología 40, Endocrinología 56), 0 con problemas; verificado a ojo contra el PDF (Cardiología 1–10, Dermatología 11–18). Copia duplicada de Cirugía general omitida.
+- [x] Examen `ENAM-BANCO-SELECTO` = "Banco Selecto (Qx Medic)", `meta.origen = qxmedic`, `status = clave_academia`. Etiquetado con el temario oficial (2 lotes, 0 inválidas). Banco: **3389**.
+- [x] Publicado en la app pública por decisión de la usuaria; ocultarlo o moverlo de hosting queda para la etapa de seguridad.
+
 ### T-22 · 25 preguntas generadas de anemia (NTS 213) — **✅ HECHO 2026-12-01**
 - [x] `tools/_gen_anemia.json` → examen `GEN-ANEMIA` ("Práctica · Anemia NTS 213 · no oficiales"), cifras verificadas contra `normas/RM-251-2024-anemia.txt`. Banco: **3045**.
 - [x] 2024-II · Medicina II: revisado con `parse_examprazol.py` → sus 100 preguntas son las mismas de Medicina I con opciones reordenadas. **No se importa** (SERUMS oficial 2024+ queda completo en 500).

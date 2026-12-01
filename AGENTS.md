@@ -10,9 +10,9 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 
 ## 2. Estado actual (2026-12-01)
 
-- **3045 preguntas** (3020 oficiales + 25 generadas de anemia) en **dos secciones**:
+- **3389 preguntas** (3020 oficiales + 25 generadas de anemia + 344 Banco Selecto Qx Medic) en **dos secciones**:
   - **Salud Ocupacional** (ex-SERUMS/ENCAPS): **500** oficiales con clave MINSA — `2024-II-I`, `2025-I`, `2025-II`, `2026-I`, `2026-II` (100 cada uno) + `GEN-ANEMIA` (25 generadas, cotejadas con NTS 213, no oficiales). 2024-II · Medicina II = mismo examen que Medicina I (no se importa).
-  - **ENAM**: **2520** de **14 exámenes oficiales ASPEFAM** (2020–2026, 180 c/u), enunciados oficiales y **clave elaborada (no oficial)**.
+  - **ENAM**: **2520** de **14 exámenes oficiales ASPEFAM** (2020–2026, 180 c/u), enunciados oficiales y **clave elaborada (no oficial)** + **Banco Selecto** (344, Qx Medic, 8 especialidades, clave de la academia).
 - **0 duplicados dentro del mismo examen**; 152 repetidas entre exámenes (versión preinternos 2025) conservadas para no mutilar exámenes, marcadas `meta.repetida_de`.
 - **Dos modos**: **Simulacro** (recorrer y corregir al instante) y **Flash** (N al azar, 72 s/pregunta).
 - **Etiquetado manual por pregunta** (RN-34): `🏷 Tema ✎` por tarjeta, editor no invasivo, `localStorage['serums_topics']`, exportar/importar JSON. Protocolo: `docs/06_ETIQUETADO.md`.
@@ -33,6 +33,7 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 | `tools/registro.py` | `build` / `stats` / `check` / `import` + anti-duplicado SHA-1 | Sí |
 | `tools/sync_index.py` | Re-embebe datos en `index.html` y regenera pestañas | Sí |
 | `tools/parse_examprazol.py` | Extrae exámenes oficiales de examprazol | Sí |
+| `tools/parse_qxmedic.py` | Extrae solucionarios Qx Medic (clave en verde) | Sí |
 | `tools/etiquetar.py` + `tools/taxonomia_oficial.json` | Etiquetado por temario oficial (export/apply/report) | Sí |
 | `tools/servidor_pruebas.js` | Servidor local para Playwright (reemplaza `python -m http.server`) | Sí |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | PWA instalable y sin internet | Sí, con cuidado |
@@ -122,6 +123,8 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-12-01 | "Revisa todo lo que nos falta para culminar": casos borde Flash, PWA, pruebas, 25 de anemia, 2024-II-II (resultó duplicado) | T-08…T-10, T-22 |
 | 2026-12-01 | El selector de **temas del Flash debe ser de opción múltiple** | `index.html` (`flash.topics`), T-23 |
 | 2026-12-01 | **Exámenes también de opción múltiple** (Simulacro y Flash) | `index.html` (`areaExamFilter` como lista), T-24 |
+| 2026-12-01 | **La app NO muestra explicaciones** aunque los datos traigan `meta.explicacion` (2591): la explicación se pide con "Adéntrate en esta pregunta con la IA", que da detalle según la necesidad y es gratis. No "arreglarlo" | `index.html` (`deepUrl`), RN-13 |
+| 2026-12-01 | **Banco Selecto (Qx Medic)** importado en la app pública por decisión de la usuaria (344, `ENAM-BANCO-SELECTO`, clave de la academia leída del solucionario en verde). Ocultarlo/mover a otro hosting se evaluará después (seguridad) | `tools/parse_qxmedic.py`, T-25 |
 | 2026-12-01 | Las repetidas **entre exámenes** se conservan (cada examen completo); el anti-duplicado solo aplica dentro del mismo examen | `tools/registro.py`, RN-03, invariante 10 |
 
 ## 9. Cómo actualizar este arnés

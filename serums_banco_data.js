@@ -86594,5 +86594,9637 @@ const EXAMES = {
         "added": "2026-12-01"
       }
     }
+  ],
+  "ENAM-BANCO-SELECTO": [
+    {
+      "n": 1,
+      "stem": "Paciente con cáncer terminal y dolor severo. ¿Cuál es el siguiente paso en la escalera analgésica de la OMS tras analgésicos no opioides?",
+      "opts": [
+        "A. AINES no selectivos",
+        "B. Opioides fuertes",
+        "C. Bloqueo nervioso",
+        "D. Analgésicos adyuvantes"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Opioides fuertes"
+      },
+      "meta": {
+        "especialidad_fuente": "Anestesiología",
+        "n_fuente": 1,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Oncología",
+        "area": "Medicina",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 2,
+      "stem": "Paciente de 70 años con diabetes tipo 2, no compensada al momento de la cirugía. ¿Qué clasificación ASA corresponde?",
+      "opts": [
+        "A. ASA I",
+        "B. ASA II",
+        "C. ASA III",
+        "D. ASA IV"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "ASA III"
+      },
+      "meta": {
+        "especialidad_fuente": "Anestesiología",
+        "n_fuente": 2,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 3,
+      "stem": "Paciente de 50 años con traqueostomía post- trauma cervical presenta fiebre, eritema alrededor del sitio y secreción purulenta 5 días tras la colocación. ¿Cuál es el diagnóstico más probable y la acción inicial?",
+      "opts": [
+        "A. Infección del sitio, iniciar antibióticos",
+        "B. Obstrucción del tubo, succionar",
+        "C. Granuloma traqueal, broncoscopia",
+        "D. Desplazamiento del tubo, radiografía"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Infección del sitio, iniciar antibióticos"
+      },
+      "meta": {
+        "especialidad_fuente": "Anestesiología",
+        "n_fuente": 3,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 4,
+      "stem": "Paciente de 65 años programado para artroplastia de rodilla. Se decide realizar un bloqueo femoral con bupivacaína. ¿Cuál es la dosis máxima recomendada de bupivacaína sin epinefrina para este procedimiento?",
+      "opts": [
+        "A. 1 mg/kg",
+        "B. 2 mg/kg",
+        "C. 3 mg/kg",
+        "D. 4 mg/kg"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "3 mg/kg"
+      },
+      "meta": {
+        "especialidad_fuente": "Anestesiología",
+        "n_fuente": 4,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 5,
+      "stem": "Mujer de 60 años con cáncer de mama metastásico a huesos, con dolor crónico severo (EVA 9/10) resistente a opioides débiles. ¿Cuál es el siguiente paso en el manejo según las guías de la OMS?",
+      "opts": [
+        "A. Aumentar dosis de codeína",
+        "B. Iniciar morfina de liberación prolongada",
+        "C. Agregar gabapentina sola",
+        "D. Radioterapia paliativa"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Iniciar morfina de liberación prolongada"
+      },
+      "meta": {
+        "especialidad_fuente": "Anestesiología",
+        "n_fuente": 5,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Oncología",
+        "area": "Medicina",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 6,
+      "stem": "Mujer de 28 años, primigesta, en trabajo de parto activo a término, recibe anestesia epidural con bupivacaína y fentanilo. A los 20 minutos, presenta debilidad en extremidades inferiores, hipotensión (80/50 mmHg) y dificultad para respirar. La frecuencia cardíaca fetal es normal. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Toxicidad por anestésico local",
+        "B. Bloqueo espinal alto",
+        "C. Hematoma epidural",
+        "D. Compresión aortocava"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Bloqueo espinal alto"
+      },
+      "meta": {
+        "especialidad_fuente": "Anestesiología",
+        "n_fuente": 6,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 7,
+      "stem": "Paciente con traqueostomía presenta dificultad respiratoria y estridor. ¿Cuál es la causa más probable?",
+      "opts": [
+        "A. Obstrucción por secreciones",
+        "B. Desplazamiento del tubo",
+        "C. Infección del sitio",
+        "D. Estenosis traqueal"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Obstrucción por secreciones"
+      },
+      "meta": {
+        "especialidad_fuente": "Anestesiología",
+        "n_fuente": 7,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 8,
+      "stem": "¿Cuál es el tiempo mínimo de ayuno recomendado para alimentos sólidos antes de una cirugía electiva según las guías internacionales?",
+      "opts": [
+        "A. 2 horas",
+        "B. 4 horas",
+        "C. 6 horas",
+        "D. 24 horas"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "6 horas"
+      },
+      "meta": {
+        "especialidad_fuente": "Anestesiología",
+        "n_fuente": 8,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 9,
+      "stem": "Hombre de 50 años con arritmias, ECG con ondas U prominentes. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Hipopotasemia",
+        "B. Hiperpotasemia",
+        "C. Hipocalcemia",
+        "D. Hipercalcemia"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hipopotasemia"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 1,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Nefrología",
+        "area": "Medicina",
+        "subarea": "Problemas renales",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 10,
+      "stem": "Mujer de 35 años con palpitaciones súbitas, pulso 180 lpm, ECG con QRS estrecho y ondas P retrógradas. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Taquicardia paroxística supraventricular",
+        "B. Taquicardia ventricular",
+        "C. Fibrilación auricular",
+        "D. Flutter auricular"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Taquicardia paroxística supraventricular"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 2,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 11,
+      "stem": "¿Qué mecanismo fisiológico regula principalmente el gasto cardíaco en condiciones normales?",
+      "opts": [
+        "A. Frecuencia cardíaca",
+        "B. Contractilidad miocárdica",
+        "C. Precarga",
+        "D. Resistencia vascular periférica"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Precarga"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 3,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Ciencias Básicas",
+        "area": "Ciencias básicas",
+        "subarea": "Dinámicas",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 12,
+      "stem": "Mujer de 62 años con infarto agudo de miocardio (IAM) reciente. ¿Cuál es el factor de riesgo más importante para síndrome isquémico coronario agudo (SICA)?",
+      "opts": [
+        "A. Hipertensión",
+        "B. Tabaquismo",
+        "C. Edad avanzada",
+        "D. Obesidad"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Tabaquismo"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 4,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 13,
+      "stem": "Mujer de 65 años en paro cardíaco por PEA, se indentifica ingurgitación yugular con pulso paradojal. ¿Cuál es el tratamiento definitivo?",
+      "opts": [
+        "A. Desfibrilación",
+        "B. Pericardiocentesis",
+        "C. Adrenalina",
+        "D. Ventilación mecánica"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Pericardiocentesis"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 5,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 14,
+      "stem": "Mujer de 70 años con IAMSEST, hipertensa, con insuficiencia renal leve. ¿Cuál es el tratamiento anticoagulante más adecuado?",
+      "opts": [
+        "A. Heparina no fraccionada",
+        "B. Enoxaparina",
+        "C. Fondaparinux",
+        "D. Rivaroxabán"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Fondaparinux"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 6,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 15,
+      "stem": "Hombre de 65 años en paro cardíaco. Se inicia RCP. ¿Cuál es la frecuencia ideal de compresiones torácicas?",
+      "opts": [
+        "A. 60–80 por minuto",
+        "B. 80–100 por minuto",
+        "C. 100–120 por minuto",
+        "D. 120–140 por minuto"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "100–120 por minuto"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 7,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 16,
+      "stem": "Hombre de 70 años con shock cardiogénico, estable tras angioplastia. ¿Cuál es el medicamento para mejorar la supervivencia?",
+      "opts": [
+        "A. Digoxina",
+        "B. Dobutamina",
+        "C. Enalapril",
+        "D. Amiodarona"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Enalapril"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 8,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 17,
+      "stem": "Hombre de 62 años con insuficiencia cardíaca, fracción de eyección 30%. ¿Cuál es el tratamiento de primera línea?",
+      "opts": [
+        "A. Enalapril",
+        "B. Digoxina",
+        "C. Espironolactona",
+        "D. Furosemida"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Enalapril"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 9,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 18,
+      "stem": "Mujer de 70 años con insuficiencia cardíaca, fracción de eyección 25%, en clase funcional III. ¿Qué tratamiento mejora la supervivencia?",
+      "opts": [
+        "A. Sacubitril/valsartán",
+        "B. Digoxina",
+        "C. Amiodarona",
+        "D. Hidralazina"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Sacubitril/valsartán"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 10,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 19,
+      "stem": "Mujer de 50 años con disnea súbita, hipotensión y distensión venosa yugular. Ecocardiograma muestra trombo en arteria pulmonar. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Shock cardiogénico",
+        "B. Shock hipovolémico",
+        "C. Shock obstructivo",
+        "D. Shock séptico"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Shock obstructivo"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 11,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla circulatoria / shock",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 20,
+      "stem": "Mujer de 55 años con disnea progresiva, edema periférico y signo de Kussmaul. Ecocardiograma muestra engrosamiento pericárdico. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Pericarditis constrictiva",
+        "B. Insuficiencia cardíaca",
+        "C. Taponamiento cardíaco",
+        "D. Miocardiopatía restrictiva"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Pericarditis constrictiva"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 12,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 21,
+      "stem": "Adolescente de 14 años con fiebre, artralgias migratorias, soplo holosistólico y títulos de ASLO elevados tras faringitis. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Endocarditis infecciosa",
+        "B. Fiebre reumática",
+        "C. Artritis reumatoide",
+        "D. Lupus eritematoso sistémico"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Fiebre reumática"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 13,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 22,
+      "stem": "¿Cuál es la arteria que irriga principalmente el nodo sinoauricular en la mayoría de las personas?",
+      "opts": [
+        "A. Arteria coronaria derecha",
+        "B. Arteria coronaria izquierda",
+        "C. Circunfleja",
+        "D. Descendente anterior"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Arteria coronaria derecha"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 14,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Ciencias Básicas",
+        "area": "Ciencias básicas",
+        "subarea": "Morfológicas",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 23,
+      "stem": "Mujer de 55 años con paro cardíaco, ECG post- reanimación muestra ritmo sinusal. ¿Cuál es la causa más probable del paro?",
+      "opts": [
+        "A. Fibrilación ventricular",
+        "B. Infarto cerebral",
+        "C. Hipoglucemia",
+        "D. Intoxicación por opioides"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Fibrilación ventricular"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 15,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 24,
+      "stem": "Hombre de 55 años en RCP avanzada por AESP. S ¿Cuál es el tratamiento específico si se reconoiera una de las causas?",
+      "opts": [
+        "A. Desfibrilación",
+        "B. Adrenalina",
+        "C. Fluidos intravenosos",
+        "D. Sedantes"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Fluidos intravenosos"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 16,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 25,
+      "stem": "Hombre de 60 años con dolor torácico, hipotensión, estertores y ecocardiograma con fracción de eyección 20%. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Shock hipovolémico",
+        "B. Shock cardiogénico",
+        "C. Shock séptico",
+        "D. Shock anafiláctico"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Shock cardiogénico"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 17,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla circulatoria / shock",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 26,
+      "stem": "Hombre de 65 años con shock séptico, PA 80/50 mmHg tras fluidos. ¿Cuál es el siguiente paso?",
+      "opts": [
+        "A. Aumentar fluidos",
+        "B. Iniciar noradrenalina",
+        "C. Administrar antibióticos",
+        "D. Realizar ecocardiograma"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Iniciar noradrenalina"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 18,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla circulatoria / shock",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 27,
+      "stem": "Mujer de 45 años con shock hipovolémico por hemorragia gastrointestinal. ¿Cuál es el tratamiento inicial?",
+      "opts": [
+        "A. Vasopresores",
+        "B. Transfusión de sangre",
+        "C. Fluidos cristaloides",
+        "D. Antibióticos"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Fluidos cristaloides"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 19,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla circulatoria / shock",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 28,
+      "stem": "Hombre de 60 años colapsa en la calle, sin pulso ni respiración. ¿Cuál es el primer paso en RCP básica?",
+      "opts": [
+        "A. Comprobar pulso carotídeo",
+        "B. Iniciar compresiones torácicas",
+        "C. Administrar respiración boca a boca",
+        "D. Llamar al servicio de emergencia"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Iniciar compresiones torácicas"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 20,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 29,
+      "stem": "Mujer de 68 años con edema agudo de pulmón, PA 180/100 mmHg. ¿Cuál es el tratamiento inicial?",
+      "opts": [
+        "A. Furosemida intravenosa",
+        "B. Morfina",
+        "C. Nitroglicerina intravenosa",
+        "D. Oxígeno suplementario"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Nitroglicerina intravenosa"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 21,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 30,
+      "stem": "Mujer de 60 años con arritmias, ECG con intervalo QT de 600 mseg. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Hiperpotasemia",
+        "B. Hiponatremia",
+        "C. Hipomagnesemia",
+        "D. Hipercalcemia"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Hipomagnesemia"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 22,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Nefrología",
+        "area": "Medicina",
+        "subarea": "Problemas renales",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 31,
+      "stem": "Hombre de 65 años con disnea súbita, estertores crepitantes y saturación de O2 88%. Radiografía muestra infiltrados bilaterales. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Edema agudo de pulmón",
+        "B. Neumonía",
+        "C. Tromboembolismo pulmonar",
+        "D. Derrame pleural"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Edema agudo de pulmón"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 23,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 32,
+      "stem": "Hombre de 50 años con trauma abdominal, PA 80/50 mmHg, pulso 120 lpm, hematocrito bajo. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Shock hipovolémico",
+        "B. Shock cardiogénico",
+        "C. Shock obstructivo",
+        "D. Shock distributivo"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Shock hipovolémico"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 24,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla circulatoria / shock",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 33,
+      "stem": "Mujer de 55 años en paro cardíaco tras fibrilación ventricular. Se realiza RCP y se dispone de un desfibrilador. ¿Cuál es el siguiente paso?",
+      "opts": [
+        "A. Administrar adrenalina",
+        "B. Continuar compresiones",
+        "C. Desfibrilar inmediatamente",
+        "D. Ventilar con ambú"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Desfibrilar inmediatamente"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 25,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 34,
+      "stem": "Hombre joven de 25 años con síncope al esfuerzo, ECG con ondas T altas en precordiales izquierdas y ecocardiograma con obstrucción del tracto de salida. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Miocardiopatía hipertrófica",
+        "B. Miocardiopatía dilatada",
+        "C. Miocarditis",
+        "D. Valvulopatía aórtica"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Miocardiopatía hipertrófica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 26,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 35,
+      "stem": "Hombre de 55 años con hipotensión, piel caliente y taquicardia. ¿Cuál es la característica principal del shock distributivo?",
+      "opts": [
+        "A. Vasodilatación periférica",
+        "B. Reducción de la precarga",
+        "C. Disfunción miocárdica",
+        "D. Obstrucción mecánica"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Vasodilatación periférica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 27,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla circulatoria / shock",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 36,
+      "stem": "Hombre de 60 años con shock séptico, fiebre y PA 85/50 mmHg. ¿Cuál es el tratamiento inicial?",
+      "opts": [
+        "A. Dopamina",
+        "B. Fluidos intravenosos",
+        "C. Antibióticos de amplio espectro",
+        "D. Corticoesteroides"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Fluidos intravenosos"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 28,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla circulatoria / shock",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 37,
+      "stem": "Mujer de 50 años con endocarditis por S. viridans en válvula nativa. ¿Cuál es el tratamiento antibiótico inicial?",
+      "opts": [
+        "A. Penicilina + gentamicina",
+        "B. Vancomicina + ceftriaxona",
+        "C. Amoxicilina sola",
+        "D. Ceftriaxona sola"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Penicilina + gentamicina"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 29,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 38,
+      "stem": "Hombre de 50 años con dolor torácico de 2 horas, diaforesis y náuseas. ECG muestra elevación del ST en V1-V4. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. IMA inferior",
+        "B. Angina inestable",
+        "C. IMA anteroseptal",
+        "D. Disección aórtica"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "IMA anteroseptal"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 30,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 39,
+      "stem": "Hombre de 60 años en paro cardíaco recibe RCP. ¿Cuál es la profundidad ideal de las compresiones torácicas en un adulto?",
+      "opts": [
+        "A. 2–3 cm",
+        "B. 3–4 cm",
+        "C. 4–5 cm",
+        "D. 5–6 cm"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "5–6 cm"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 31,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 40,
+      "stem": "Hombre de 55 años con dolor torácico opresivo de inicio al esfuerzo, que cede al reposo. Dura 5 minutos, sin síntomas asociados. ECG en reposo normal. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Angina estable",
+        "B. Angina inestable",
+        "C. Pericarditis",
+        "D. Disección aórtica"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Angina estable"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 32,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 41,
+      "stem": "Hombre de 60 años con hipertensión crónica mal controlada presenta deficit motor agudo. ¿Cuál es la complicación hipertensiva más probable?",
+      "opts": [
+        "A. Disección aórtica",
+        "B. Hemorragia intracerebral",
+        "C. Infarto miocárdico",
+        "D. Encefalopatía hipertensiva"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Hemorragia intracerebral"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 33,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 42,
+      "stem": "Mujer de 30 años con shock anafiláctico tras exposición a un alérgeno, con urticaria y disnea. ¿Cuál es el tratamiento inicial?",
+      "opts": [
+        "A. Fluidos intravenosos",
+        "B. Adrenalina intramuscular",
+        "C. Antihistamínicos",
+        "D. Corticoesteroides"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Adrenalina intramuscular"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 34,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla circulatoria / shock",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 43,
+      "stem": "Hombre de 30 años con PA 180/110 mmHg, hipopotasemia y alcalosis metabólica. ¿Cuál es la causa más probable de hipertensión secundaria?",
+      "opts": [
+        "A. Feocromocitoma",
+        "B. Hiperaldosteronismo primario",
+        "C. Coartación de aorta",
+        "D. Estenosis de arteria renal"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Hiperaldosteronismo primario"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 35,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 44,
+      "stem": "Hombre de 45 años con fiebre, soplo nuevo y esplenomegalia. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Endocarditis infecciosa",
+        "B. Pericarditis",
+        "C. Miocarditis",
+        "D. Fiebre reumática"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Endocarditis infecciosa"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 36,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 45,
+      "stem": "¿Cuál es el criterio mayor de Duke para diagnóstico de endocarditis infecciosa?",
+      "opts": [
+        "A. Ecocardiograma positiva",
+        "B. Fiebre >38°C",
+        "C. Hemocultivos negativos",
+        "D. Nodulos Osler"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Ecocardiograma positiva"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 37,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 46,
+      "stem": "Hombre de 60 años con angina estable, controlada con nitroglicerina sublingual. Tiene hipertensión y diabetes. ¿Cuál es el tratamiento de primera línea para prevenir eventos cardiovasculares?",
+      "opts": [
+        "A. Aspirina",
+        "B. Metoprolol",
+        "C. Atorvastatina",
+        "D. Losartán"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Aspirina"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 38,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 47,
+      "stem": "Mujer de 60 años con disnea, ascitis, edema, fracción de eyección 55% ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Insuficiencia cardíaca sistólica",
+        "B. Insuficiencia cardíaca diastólica",
+        "C. Pericarditis constrictiva",
+        "D. Miocardiopatía hipertrófica"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Insuficiencia cardíaca diastólica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 39,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 48,
+      "stem": "Hombre de 50 años con hipertensión esencial, PA 150/95 mmHg. Sin comorbilidades. ¿Cuál es el tratamiento inicial?",
+      "opts": [
+        "A. Losartán",
+        "B. Amlodipino",
+        "C. Hidroclorotiazida",
+        "D. Atenolol"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Hidroclorotiazida"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 40,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 49,
+      "stem": "Mujer de 25 años con hipertensión resistente, pulsos femorales débiles y soplo interescapular. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Hiperaldosteronismo",
+        "B. Feocromocitoma",
+        "C. Coartación de aorta",
+        "D. Hipertensión esencial"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Coartación de aorta"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 41,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 50,
+      "stem": "Hombre de 50 años en paro cardíaco con asistolia confirmada. ¿Cuál es el medicamento inicial recomendado?",
+      "opts": [
+        "A. Amiodarona",
+        "B. Adrenalina",
+        "C. Bicarbonato de sodio",
+        "D. Atropina"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Adrenalina"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 42,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 51,
+      "stem": "Hombre de 65 años en paro cardíaco. Monitor muestra AESP. ¿Cuál es la causa más probable?",
+      "opts": [
+        "A. Hipopotasemia",
+        "B. Hipervolemia",
+        "C. Alcalosis",
+        "D. Neumotórax simple"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hipopotasemia"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 43,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 52,
+      "stem": "Hombre de 40 años con TPSV hemodinámicamente estable. ¿Cuál es el tratamiento inicial?",
+      "opts": [
+        "A. Maniobras vagales",
+        "B. Adenosina",
+        "C. Amiodarona",
+        "D. Cardioversión"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Maniobras vagales"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 44,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 53,
+      "stem": "Hombre de 55 años con disnea de esfuerzo, edema periférico y radiografía con cardiomegalia. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Insuficiencia cardíaca",
+        "B. Neumonía",
+        "C. Pericarditis",
+        "D. Miocarditis"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Insuficiencia cardíaca"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 45,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 54,
+      "stem": "Mujer de 50 años en paro cardíaco, sin acceso a desfibrilador. ¿Cuál es la acción principal?",
+      "opts": [
+        "A. Continuar compresiones torácicas",
+        "B. Administrar adrenalina",
+        "C. Realizar ventilaciones",
+        "D. Suspender RCP"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Continuar compresiones torácicas"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 46,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 55,
+      "stem": "Mujer de 55 años con hipertensión y diabetes tipo 2. ¿Cuál es el tratamiento antihipertensivo más adecuado?",
+      "opts": [
+        "A. Enalapril",
+        "B. Metoprolol",
+        "C. Nifedipino",
+        "D. Clortalidona"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Enalapril"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 47,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 56,
+      "stem": "Mujer de 70 años con disnea, hipotensión y estertores pulmonares difusos tras IAM. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Edema agudo de pulmón",
+        "B. Sepsis",
+        "C. Taponamiento cardíaco",
+        "D. Shock cardiogénico"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Shock cardiogénico"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 48,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla circulatoria / shock",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 57,
+      "stem": "Mujer de 35 años fumador, con dolor torácico que cambia con respiración, ECG con elevación difusa del ST. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Pericarditis aguda",
+        "B. IAMCEST",
+        "C. Angina inestable",
+        "D. Miocarditis"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Pericarditis aguda"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 49,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 58,
+      "stem": "Mujer de 65 años con dolor torácico opresivo de inicio súbito, ECG ondas T negativas, pero con troponinas elevadas. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. IAM sin elevación del ST",
+        "B. Angina estable",
+        "C. Angina inestable",
+        "D. IAM con elevación del ST"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "IAM sin elevación del ST"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 50,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 59,
+      "stem": "Mujer de 75 años con fibrilación auricular de inicio reciente. ¿Cuál es el riesgo tromboembólico según CHA2DS2-VASc?",
+      "opts": [
+        "A. Bajo",
+        "B. Moderado",
+        "C. Alto",
+        "D. Muy alto"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Alto"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 51,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 60,
+      "stem": "Hombre de 30 años con dolor torácico pleurítico, fiebre y roce pericárdico. ¿Cuál es la causa más común de este cuadro?",
+      "opts": [
+        "A. Viral",
+        "B. Bacteriana",
+        "C. Tuberculosa",
+        "D. Autoinmune"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Viral"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 52,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 61,
+      "stem": "Hombre de 40 años con dolor torácico pleurítico que mejora al sentarse, fiebre leve y ECG con elevación difusa del ST. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Miocarditis",
+        "B. Pericarditis aguda",
+        "C. IAM con elevación del ST",
+        "D. Disección aórtica"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Pericarditis aguda"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 53,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 62,
+      "stem": "Mujer de 30 años con fiebre, dolor torácico y troponinas elevadas tras infección viral. ECG ST elevado. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Miocarditis",
+        "B. IAM sin elevación del ST",
+        "C. Pericarditis",
+        "D. Endocarditis"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Miocarditis"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 54,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 63,
+      "stem": "Hombre de 58 años con IAMCEST. Se realiza angioplastia primaria. ¿Cuál es el tratamiento antiplaquetario inicial recomendado?",
+      "opts": [
+        "A. Aspirina + clopidogrel",
+        "B. Aspirina + ticagrelor",
+        "C. Aspirina sola",
+        "D. Clopidogrel solo"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Aspirina + ticagrelor"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 55,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 64,
+      "stem": "Hombre de 70 años con crisis hipertensiva (PA 200/120 mmHg) y signos de daño orgánico (edema pulmonar). ¿Cuál es el tratamiento inicial?",
+      "opts": [
+        "A. Labetalol intravenoso",
+        "B. Nitroglicerina EV",
+        "C. Hidralazina oral",
+        "D. Furosemida oral"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Nitroglicerina EV"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 56,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 65,
+      "stem": "Mujer de 60 años en paro cardíaco por fibrilación ventricular. Tras dos desfibrilaciones, persiste el ritmo. ¿Cuál es el siguiente paso?",
+      "opts": [
+        "A. Administrar adrenalina",
+        "B. Continuar RCP",
+        "C. Administrar amiodarona",
+        "D. Cambiar a cardioversión sincronizada"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Administrar amiodarona"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 57,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 66,
+      "stem": "Mujer de 50 años con fiebre, hipotensión y piel caliente tras infección urinaria. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Shock hipovolémico",
+        "B. Shock cardiogénico",
+        "C. Shock distributivo",
+        "D. Shock obstructivo"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Shock distributivo"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 58,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla circulatoria / shock",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 67,
+      "stem": "Mujer de 40 años con hemorragia posparto presenta taquicardia, hipotensión y piel fría. ¿Cuál es el tipo de shock?",
+      "opts": [
+        "A. Cardiogénico",
+        "B. Hipovolémico",
+        "C. Séptico",
+        "D. Anafiláctico"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Hipovolémico"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 59,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla circulatoria / shock",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 68,
+      "stem": "Mujer de 70 años con palpitaciones, ECG con ondas P ausentes y ritmo irregular. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Fibrilación auricular",
+        "B. Flutter auricular",
+        "C. Taquicardia sinusal",
+        "D. TPSV"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Fibrilación auricular"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 60,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 69,
+      "stem": "Hombre de 72 años con mareos, ECG con ondas P sin QRS asociado en intervalos regulares. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Bloqueo AV completo",
+        "B. Bloqueo AV de primer grado",
+        "C. Bloqueo AV de segundo grado",
+        "D. Taquicardia sinusal"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Bloqueo AV completo"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 61,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 70,
+      "stem": "Hombre de 70 años recupera pulso tras RCP, pero permanece inconsciente. ¿Cuál es la medida inicial en el síndrome posparo cardíaco?",
+      "opts": [
+        "A. Inducir hipotermia terapéutica",
+        "B. Administrar antiarrítmicos",
+        "C. Iniciar dopamina",
+        "D. Realizar ecocardiograma"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Inducir hipotermia terapéutica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 62,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 71,
+      "stem": "Hombre de 55 años con taquicardia ventricular sostenida, hemodinámicamente inestable. ¿Cuál es el tratamiento inicial?",
+      "opts": [
+        "A. Cardioversión eléctrica",
+        "B. Amiodarona",
+        "C. Lidocaína",
+        "D. Adenosina"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Cardioversión eléctrica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 63,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 72,
+      "stem": "Hombre de 50 años con disnea, edema y ecocardiograma con paredes engrosadas y función sistólica preservada. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Miocardiopatía restrictiva",
+        "B. Insuficiencia cardíaca",
+        "C. Pericarditis constrictiva",
+        "D. Miocardiopatía dilatada"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Miocardiopatía restrictiva"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 64,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 73,
+      "stem": "Mujer de 70 años en paro cardíaco, monitor con ritmo no desfibrilable (PEA). ¿Cuál es la causa más probable?",
+      "opts": [
+        "A. Hipertermia",
+        "B. Fibrilación ventricular",
+        "C. Taquicardia ventricular",
+        "D. Hipoxia"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Hipoxia"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 65,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Paro cardiorrespiratorio",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 74,
+      "stem": "¿Cuál es el microorganismo más común en endocarditis infecciosa de válvula nativa?",
+      "opts": [
+        "A. Streptococcus viridans",
+        "B. Staphylococcus aureus",
+        "C. Enterococcus faecalis",
+        "D. Candida albicans"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Streptococcus viridans"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 66,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 75,
+      "stem": "Mujer de 70 años con disnea. ¿Cuál es el signo clínico más característico de insuficiencia cardíaca?",
+      "opts": [
+        "A. Edema periférico",
+        "B. Ortopnea",
+        "C. Cianosis",
+        "D. Soplo sistólico"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Ortopnea"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 67,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 76,
+      "stem": "Mujer de 65 años con shock cardiogénico tras IAM, PA 85/50 mmHg. ¿Cuál es el tratamiento indicado?",
+      "opts": [
+        "A. Fluidos cristaloides",
+        "B. Dobutamina",
+        "C. Nitroprusiato",
+        "D. Noradrenalina"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Noradrenalina"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 68,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla circulatoria / shock",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 77,
+      "stem": "Mujer de 65 años con hipertensión presenta disnea y edema periférico. Ecocardiograma muestra hipertrofia ventricular izquierda. ¿Cuál es la complicación?",
+      "opts": [
+        "A. Insuficiencia cardíaca",
+        "B. Taponamiento cardíaco",
+        "C. Pericarditis",
+        "D. Miocarditis"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Insuficiencia cardíaca"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 69,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 78,
+      "stem": "Mujer de 80 años con síncope, ECG con pausas sinusales >3 segundos. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Enfermedad del nodo sinusal",
+        "B. Bloqueo AV completo",
+        "C. Fibrilación auricular",
+        "D. Taquicardia ventricular"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Enfermedad del nodo sinusal"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 70,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 79,
+      "stem": "Hombre de 60 años con disnea de esfuerzo y edema periférico. Ecocardiograma muestra fracción de eyección del 30%. ¿Cuál es la causa más común?",
+      "opts": [
+        "A. Cardiopatía isquémica",
+        "B. Hipertensión",
+        "C. Miocardiopatía dilatada idiopática",
+        "D. Valvulopatía"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Cardiopatía isquémica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 71,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 80,
+      "stem": "Hombre de 68 años con fibrilación auricular, CHA2DS2-VASc 3. ¿Cuál es el tratamiento anticoagulante recomendado?",
+      "opts": [
+        "A. Warfarina",
+        "B. Apixabán",
+        "C. Aspirina",
+        "D. Sin anticoagulación"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Apixabán"
+      },
+      "meta": {
+        "especialidad_fuente": "Cardiología",
+        "n_fuente": 72,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 81,
+      "stem": "En ruptura aórtica traumática estable, ¿cuál es el tratamiento preferido en centros especializados?",
+      "opts": [
+        "A. Control médico estricto",
+        "B. Antihipertensivos solos",
+        "C. Cirugía abierta",
+        "D. Reparación endovascular (TEVAR)"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Reparación endovascular (TEVAR)"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 1,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 82,
+      "stem": "Un fumador de 45 años con EPOC presenta disnea y dolor pleurítico. ¿Cuál es el estudio confirmatorio para neumotórax secundario?",
+      "opts": [
+        "A. Radiografía simple",
+        "B. Tomografía de tórax",
+        "C. Ecocardiograma",
+        "D. Espirometría"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Tomografía de tórax"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 2,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 83,
+      "stem": "Una paciente con antecedente reumático presenta soplo diastólico y chasquido de apertura en foco mitral. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Insuficiencia mitral",
+        "B. Estenosis aórtica",
+        "C. Insuficiencia aórtica",
+        "D. Estenosis mitral"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Estenosis mitral"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 3,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 84,
+      "stem": "Un paciente con trauma por deceleración presenta ensanchamiento mediastínico. ¿Cuál es el estudio más recomendado para evaluarlo?",
+      "opts": [
+        "A. Ecocardiograma transesofágico",
+        "B. Resonancia magnética",
+        "C. Aortografía o angio-TC",
+        "D. Radiografía seriadas"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Aortografía o angio-TC"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 4,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 85,
+      "stem": "¿Qué estructura se encuentra típicamente en el mediastino posterior?",
+      "opts": [
+        "A. Tráquea",
+        "B. Conducto torácico",
+        "C. Aorta ascendente",
+        "D. Corazón"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Conducto torácico"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 5,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Ciencias Básicas",
+        "area": "Ciencias básicas",
+        "subarea": "Morfológicas",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 86,
+      "stem": "¿Cuáles son los signos característicos del taponamiento cardíaco traumático?",
+      "opts": [
+        "A. Taquicardia, fiebre, dolor precordial",
+        "B. Hipotensión, distensión yugular, sonidos",
+        "C. Edema pulmonar y crepitantes",
+        "D. Arritmia y síncope"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Hipotensión, distensión yugular, sonidos"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 6,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 87,
+      "stem": "Un paciente con trauma presenta disnea, desviación traqueal y distensión yugular. ¿Cuál es el tratamiento inmediato más recomendado?",
+      "opts": [
+        "A. Intubación orotraqueal",
+        "B. Toracostomía con sonda",
+        "C. Descompresión con aguja en 2do espacio",
+        "D. Tubo torácico electivo"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Descompresión con aguja en 2do espacio"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 7,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 88,
+      "stem": "Un paciente de 45 años con isquemia aguda en pierna presenta dolor, palidez y parálisis. ¿Cuál es el tratamiento inicial?",
+      "opts": [
+        "A. Analgésicos y reposo",
+        "B. Heparina intravenosa y embolectomía",
+        "C. Amputación",
+        "D. Fibrinolisis sistémica"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Heparina intravenosa y embolectomía"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 8,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 89,
+      "stem": "Un hombre de 50 años con prolapso valvular presenta soplo pansistólico en ápice irradiado a axila. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Estenosis mitral",
+        "B. Insuficiencia aórtica",
+        "C. Estenosis aórtica",
+        "D. Insuficiencia mitral"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Insuficiencia mitral"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 9,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 90,
+      "stem": "Un paciente con endocarditis presenta soplo diastólico decreciente, pulso amplio y signo de Corrigan. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Estenosis aórtica",
+        "B. Insuficiencia mitral",
+        "C. Estenosis mitral",
+        "D. Insuficiencia aórtica"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Insuficiencia aórtica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 10,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 91,
+      "stem": "Una mujer de 50 años con varices, edema y úlcera activa en maléolo medial. Según CEAP, ¿cuál es su clasificación clínica?",
+      "opts": [
+        "A. C3",
+        "B. C4",
+        "C. C5",
+        "D. C6"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "C6"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 11,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 92,
+      "stem": "En insuficiencia venosa crónica CEAP C4, ¿cuál es el manejo conservador inicial?",
+      "opts": [
+        "A. Escleroterapia",
+        "B. Compresión elástica y elevación",
+        "C. Cirugía de stripping",
+        "D. Anticoagulación"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Compresión elástica y elevación"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 12,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 93,
+      "stem": "En trauma torácico penetrante, ¿cuáles son los signos de hemotórax?",
+      "opts": [
+        "A. Tos productiva y fiebre",
+        "B. Disnea, hipotensión, disminución de ruidos",
+        "C. Dolor pleurítico y crepitantes",
+        "D. Hemoptisis y cianosis"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Disnea, hipotensión, disminución de ruidos"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 13,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 94,
+      "stem": "Un hombre de 58 años con dolor abdominal pulsátil irradiado a espalda. ¿Cuál es el estudio de elección para diagnosticar aneurisma de aorta abdominal?",
+      "opts": [
+        "A. Radiografía simple",
+        "B. Ecografía abdominal",
+        "C. Tomografía con contraste",
+        "D. Angiografía por RM"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Tomografía con contraste"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 14,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 95,
+      "stem": "Una mujer de 62 años con hipertensión presenta dolor torácico súbito, hipotensión y asimetría de pulsos. Según Stanford, ¿cuál es el tipo de disección aórtica más probable?",
+      "opts": [
+        "A. Tipo B",
+        "B. Tipo A",
+        "C. Tipo III",
+        "D. No clasificable"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Tipo A"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 15,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 96,
+      "stem": "En TVP iliofemoral con contraindicación para anticoagulación, ¿cuál es el tratamiento recomendado?",
+      "opts": [
+        "A. Compresión neumática",
+        "B. Elevación y reposo",
+        "C. Trombolisis dirigida por catéter",
+        "D. Filtro en vena cava"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Filtro en vena cava"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 16,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 97,
+      "stem": "Un paciente de 68 años con dolor en reposo, piel fría y úlceras distales en pies. Según Fontaine, ¿cuál es el estadio de su enfermedad arterial periférica?",
+      "opts": [
+        "A. Estadio I",
+        "B. Estadio II",
+        "C. Estadio III",
+        "D. Estadio IV"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Estadio IV"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 17,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 98,
+      "stem": "Un paciente con trauma torácico drena 1600 mL inicial por tubo torácico. ¿Cuál es el manejo recomendado?",
+      "opts": [
+        "A. Observación con transfusión",
+        "B. Toracotomía exploradora urgente",
+        "C. Reemplazo de tubo",
+        "D. Anticoagulación"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Toracotomía exploradora urgente"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 18,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 99,
+      "stem": "Un paciente con trauma torácico presenta pulsus paradoxus >10 mmHg y elevación de PVC. ¿Cuál es el estudio diagnóstico recomendado?",
+      "opts": [
+        "A. Radiografía de tórax",
+        "B. Ecocardiograma",
+        "C. Electrocardiograma",
+        "D. Tomografía"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Ecocardiograma"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 19,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 100,
+      "stem": "Un paciente post-intubación presenta enfisema subcutáneo cervical. ¿Cuál es la prueba diagnóstico clave de lesión traqueobronquial?",
+      "opts": [
+        "A. Radiografía con neumomediastino",
+        "B. Broncoscopía mostrando ruptura",
+        "C. Espirometría obstructiva",
+        "D. Laringoscopía"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Broncoscopía mostrando ruptura"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 20,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 101,
+      "stem": "Un paciente con trauma torácico presenta movimiento paradójico de pared torácica. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Fractura costal simple",
+        "B. Contusión pulmonar",
+        "C. Hemotórax",
+        "D. Tórax batiente"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Tórax batiente"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 21,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 102,
+      "stem": "En trombosis venosa profunda proximal sin contraindicaciones, ¿cuál es el tratamiento inicial?",
+      "opts": [
+        "A. Aspirina oral",
+        "B. Heparina de bajo peso molecular",
+        "C. Warfarina inmediata",
+        "D. Trombolisis"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Heparina de bajo peso molecular"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 22,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 103,
+      "stem": "En un paciente con enfermedad arterial periférica estadio IIb de Fontaine, ¿cuál es el tratamiento inicial recomendado?",
+      "opts": [
+        "A. Bypass quirúrgico",
+        "B. Ejercicio supervisado y cese del tabaco",
+        "C. Angioplastia inmediata",
+        "D. Amputación"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Ejercicio supervisado y cese del tabaco"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 23,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 104,
+      "stem": "Un hombre de 60 años, fumador, presenta claudicación intermitente en piernas. ¿Cuál es el principal factor de riesgo modificable para enfermedad arterial periférica?",
+      "opts": [
+        "A. Hipertensión arterial",
+        "B. Tabaquismo",
+        "C. Diabetes mellitus",
+        "D. Dislipidemia"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Tabaquismo"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 24,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 105,
+      "stem": "Un paciente con trauma toracoabdominal presenta elevación hemidiafragma en Rx. ¿Cuál es el estudio diagnóstico para descartar lesión diafragmática?",
+      "opts": [
+        "A. Ecografía",
+        "B. Radiografía simple",
+        "C. Laparoscopía exploradora",
+        "D. Tomografía con contraste"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Tomografía con contraste"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 25,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 106,
+      "stem": "¿Cuál es la vena principal del sistema venoso superficial de los miembros inferiores que asciende por la cara posterior de la pierna?",
+      "opts": [
+        "A. Vena femoral profunda",
+        "B. Vena safena mayor",
+        "C. Vena poplítea",
+        "D. Vena safena menor"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Vena safena menor"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 26,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Ciencias Básicas",
+        "area": "Ciencias básicas",
+        "subarea": "Morfológicas",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 107,
+      "stem": "Un joven de 20 años, delgado, presenta dolor torácico súbito y disnea. La Rx muestra radiotransparencia. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Neumotórax traumático",
+        "B. Neumotórax a tensión",
+        "C. Neumotórax primario espontáneo",
+        "D. Enfisema subcutáneo"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Neumotórax primario espontáneo"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 27,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 108,
+      "stem": "En lesión traqueobronquial mayor con fuga masiva de aire, ¿cuál es el tratamiento recomendado?",
+      "opts": [
+        "A. Tubo torácico bilateral",
+        "B. Reparación primaria con sutura",
+        "C. Broncoscopía terapéutica",
+        "D. Observación"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Reparación primaria con sutura"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 28,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 109,
+      "stem": "Un hombre de 35 años con trauma torácico presenta disnea y matidez en hemitórax derecho. ¿Cuál es el estudio inicial para diagnóstico?",
+      "opts": [
+        "A. Ecografía FAST",
+        "B. Radiografía de tórax erecta",
+        "C. Tomografía",
+        "D. Broncoscopía"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Radiografía de tórax erecta"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 29,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 110,
+      "stem": "En taponamiento cardíaco agudo por trauma, ¿cuál es el tratamiento definitivo?",
+      "opts": [
+        "A. Fluidos intravenosos",
+        "B. Vasopresores",
+        "C. Pericardiocentesis o ventana pericárdica",
+        "D. Anticoagulación"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Pericardiocentesis o ventana pericárdica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 30,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 111,
+      "stem": "En trauma torácico, ¿cuál es el signo radiológico típico de neumotórax?",
+      "opts": [
+        "A. Velo hemitorácico",
+        "B. Ausencia de marcas pulmonares y línea",
+        "C. Consolidación lobar",
+        "D. Derrame pleural bilateral"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Ausencia de marcas pulmonares y línea"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 31,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 112,
+      "stem": "En tórax flotante o inestable con distress respiratorio severo, ¿cuál es el manejo avanzado si falla estabilización?",
+      "opts": [
+        "A. Analgesia epidural",
+        "B. Intubación con PEEP",
+        "C. Fijación quirúrgica externa",
+        "D. Drenaje pleural"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Fijación quirúrgica externa"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 32,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 113,
+      "stem": "En un paciente con disección aórtica tipo A de Stanford, ¿cuál es el tratamiento de elección?",
+      "opts": [
+        "A. Control médico con betabloqueadores",
+        "B. Angioplastia con stent",
+        "C. Reparación quirúrgica urgente",
+        "D. Observación"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Reparación quirúrgica urgente"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 33,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 114,
+      "stem": "En hemotórax con drenaje de 300 mL/h tras 4 horas, ¿cuál es el diagnóstico diferencial más probable?",
+      "opts": [
+        "A. Empiema",
+        "B. Lesión vascular mayor o coagulopatía",
+        "C. Neumotórax residual",
+        "D. Fístula broncopleural"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Lesión vascular mayor o coagulopatía"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 34,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 115,
+      "stem": "¿Cuáles son los componentes de la tríada de Virchow para trombosis venosa profunda?",
+      "opts": [
+        "A. Infección, trauma, obesidad",
+        "B. Estasis, hipercoagulabilidad, injuria",
+        "C. Hipertensión, diabetes, tabaquismo",
+        "D. Hipotensión, deshidratación, fiebre"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Estasis, hipercoagulabilidad, injuria"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 35,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 116,
+      "stem": "Una mujer de 65 años con fiebre reumática presenta soplo sistólico en foco aórtico irradiado a carótidas. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Insuficiencia aórtica",
+        "B. Estenosis mitral",
+        "C. Estenosis aórtica",
+        "D. Insuficiencia mitral"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Estenosis aórtica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 36,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cardiología",
+        "area": "Medicina",
+        "subarea": "Problemas del aparato cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 117,
+      "stem": "Un paciente post-cirugía presenta dolor y edema en pantorrilla. ¿Cuál es el estudio de elección para trombosis venosa profunda?",
+      "opts": [
+        "A. D-dímero",
+        "B. Flebografía",
+        "C. Ecografía Doppler venosa",
+        "D. Resonancia magnética"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Ecografía Doppler venosa"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 37,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 118,
+      "stem": "En lesión diafragmática traumática sin herniación visceral, ¿cuál es el tratamiento estándar?",
+      "opts": [
+        "A. Observación conservadora",
+        "B. Reparación quirúrgica laparoscópica o",
+        "C. Drenaje peritoneal",
+        "D. Antibióticos"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Reparación quirúrgica laparoscópica o"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 38,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 119,
+      "stem": "En herida torácica penetrante con entrada de aire audible, ¿cuál es el manejo inicial de neumotórax abierto?",
+      "opts": [
+        "A. Cierre quirúrgico primario",
+        "B. Oclusión con vendaje de tres lados y tubo",
+        "C. Intubación y ventilación",
+        "D. Antibióticos"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Oclusión con vendaje de tres lados y tubo"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 39,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 120,
+      "stem": "¿Cuáles son los hallazgos clínicos característicos de la insuficiencia venosa crónica?",
+      "opts": [
+        "A. Palidez y frialdad",
+        "B. Edema y pigmentación cutánea",
+        "C. Gangrena seca",
+        "D. Dolor agudo al caminar"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Edema y pigmentación cutánea"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía De Tórax Y Cv",
+        "n_fuente": 40,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía de tórax y cardiovascular",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 121,
+      "stem": "Mujer 40 a., consulta tras 5 días de dolor abdominal progresivo, fiebre y masa dolorosa en FID. TAC: plastrón apendicular sin absceso. ¿Manejo inicial más adecuado?",
+      "opts": [
+        "A. Cirugía inmediata",
+        "B. Antibióticos + reposo intestinal ± drenaje",
+        "C. Apendicectomía laparoscópica urgente",
+        "D. Alta ambulatoria con control"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Antibióticos + reposo intestinal ± drenaje"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 1,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 122,
+      "stem": "Varón 30 a., trauma cerrado epigástrico. TAC: hematoma pancreático sin lesión del conducto principal. ¿Manejo?",
+      "opts": [
+        "A. Pancreatectomía distal",
+        "B. Observación y soporte",
+        "C. Laparotomía urgente",
+        "D. Drenaje externo inmediato"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Observación y soporte"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 2,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 123,
+      "stem": "Paciente 5° día post apendicectomía, con fiebre 38.5 °C, tos productiva, estertores crepitantes bibasales y Rx con consolidaciones. ¿Cuál es la conducta más adecuada?",
+      "opts": [
+        "A. Iniciar fisioterapia respiratoria + antibióticos",
+        "B. Reoperación inmediata",
+        "C. Observación simple",
+        "D. Hemocultivos y esperar resultado"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Iniciar fisioterapia respiratoria + antibióticos"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 3,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 124,
+      "stem": "Varón de 45 años con tumoración pequeña, dolorosa a la palpación en línea alba supraumbilical. No es reducible. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Hernia epigástrica",
+        "B. Hernia inguinal directa",
+        "C. Hernia obturatriz",
+        "D. Hernia crural"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hernia epigástrica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 4,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 125,
+      "stem": "Mujer 23 a., con dolor abdominal y leucocitosis. Se aplica score de Alvarado = 5. ¿Qué conducta corresponde?",
+      "opts": [
+        "A. Alta definitiva",
+        "B. Observación y estudios de imagen",
+        "C. Cirugía inmediata",
+        "D. Antibióticos empíricos"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Observación y estudios de imagen"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 5,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 126,
+      "stem": "Paciente 50 a. VIH+, dolor anal, sangrado, masa ulcerada en canal anal. Biopsia: carcinoma epidermoide. ¿Tratamiento de elección?",
+      "opts": [
+        "A. Resección abdominoperineal",
+        "B. Radioterapia exclusiva",
+        "C. Quimiorradioterapia combinada",
+        "D. Hemorroidectomía"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Quimiorradioterapia combinada"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 6,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 127,
+      "stem": "Paciente 35 a., dolor en FID de 6 días, fiebre, masa palpable en FID. ¿Qué estudio de imagen es más útil para confirmar diagnóstico?",
+      "opts": [
+        "A. Ecografía abdominal",
+        "B. Resonancia magnética",
+        "C. TAC abdominal",
+        "D. Colonoscopía"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "TAC abdominal"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 7,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 128,
+      "stem": "Varón de 32 a., accidente vehicular, llega hipotenso, con abdomen distendido y taquicardia. ¿Cuál es el estudio diagnóstico inicial de elección en sala de emergencias?",
+      "opts": [
+        "A. TAC abdominal con contraste",
+        "B. FAST (ecografía enfocada en trauma)",
+        "C. Lavado peritoneal diagnóstico",
+        "D. Radiografía simple de abdomen"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "FAST (ecografía enfocada en trauma)"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 8,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 129,
+      "stem": "Día 3 post colectomía. Distensión, náuseas, ruidos hipoactivos. Rx: dilatación difusa de intestino delgado y colon con gas en recto, sin punto de transición. ¿Diagnóstico y manejo?",
+      "opts": [
+        "A. Íleo posoperatorio → manejo conservador",
+        "B. Obstrucción mecánica → laparotomía",
+        "C. Obstrucción mecánica → Gastrografina",
+        "D. Pseudoobstrucción (Ogilvie) → neostigmina"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Íleo posoperatorio → manejo conservador"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 9,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 130,
+      "stem": "Varón de 50 a. asintomático, en colonoscopía de rutina se encuentra pólipo sésil de 12 mm en colon descendente, con histología de adenoma velloso con displasia de alto grado. ¿Manejo más adecuado?",
+      "opts": [
+        "A. Observación y colonoscopía en 5 años",
+        "B. Polipectomía endoscópica completa",
+        "C. Colectomía subtotal inmediata",
+        "D. Solo seguimiento clínico"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Polipectomía endoscópica completa"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 10,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Gastroenterología",
+        "area": "Medicina",
+        "subarea": "Problemas de las vías digestivas",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 131,
+      "stem": "Mujer 50 años, antecedente de endocarditis, presenta dolor agudo en hipocondrio izquierdo y fiebre. TC: área triangular hipodensa esplénica. ¿Tratamiento inicial más adecuado?",
+      "opts": [
+        "A. Esplenectomía inmediata",
+        "B. Anticoagulación y manejo conservador",
+        "C. Antibióticos + drenaje percutáneo inmediato",
+        "D. Observación sin tratamiento"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Anticoagulación y manejo conservador"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 11,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 132,
+      "stem": "Paciente 58 a., operado de resección intestinal, al 6° día presenta salida de material entérico por la herida operatoria. Estado general estable. ¿Cuál es la conducta más adecuada?",
+      "opts": [
+        "A. Cierre inmediato en quirófano",
+        "B. Nutrición parenteral total + reposo intestinal",
+        "C. Solo antibióticos orales",
+        "D. Observación expectante hasta cierre espontáneo"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Nutrición parenteral total + reposo intestinal"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 12,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 133,
+      "stem": "Mujer de 60 años, con ictericia progresiva, prurito, coluria y acolia. Laboratorio: bilirrubina total 12 mg/dL, FA y GGT elevadas. Ecografía: dilatación de vía biliar intrahepática sin cálculos. ¿Cuál es el estudio más útil para establecer el diagnóstico y definir extensión?",
+      "opts": [
+        "A. CPRE con cepillado biliar",
+        "B. Ecografía abdominal convencional",
+        "C. Resonancia magnética con",
+        "D. TAC de abdomen simple"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Resonancia magnética con"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 13,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 134,
+      "stem": "Mujer 65 a., colelitiasis crónica, colecistectomía revela adenocarcinoma de vesícula incidental T1a (limitado a mucosa). ¿Conducta?",
+      "opts": [
+        "A. Colecistectomía simple es suficiente",
+        "B. Colecistectomía extendida con resección hepática segmentaria",
+        "C. Hepatectomía derecha + linfadenectomía",
+        "D. Quimio adyuvante obligatoria"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Colecistectomía simple es suficiente"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 14,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 135,
+      "stem": "Mujer de 65 años, HTA y dislipidemia, presenta dolor abdominal recurrente a los 30 min de comer, con pérdida de 10 kg en 3 meses por “miedo a comer”. Soplo abdominal epigástrico. Estudio más útil para diagnóstico y planificación terapéutica:",
+      "opts": [
+        "A. Colonoscopía",
+        "B. Angio-TC de vasos mesentéricos",
+        "C. Radiografía simple de abdomen",
+        "D. Ecografía abdominal convencional"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Angio-TC de vasos mesentéricos"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 15,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 136,
+      "stem": "Mujer 47 a., con episodios repetidos de cólico biliar confirmado por ecografía (litiasis vesicular). ¿Tratamiento definitivo indicado?",
+      "opts": [
+        "A. Analgesia y dieta de por vida",
+        "B. Colecistectomía laparoscópica electiva",
+        "C. CPRE con extracción de cálculos",
+        "D. Observación indefinida"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Colecistectomía laparoscópica electiva"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 16,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 137,
+      "stem": "Varón 60 a. cirrótico por VHC, con nódulo hepático de 3 cm, alfafetoproteína elevada, buena función hepática (Child A). ¿Tratamiento?",
+      "opts": [
+        "A. Quimioterapia sistémica",
+        "B. Trasplante hepático",
+        "C. Resección hepática",
+        "D. Radioembolización paliativa"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Resección hepática"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 17,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 138,
+      "stem": "Diabético 60 a., con dolor y eritema en pared abdominal tras cirugía. Evoluciona a ampollas, crepitación y necrosis cutánea con toxicidad sistémica. ¿Cuál es la conducta más adecuada?",
+      "opts": [
+        "A. Antibióticos y observación",
+        "B. Drenaje percutáneo",
+        "C. Desbridamiento quirúrgico urgente +",
+        "D. Curaciones locales ambulatorias"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Desbridamiento quirúrgico urgente +"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 18,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 139,
+      "stem": "Varón 50 a., politraumatizado, laparotomía con sangrado masivo, hipotermia, acidosis y coagulopatía. ¿Cuál es la conducta más adecuada?",
+      "opts": [
+        "A. Reparar todas las lesiones en el mismo acto",
+        "B. Cierre temporal con empaquetamiento y",
+        "C. Laparoscopía diagnóstica",
+        "D. Observación en UCI sin cirugía"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Cierre temporal con empaquetamiento y"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 19,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 140,
+      "stem": "Varón de 25 a., 24 h de dolor migratorio a FID, fiebre, leucocitosis. TAC: apendicitis no complicada. ¿Manejo de elección?",
+      "opts": [
+        "A. Antibióticos solos",
+        "B. Apendicectomía laparoscópica",
+        "C. Observación expectante",
+        "D. Laparotomía exploratoria abierta en todo caso"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Apendicectomía laparoscópica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 20,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 141,
+      "stem": "Varón 65 a., con ictericia indolora, pérdida de peso, masa en cabeza de páncreas de 3 cm, sin metástasis. ¿Tratamiento de elección?",
+      "opts": [
+        "A. Derivación biliar paliativa",
+        "B. Quimioterapia neoadyuvante",
+        "C. Cirugía de Whipple",
+        "D. Radioterapia exclusiva"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Cirugía de Whipple"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 21,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 142,
+      "stem": "Mujer 70 a. con dolor continuo, fiebre, abdomen rígido. Rx: gran dilatación sigmoidea; TAC sugiere isquemia. ¿Conducta?",
+      "opts": [
+        "A. Colonoscopía descompresiva",
+        "B. Hartmann (resección sigmoidea con",
+        "C. Sigmoidectomía con anastomosis primaria siempre",
+        "D. Solo antibióticos"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Hartmann (resección sigmoidea con"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 22,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 143,
+      "stem": "Hombre 55 a., con hemorroides internas grado II, sangrado ocasional, sin prolapso irreductible. ¿Cuál es el manejo de elección?",
+      "opts": [
+        "A. Hemorroidectomía abierta",
+        "B. Ligadura elástica endoscópica",
+        "C. Resección mucosa transanal",
+        "D. Crioterapia"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Ligadura elástica endoscópica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 23,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 144,
+      "stem": "Varón 65 a., operado hace 7 días de colectomía, presenta fiebre persistente, leucocitosis, dolor abdominal vago. TAC: colección intraabdominal encapsulada. ¿Cuál es la conducta más adecuada?",
+      "opts": [
+        "A. Antibióticos solos",
+        "B. Punción/drenaje percutáneo + antibióticos",
+        "C. Reoperación exploratoria inmediata",
+        "D. Observación y control clínico"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Punción/drenaje percutáneo + antibióticos"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 24,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 145,
+      "stem": "Hombre 72 a., diabético, con dolor abdominal difuso, fiebre y confusión. Abdomen: dolor difuso, sin Blumberg claro. Leucocitosis y acidosis metabólica. ¿Cuál es la dificultad principal del diagnóstico en este grupo etario?",
+      "opts": [
+        "A. Presentación típica y florida",
+        "B. Alta especificidad de Alvarado",
+        "C. Cuadro clínico atípico y diagnóstico tardío",
+        "D. Diagnóstico fácil por Rx simple"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Cuadro clínico atípico y diagnóstico tardío"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 25,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 146,
+      "stem": "Varón de 55 años consulta por tumoración reductible en región inguinal derecha, indolora, que aumenta con maniobras de Valsalva. ¿Cuál es la complicación más temida en toda hernia?",
+      "opts": [
+        "A. Recidiva",
+        "B. Estrangulación",
+        "C. Dolor crónico",
+        "D. Infección de herida"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Estrangulación"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 26,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 147,
+      "stem": "Varón 76 a., constipación crónica, distensión progresiva, dolor cólico sin peritonismo. Rx simple: “grano/café” sigmoideo apuntando a hipocondrio derecho. ¿Manejo inicial?",
+      "opts": [
+        "A. Detorsión endoscópica flexible + sonda",
+        "B. Hartmann de urgencia",
+        "C. Hemicolectomía derecha",
+        "D. Enema baritado forzado"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Detorsión endoscópica flexible + sonda"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 27,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 148,
+      "stem": "Paciente 2° día post colecistectomía laparoscópica presenta fiebre de 38 °C, sin dolor, con examen abdominal normal y buen estado general. ¿Cuál es la conducta más adecuada?",
+      "opts": [
+        "A. Iniciar antibióticos de amplio espectro",
+        "B. Solicitar hemocultivos y TAC abdominal",
+        "C. Observación y medidas de soporte",
+        "D. Reoperación inmediata"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Observación y medidas de soporte"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 28,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 149,
+      "stem": "Paciente 40 a., antecedente de absceso perianal drenado hace 3 meses, presenta supuración crónica por orificio en margen anal, con induración del trayecto. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Absceso perianal recidivante",
+        "B. Hemorroide trombosada",
+        "C. Fístula anorrectal",
+        "D. Fisura anal"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Fístula anorrectal"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 29,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 150,
+      "stem": "Varón 48 a., post laparotomía por trauma abdominal, al 4° día presenta fiebre, eritema en herida y secreción serohemática maloliente. ¿Cuál es la conducta más adecuada?",
+      "opts": [
+        "A. Abrir herida y drenaje",
+        "B. Solo observación",
+        "C. Aumento de analgésicos",
+        "D. Cierre de herida con puntos adicionales"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Abrir herida y drenaje"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 30,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 151,
+      "stem": "Varón 35 a. con dolor anal progresivo, fiebre y malestar. Examen: tumefacción eritematosa dolorosa en margen anal, fluctuante. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Fisura anal",
+        "B. Absceso perianal",
+        "C. Hemorroides trombosadas",
+        "D. Fístula anorrectal"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Absceso perianal"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 31,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 152,
+      "stem": "Mujer de 60 a. con pérdida de peso, saciedad precoz y anemia. Endoscopía: lesión ulcerada en antro, biopsia confirma adenocarcinoma. TAC: tumor localizado sin metástasis. ¿Tratamiento más adecuado?",
+      "opts": [
+        "A. Gastrectomía subtotal + linfadenectomía",
+        "B. Quimioterapia exclusiva",
+        "C. Radioterapia",
+        "D. Observación con endoscopía seriada"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Gastrectomía subtotal + linfadenectomía"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 32,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 153,
+      "stem": "Varón 25 a., herida por arma blanca en abdomen, hipotenso y con abdomen rígido. ¿Conducta inmediata?",
+      "opts": [
+        "A. TAC abdominal",
+        "B. Laparotomía exploratoria urgente",
+        "C. Observación en UCI",
+        "D. Lavado peritoneal diagnóstico"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Laparotomía exploratoria urgente"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 33,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 154,
+      "stem": "Niño de 12 a., trauma cerrado de abdomen, TAC: laceración esplénica grado II, estable hemodinámicamente. ¿Manejo indicado?",
+      "opts": [
+        "A. Esplenectomía total",
+        "B. Embolización esplénica",
+        "C. Observación en UCI con reposo y control",
+        "D. Laparotomía inmediata"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Observación en UCI con reposo y control"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 34,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 155,
+      "stem": "Varón 50 a. con dolor cólico intermitente, pérdida ponderal y anemia. TC: signo de “diana/target” en intestino delgado. ¿Conducta?",
+      "opts": [
+        "A. Reducción neumática como en pediatría",
+        "B. Resección quirúrgica del segmento",
+        "C. Solo observación",
+        "D. Colonoscopía terapéutica"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Resección quirúrgica del segmento"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 35,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 156,
+      "stem": "Mujer 45 a., obesa, presenta dolor intermitente en hipocondrio derecho postprandial, sin fiebre ni ictericia. ¿Cuál es el estudio de elección para confirmar litiasis vesicular?",
+      "opts": [
+        "A. TAC abdominal",
+        "B. Ecografía abdominal",
+        "C. Colangiorresonancia",
+        "D. CPRE"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Ecografía abdominal"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 36,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 157,
+      "stem": "Mujer de 40 años, obesa, presenta tumoración reductible en cicatriz umbilical, dolorosa a esfuerzos. ¿Qué tratamiento es el indicado?",
+      "opts": [
+        "A. Observación simple",
+        "B. Cirugía electiva con plastia (malla)",
+        "C. Reducción manual y faja abdominal",
+        "D. Cirugía solo si se estrangula"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Cirugía electiva con plastia (malla)"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 37,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 158,
+      "stem": "Varón 40 a., politraumatizado, hipotenso (PAS 70), con abdomen distendido. En sala de emergencias, ¿qué estudio inicial es más útil?",
+      "opts": [
+        "A. TAC abdominal contrastada",
+        "B. FAST (ecografía enfocada)",
+        "C. Lavado peritoneal diagnóstico",
+        "D. Radiografía simple de abdomen"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "FAST (ecografía enfocada)"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 38,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 159,
+      "stem": "Mujer 55 a., dolor en FII, fiebre y leucocitosis. TAC: engrosamiento de sigma con grasa pericólica inflamada y pequeño absceso pericólico. ¿Cuál es la conducta más adecuada?",
+      "opts": [
+        "A. Cirugía urgente",
+        "B. Antibióticos + reposo intestinal",
+        "C. Alta inmediata con dieta blanda",
+        "D. Colonoscopía terapéutica inmediata"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Antibióticos + reposo intestinal"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 39,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 160,
+      "stem": "Varón 48 a. con antecedente de apendicectomía hace 2 años. Dolor cólico, vómitos biliosos, distensión y ausencia de deposiciones/gases 24 h. T/A 120/70, FC 96, afebril. Abdomen distendido, timpanismo, sin peritonismo. Laboratorio sin leucocitosis ni acidosis. TC: asas de intestino delgado dilatadas con punto de transición único, sin signos de isquemia. ¿Conducta inicial?",
+      "opts": [
+        "A. Laparotomía urgente",
+        "B. Colonoscopía descompresiva",
+        "C. Manejo conservador con SNG + fluidos +",
+        "D. Alta con analgesia"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Manejo conservador con SNG + fluidos +"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 40,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 161,
+      "stem": "Varón con ictericia post- trauma hepático penetrante. CPRE: extravasación de contraste biliar. ¿Manejo inicial?",
+      "opts": [
+        "A. Hepatectomía parcial",
+        "B. Reparación quirúrgica inmediata",
+        "C. CPRE con esfinterotomía y stent biliar",
+        "D. Observación sin tratamiento"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "CPRE con esfinterotomía y stent biliar"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 41,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 162,
+      "stem": "Mujer de 70 a. refiere salida de masa cilíndrica a través del ano al defecar, que reduce manualmente. Examen: protrusión concéntrica de mucosa y pared rectal. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Hemorroides internas grado IV",
+        "B. Prolapso rectal completo",
+        "C. Pólipo rectal",
+        "D. Tumor de canal anal"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Prolapso rectal completo"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 42,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 163,
+      "stem": "Soldado con herida por proyectil en recto, estable. ¿Manejo inicial más adecuado?",
+      "opts": [
+        "A. Reparación primaria aislada",
+        "B. Colostomía derivativa",
+        "C. Observación",
+        "D. Lavado rectal y antibióticos sin cirugía"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Colostomía derivativa"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 43,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 164,
+      "stem": "Varón 55 a. con obstrucción adhesiva parcial, estable tras 12 h de hidratación y SNG; sin fiebre ni dolor continuo. ¿Próximo paso razonable?",
+      "opts": [
+        "A. Enema baritado",
+        "B. Gastrografina por SNG y seriada",
+        "C. Laparotomía inmediata",
+        "D. Colonoscopía diagnóstica"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Gastrografina por SNG y seriada"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 44,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 165,
+      "stem": "Paciente con fractura pélvica, sangrado por meato uretral e imposibilidad de colocar sonda Foley. ¿Prueba diagnóstica inicial?",
+      "opts": [
+        "A. Uretrografía retrógrada",
+        "B. Cistoscopía inmediata",
+        "C. Colocación forzada de sonda",
+        "D. TAC pélvico"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Uretrografía retrógrada"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 45,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Urología",
+        "area": "Cirugía",
+        "subarea": "Urología",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 166,
+      "stem": "Varón 65 a., con fiebre, ictericia y dolor en hipocondrio derecho (tríada de Charcot). ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Colecistitis aguda",
+        "B. Colangitis aguda",
+        "C. Cólico biliar",
+        "D. Hepatitis viral"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Colangitis aguda"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 46,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 167,
+      "stem": "Mujer 35 a., dolor en FID que migra a mesogastrio, distensión marcada, vómitos. Rx: “grano de café” en cuadrante superior izquierdo; TAC confirma vólvulo cecal. ¿Manejo más adecuado en paciente estable?",
+      "opts": [
+        "A. Detorsión endoscópica",
+        "B. Cecopexia o hemicolectomía derecha con",
+        "C. Hartmann",
+        "D. Enema baritado"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Cecopexia o hemicolectomía derecha con"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 47,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 168,
+      "stem": "Varón 60 a., con ictericia y colangitis leve. MRCP confirma cálculo en colédoco. ¿Tratamiento de elección?",
+      "opts": [
+        "A. Colecistectomía simple",
+        "B. CPRE con extracción de cálculos",
+        "C. Antibióticos únicamente",
+        "D. Hepatectomía"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "CPRE con extracción de cálculos"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 48,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 169,
+      "stem": "Varón con trauma hepático por accidente, TAC: laceración <3 cm de profundidad, sin sangrado activo. ¿qué grado corresponde?",
+      "opts": [
+        "A. Grado I",
+        "B. Grado II",
+        "C. Grado III",
+        "D. Grado IV"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Grado II"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 49,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 170,
+      "stem": "Varón 50 a., tras ingesta copiosa de grasas, presenta dolor súbito e intenso en hipocondrio derecho, irradiado a escápula derecha, que cede en horas, sin fiebre ni ictericia. ¿Diagnóstico más probable?",
+      "opts": [
+        "A. Colecistitis aguda",
+        "B. Cólico biliar",
+        "C. Colangitis aguda",
+        "D. Úlcera péptica perforada"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Cólico biliar"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 50,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 171,
+      "stem": "Hombre 35 a., con fractura pélvica y hematuria macroscópica. ¿Estudio diagnóstico de elección?",
+      "opts": [
+        "A. Cistografía retrógrada",
+        "B. TAC simple",
+        "C. Urografía excretora",
+        "D. CPRE"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Cistografía retrógrada"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 51,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Urología",
+        "area": "Cirugía",
+        "subarea": "Urología",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 172,
+      "stem": "Mujer 78 a. con antecedente de litiasis biliar, presenta dolor cólico, vómitos, distensión. TC: tríada de Rigler (obstrucción de intestino delgado, neumobilia, cálculo ectópico en íleon). ¿Manejo inicial de elección?",
+      "opts": [
+        "A. Colecistectomía + cierre de fístula + enterolitotomía (en un solo tiempo)",
+        "B. Enterolitotomía para extracción del cálculo",
+        "C. Colonoscopía terapéutica",
+        "D. Observación y soporte"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Enterolitotomía para extracción del cálculo"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 52,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 173,
+      "stem": "Mujer 52 a., con antecedentes de litiasis vesicular, presenta ictericia fluctuante y pancreatitis biliar. ¿Cuál es el mejor método diagnóstico inicial?",
+      "opts": [
+        "A. CPRE",
+        "B. Ecografía abdominal",
+        "C. Colangiorresonancia (MRCP)",
+        "D. Radiografía simple"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Colangiorresonancia (MRCP)"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 53,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 174,
+      "stem": "Mujer 60 a., con dolor en hipocondrio derecho >12 h, fiebre, leucocitosis, Murphy positivo. Ecografía: vesícula engrosada, cálculos, líquido perivesicular. ¿Diagnóstico?",
+      "opts": [
+        "A. Cólico biliar",
+        "B. Colecistitis aguda",
+        "C. Colangitis aguda",
+        "D. Hepatitis aguda"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Colecistitis aguda"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 54,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 175,
+      "stem": "Varón de 70 años, con fibrilación auricular sin anticoagulación, presenta dolor abdominal súbito, difuso, intenso y desproporcionado al examen físico (blando, leve defensa). Lab: leucocitosis, lactato elevado. Angio- TC: falta de captación en yeyuno proximal. ¿Conducta inicial más apropiada?",
+      "opts": [
+        "A. Colonoscopía descompresiva",
+        "B. Anticoagulación + observación",
+        "C. Laparotomía exploratoria urgente +",
+        "D. Gastrografina oral terapéutica"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Laparotomía exploratoria urgente +"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 55,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 176,
+      "stem": "Niño de 10 a., con dolor en fosa ilíaca derecha, vómitos y fiebre 38.5 °C. Al examen: defensa localizada y leucocitosis 14,000. Según el score de Alvarado, ¿cuál es la utilidad principal?",
+      "opts": [
+        "A. Confirmar diagnóstico con certeza absoluta",
+        "B. Determinar probabilidad clínica y decidir",
+        "C. Evitar el uso de imágenes en todo caso",
+        "D. Predecir complicaciones de perforación"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Determinar probabilidad clínica y decidir"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 56,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 177,
+      "stem": "Varón de 28 años, deportista, presenta tumoración en región inguinal derecha que se hace evidente con el esfuerzo. En cirugía se encuentra que el saco herniario atraviesa el anillo inguinal profundo, con anillo dilatado, pero sin compromiso de la pared posterior del canal. Según la clasificación de Nyhus, ¿qué tipo corresponde?",
+      "opts": [
+        "A. Tipo I",
+        "B. Tipo II",
+        "C. Tipo IIIa",
+        "D. Tipo IV"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Tipo II"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 57,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 178,
+      "stem": "Mujer 45 a. operada por apendicitis aguda, histología revela tumor carcinoide de 1.8 cm en punta del apéndice, sin invasión de base. ¿Conducta?",
+      "opts": [
+        "A. Observación",
+        "B. Apendicectomía simple ya es suficiente",
+        "C. Hemicolectomía derecha",
+        "D. Quimioterapia adyuvante"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Apendicectomía simple ya es suficiente"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 58,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 179,
+      "stem": "Varón 28 a., accidente de tránsito, llega inconsciente, con vía aérea obstruida y SatO₂ 70%. ¿Cuál es la primera prioridad en la evaluación primaria (ATLS)?",
+      "opts": [
+        "A. Control de hemorragias externas",
+        "B. Asegurar vía aérea con control cervical",
+        "C. Acceso venoso periférico y fluidos",
+        "D. Examen neurológico rápido"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Asegurar vía aérea con control cervical"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 59,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla traumática aguda",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 180,
+      "stem": "Varón 45 a. con hemorroides internas que protruyen al defecar y requieren reducción manual. Según clasificación de Goligher, ¿qué grado corresponde?",
+      "opts": [
+        "A. Grado I",
+        "B. Grado II",
+        "C. Grado III",
+        "D. Grado IV"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Grado III"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 60,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 181,
+      "stem": "Paciente con trauma cerrado, TAC muestra neumoperitoneo libre. ¿Manejo?",
+      "opts": [
+        "A. Observación clínica",
+        "B. Cirugía exploradora urgente",
+        "C. Colonoscopía",
+        "D. Antibioticoterapia y control"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Cirugía exploradora urgente"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 61,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 182,
+      "stem": "Mujer de 70 años, con tumoración dolorosa en región inguinal baja, debajo del ligamento inguinal, irreductible. Presenta signos de obstrucción intestinal. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Hernia inguinal directa",
+        "B. Hernia umbilical",
+        "C. Hernia crural",
+        "D. Hernia epigástrica"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Hernia crural"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 62,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 183,
+      "stem": "Niño 8 a., con apendicitis perforada confirmada en laparotomía, absceso periapendicular. ¿Tratamiento?",
+      "opts": [
+        "A. Apendicectomía simple + antibióticos",
+        "B. Apendicectomía + lavado peritoneal +",
+        "C. Antibióticos solos",
+        "D. Observación expectante"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Apendicectomía + lavado peritoneal +"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 63,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 184,
+      "stem": "Mujer 32 a., accidente de tránsito, hipotensa, con trauma abdominal cerrado. Se estabiliza con fluidos. ¿Qué estudio confirma mejor el diagnóstico de lesión intraabdominal?",
+      "opts": [
+        "A. FAST",
+        "B. TAC abdominal con contraste",
+        "C. Radiografía simple",
+        "D. CPRE"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "TAC abdominal con contraste"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 64,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 185,
+      "stem": "Varón cirrótico con hemorragia digestiva alta por varices esofágicas, refractaria a ligadura y tratamiento farmacológico. Próxima medida terapéutica más adecuada:",
+      "opts": [
+        "A. Derivación esplenorrenal distal quirúrgica",
+        "B. TIPS (shunt portosistémico intrahepático",
+        "C. Balón de Sengstaken-Blakemore definitivo",
+        "D. Gastrectomía parcial"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "TIPS (shunt portosistémico intrahepático"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 65,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Gastroenterología",
+        "area": "Medicina",
+        "subarea": "Problemas de las vías digestivas",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 186,
+      "stem": "Paciente con trauma cerrado, TAC: líquido libre y pared vesicular engrosada con hemoperitoneo. ¿Manejo?",
+      "opts": [
+        "A. Observación",
+        "B. CPRE con extracción",
+        "C. Colecistectomía",
+        "D. Drenaje percutáneo"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Colecistectomía"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 66,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 187,
+      "stem": "Mujer 25 a., accidente vehicular, TAC: hematoma subcapsular pequeño, sin extravasación, estable. ¿Manejo?",
+      "opts": [
+        "A. Nefrectomía",
+        "B. Observación conservadora",
+        "C. Ureterostomía",
+        "D. Embolización inmediata"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Observación conservadora"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 67,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Urología",
+        "area": "Cirugía",
+        "subarea": "Urología",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 188,
+      "stem": "Varón 52 a., con dolor abdominal crónico, anemia ferropénica y obstrucción parcial. TAC: masa en yeyuno. ¿Cuál es el tipo histológico más frecuente?",
+      "opts": [
+        "A. Adenocarcinoma",
+        "B. Linfoma",
+        "C. GIST",
+        "D. Carcinoide"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Adenocarcinoma"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 68,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 189,
+      "stem": "Paciente con colecistitis aguda sin sepsis grave, diagnóstico confirmado. ¿Tratamiento de elección?",
+      "opts": [
+        "A. Antibióticos y colecistectomía",
+        "B. Antibióticos y cirugía diferida a las 6–8 semanas",
+        "C. CPRE terapéutica inmediata",
+        "D. Solo analgesia y dieta"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Antibióticos y colecistectomía"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 69,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 190,
+      "stem": "Hombre de 35 años, trabajador de carga, presenta masa inguinal que aparece al esfuerzo, se reduce fácilmente, no dolorosa. En cirugía se encuentra que el saco herniario atraviesa el conducto inguinal siguiendo el trayecto del cordón espermático. ¿Qué tipo de hernia corresponde?",
+      "opts": [
+        "A. Inguinal directa",
+        "B. Inguinal indirecta",
+        "C. Crural",
+        "D. Epigástrica"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Inguinal indirecta"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 70,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 191,
+      "stem": "Mujer 70 a., presenta hematoquecia y anemia. Colonoscopía: masa estenosante en colon sigmoides. Biopsia: adenocarcinoma. No metástasis en TAC. ¿Tratamiento?",
+      "opts": [
+        "A. Resección anterior baja o sigmoidectomía",
+        "B. Quimioterapia exclusiva",
+        "C. Radioterapia pélvica",
+        "D. Observación"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Resección anterior baja o sigmoidectomía"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 71,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 192,
+      "stem": "Durante una colectomía izquierda, el cirujano debe identificar la irrigación del ángulo esplénico del colon. ¿Qué vasos participan en su vascularización?",
+      "opts": [
+        "A. Arteria mesentérica superior y arteria",
+        "B. Arteria mesentérica inferior y arteria hipogástrica",
+        "C. Arteria mesentérica superior y arteria celíaca",
+        "D. Arteria mesentérica inferior únicamente"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Arteria mesentérica superior y arteria"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 72,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Ciencias Básicas",
+        "area": "Ciencias básicas",
+        "subarea": "Morfológicas",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 193,
+      "stem": "Mujer 70 a., con fiebre, ictericia, dolor HD y sepsis. ¿Cuál es la prioridad en el manejo?",
+      "opts": [
+        "A. Antibióticos y analgesia únicamente",
+        "B. Colecistectomía inmediata",
+        "C. Drenaje biliar urgente (CPRE) + antibióticos",
+        "D. Observación estrecha"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Drenaje biliar urgente (CPRE) + antibióticos"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 73,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 194,
+      "stem": "Mujer de 75 años, caquéctica, con dolor abdominal vago y suboclusión intermitente. TC: asa intestinal estrangulada en orificio obturador derecho. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Hernia obturatriz",
+        "B. Hernia epigástrica",
+        "C. Hernia crural",
+        "D. Hernia umbilical"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hernia obturatriz"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 74,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 195,
+      "stem": "Mujer 62 a. con dolor abdominal súbito que pasa de cólico a continuo, fiebre 38.5 °C, FC 120, PA 95/60. Abdomen distendido con dolor localizado y defensa. Lab: leucocitosis, lactato elevado. TC: asa en “U cerrada”, engrosamiento parietal, edema mesentérico y líquido libre. ¿Manejo prioritario?",
+      "opts": [
+        "A. Ampliar analgesia y observar",
+        "B. Antibioterapia y colonoscopía",
+        "C. Laparotomía urgente + antibióticos de",
+        "D. Gastrografina por SNG para “prueba terapéutica”"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Laparotomía urgente + antibióticos de"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 75,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 196,
+      "stem": "Varón de 65 a., fumador, alcohólico, con disfagia progresiva (sólidos → líquidos) y pérdida de peso. Endoscopía: masa ulcerada en tercio medio esofágico. ¿Prueba inicial para estadiaje?",
+      "opts": [
+        "A. TAC toracoabdominal",
+        "B. PET-CT",
+        "C. Esofagograma con bario",
+        "D. Ecoendoscopía (EUS)"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Ecoendoscopía (EUS)"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 76,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 197,
+      "stem": "¿Cuál es el tipo más frecuente de cálculo biliar?",
+      "opts": [
+        "A. Pigmentario negro",
+        "B. Pigmentario marrón",
+        "C. Colesterol",
+        "D. Mixto"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Colesterol"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 77,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 198,
+      "stem": "Varón 20 a., dolor abdominal que inicia periumbilical y migra a FID, anorexia, fiebre, Blumberg positivo. ¿Diagnóstico más probable?",
+      "opts": [
+        "A. Colecistitis aguda",
+        "B. Apendicitis aguda",
+        "C. Diverticulitis sigmoidea",
+        "D. Enfermedad de Crohn"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Apendicitis aguda"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 78,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 199,
+      "stem": "Mujer 30 a., con dolor anal intenso, punzante, durante y después de la defecación, con sangrado rojo rutilante en papel. En examen: fisura anal posterior aguda. ¿Cuál es el manejo inicial indicado?",
+      "opts": [
+        "A. Esfinterotomía lateral interna",
+        "B. Nifedipino tópico o diltiazem + dieta rica en",
+        "C. Hemorroidectomía",
+        "D. Resección de mucosa anal"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Nifedipino tópico o diltiazem + dieta rica en"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 79,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 200,
+      "stem": "Mujer 26 a., 20 semanas de gestación, dolor abdominal difuso que migra a cuadrante superior derecho, náuseas, leucocitosis. ¿Estudio de imagen más indicado?",
+      "opts": [
+        "A. TAC abdominal con contraste",
+        "B. Ecografía abdominal",
+        "C. Resonancia magnética",
+        "D. Radiografía simple de abdomen"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Resonancia magnética"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 80,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 201,
+      "stem": "Paciente con fractura de pelvis e hipotensión persistente. ¿Cuál es la primera medida terapéutica más adecuada?",
+      "opts": [
+        "A. Laparotomía inmediata",
+        "B. TAC contrastada",
+        "C. Empaquetamiento pélvico y fijación externa",
+        "D. Observación estrecha"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Empaquetamiento pélvico y fijación externa"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 81,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Traumatología",
+        "area": "Cirugía",
+        "subarea": "Traumatología",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 202,
+      "stem": "Paciente sometido a gastrectomía distal con reconstrucción en Billroth II consulta por dolor abdominal posprandial, vómitos biliosos abundantes que alivian el dolor. Diagnóstico más probable:",
+      "opts": [
+        "A. Dumping precoz",
+        "B. Síndrome de asa aferente",
+        "C. Úlcera marginal",
+        "D. Reflujo gastroesofágico"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Síndrome de asa aferente"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 82,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 203,
+      "stem": "Paciente post cirugía pélvica, presenta anuria y líquido por drenaje con creatinina elevada. ¿Prueba diagnóstica inicial?",
+      "opts": [
+        "A. TAC simple",
+        "B. TAC con contraste",
+        "C. Cistoscopía",
+        "D. CPRE"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "TAC con contraste"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 83,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Urología",
+        "area": "Cirugía",
+        "subarea": "Urología",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 204,
+      "stem": "Paciente con antecedente de laparotomía media hace 2 años, ahora presenta tumoración en cicatriz quirúrgica que aumenta con esfuerzos. ¿Cómo se clasifica esta hernia?",
+      "opts": [
+        "A. Hernia incisional (ventral)",
+        "B. Hernia epigástrica",
+        "C. Hernia umbilical",
+        "D. Hernia femoral"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hernia incisional (ventral)"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 84,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 205,
+      "stem": "Varón 25 a., accidente de tránsito. TAC con contraste: laceración hepática de 4 cm de profundidad, sin sangrado activo, paciente estable. ¿qué grado corresponde?",
+      "opts": [
+        "A. Grado I",
+        "B. Grado II",
+        "C. Grado III",
+        "D. Grado IV"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Grado III"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 85,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 206,
+      "stem": "Mujer 50 a., con dolor abdominal recurrente tipo cólico biliar de meses de evolución, sin fiebre. Ecografía: vesícula con engrosamiento parietal y múltiples cálculos. ¿Diagnóstico más probable?",
+      "opts": [
+        "A. Cólico biliar",
+        "B. Colecistitis aguda",
+        "C. Colecistitis crónica litiásica",
+        "D. Colangitis"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Colecistitis crónica litiásica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 86,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 207,
+      "stem": "Mujer 40 a., 5° día post histerectomía abdominal, presenta eritema, dolor y secreción purulenta en la herida operatoria. ¿Cuál es la conducta más adecuada?",
+      "opts": [
+        "A. Abrir herida, drenaje + curaciones",
+        "B. Solo antibióticos orales ambulatorios",
+        "C. Observación expectante",
+        "D. Reintervención quirúrgica mayor"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Abrir herida, drenaje + curaciones"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 87,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 208,
+      "stem": "Niño 10 a., caída en bicicleta, hemodinámicamente estable. TAC: laceración esplénica de 2 cm sin extravasación. ¿Cuál es la conducta más adecuada?",
+      "opts": [
+        "A. Esplenectomía total",
+        "B. Observación con reposo y controles",
+        "C. Laparotomía inmediata",
+        "D. Embolización arterial obligatoria"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Observación con reposo y controles"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía General",
+        "n_fuente": 88,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 209,
+      "stem": "Recién nacido con atresia de esófago. ¿Cuál es el estudio diagnóstico inicial?",
+      "opts": [
+        "A. Radiografía de tórax",
+        "B. Ecografía torácica",
+        "C. Tomografía computada",
+        "D. Esofagograma con contraste"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Radiografía de tórax"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 1,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 210,
+      "stem": "Prematuro de 32 semanas con distensión abdominal, sangre en heces y neumoperitoneo en radiografía. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Enterocolitis necrotizante",
+        "B. Invaginación intestinal",
+        "C. Atresia intestinal",
+        "D. Perforación por cuerpo extraño"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Enterocolitis necrotizante"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 2,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 211,
+      "stem": "¿Cuál es la anomalía asociada más común en neonatos con atresia de esófago?",
+      "opts": [
+        "A. Defectos vertebrales",
+        "B. Fístula traqueoesofágica",
+        "C. Atresia anal",
+        "D. Displasia renal"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Fístula traqueoesofágica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 3,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 212,
+      "stem": "Neonato con hernia diafragmática estabilizado. ¿Cuál es el momento óptimo para la reparación quirúrgica?",
+      "opts": [
+        "A. Inmediata al diagnóstico",
+        "B. Tras 24-48 horas de estabilización",
+        "C. Tras 7 días de ventilación",
+        "D. No requiere cirugía"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Tras 24-48 horas de estabilización"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 4,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 213,
+      "stem": "Niño de 2 meses con estreñimiento crónico, distensión abdominal y ausencia de meconio espontáneo al nacer. La biopsia rectal muestra ausencia de células ganglionares. ¿Cuál es el diagnóstico y el estudio confirmatorio?",
+      "opts": [
+        "A. Enfermedad de Hirschsprung, biopsia rectal",
+        "B. Atresia anal, radiografía",
+        "C. Invaginación intestinal, ecografía",
+        "D. Estenosis pilórica, ultrasonido"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Enfermedad de Hirschsprung, biopsia rectal"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 5,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 214,
+      "stem": "Niño con invaginación intestinal tras intento fallido de reducción con enema. ¿Cuál es el siguiente paso?",
+      "opts": [
+        "A. Cirugía (laparotomía)",
+        "B. Segundo intento de enema",
+        "C. Antibioticoterapia",
+        "D. Observación"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Cirugía (laparotomía)"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 6,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 215,
+      "stem": "Neonato con hernia diafragmática congénita presenta distress respiratorio. ¿Cuál es el manejo inicial?",
+      "opts": [
+        "A. Cirugía inmediata",
+        "B. Intubación y ventilación mecánica",
+        "C. Oxigenoterapia sin presión",
+        "D. Observación"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Intubación y ventilación mecánica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 7,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 216,
+      "stem": "¿Cuál es la alteración electrolítica más común en lactantes con estenosis hipertrófica de píloro?",
+      "opts": [
+        "A. Hipopotasemia",
+        "B. Hipernatremia",
+        "C. Hipocloremia",
+        "D. Hipercalcemia"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Hipocloremia"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 8,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 217,
+      "stem": "Neonato con atresia yeyunal diagnosticada. ¿Cuál es el tratamiento quirúrgico de elección?",
+      "opts": [
+        "A. Resección y anastomosis primaria",
+        "B. Colostomía",
+        "C. Yeyunostomía",
+        "D. Observación"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Resección y anastomosis primaria"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 9,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 218,
+      "stem": "Recién nacido con ano imperforado. ¿Cuál es la característica anatómica más común asociada?",
+      "opts": [
+        "A. Fístula rectouretral",
+        "B. Fístula rectovaginal",
+        "C. Ausencia de fístula",
+        "D. Estenosis rectal"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Fístula rectouretral"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 10,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 219,
+      "stem": "Lactante de 4 semanas con vómitos en proyectil no biliosos. Ecografía muestra píloro engrosado. ¿Cuál es el tratamiento definitivo?",
+      "opts": [
+        "A. Piloromiotomía",
+        "B. Terapia con atropina",
+        "C. Cambio a fórmula hipoalergénica",
+        "D. Observación"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Piloromiotomía"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 11,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 220,
+      "stem": "Neonato con distensión abdominal y ausencia de meconio. La radiografía muestra niveles hidroaéreos. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Atresia ileal",
+        "B. Enfermedad de Hirschsprung",
+        "C. Invaginación intestinal",
+        "D. Vólvulo de intestino medio"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Atresia ileal"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 12,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 221,
+      "stem": "Neonato con dificultad respiratoria y radiografía que muestra asas intestinales en el hemitórax izquierdo. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Hernia diafragmática congénita",
+        "B. Neumotórax",
+        "C. Atresia de esófago",
+        "D. Quiste broncogénico"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hernia diafragmática congénita"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 13,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 222,
+      "stem": "Lactante de 5 semanas con vómitos no biliosos persistentes, además se palpa masa en mesogastrio. Paciente luce deshidratado ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Estenosis hipertrófica de píloro",
+        "B. Reflujo gastroesofágico",
+        "C. Atresia duodenal",
+        "D. Invaginación intestinal"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Estenosis hipertrófica de píloro"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 14,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 223,
+      "stem": "Niño de 1 año con dolor abdominal intermitente, heces en jalea de grosella y masa palpable. ¿Cuál es el estudio diagnóstico inicial?",
+      "opts": [
+        "A. Ecografía abdominal",
+        "B. Radiografía simple",
+        "C. Tomografía computada",
+        "D. Enema con contraste"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Ecografía abdominal"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 15,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 224,
+      "stem": "Lactante con estenosis hipertrófica de píloro presenta hipocloremia severa. ¿Cuál es el manejo inicial?",
+      "opts": [
+        "A. Piloromiotomía inmediata",
+        "B. Corrección electrolítica",
+        "C. Antieméticos",
+        "D. Sonda nasogástrica"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Corrección electrolítica"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 16,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 225,
+      "stem": "Neonato con ictericia prolongada y colestasis. La ecografía sugiere atresia biliar. ¿Cuál es el procedimiento quirúrgico inicial?",
+      "opts": [
+        "A. Colangiopancreatografía retrógrada",
+        "B. Hepatoyeyunostomía (Kasai)",
+        "C. Transplante hepático",
+        "D. Colecistectomía"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Hepatoyeyunostomía (Kasai)"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 17,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 226,
+      "stem": "Niño de 2 años con invaginación intestinal confirmada por ecografía. ¿Cuál es el tratamiento inicial no quirúrgico?",
+      "opts": [
+        "A. Enema con contraste",
+        "B. Antibióticos",
+        "C. Cirugía inmediata",
+        "D. Observación"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Enema con contraste"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 18,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 227,
+      "stem": "Neonato con atresia de esófago tipo C. ¿Cuál es el manejo quirúrgico inicial?",
+      "opts": [
+        "A. Anastomosis primaria",
+        "B. Colocación de tubo de gastrostomía",
+        "C. Esófago de reemplazo",
+        "D. Observación"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Anastomosis primaria"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 19,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 228,
+      "stem": "Neonato con ano imperforado alto y fístula rectouretral. ¿Cuál es el manejo quirúrgico inicial?",
+      "opts": [
+        "A. Anorectoplastia sagital posterior (PSARP)",
+        "B. Colostomía",
+        "C. Corrección endoscópica",
+        "D. Observación"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Colostomía"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 20,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 229,
+      "stem": "Niño de 3 años con reflujo vesicoureteral grado II y sin infecciones recurrentes. ¿Cuál es el manejo inicial recomendado?",
+      "opts": [
+        "A. Antibioticoprofilaxis",
+        "B. Corrección quirúrgica",
+        "C. Cistoscopia diagnóstica",
+        "D. Observación"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Observación"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 21,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 230,
+      "stem": "Niño con ano imperforado bajo tratado con anoplastia. Presenta incontinencia fecal a los 3 años. ¿Cuál es el manejo inicial?",
+      "opts": [
+        "A. Entrenamiento de control esfinteriano",
+        "B. Colostomía permanente",
+        "C. Reconstrucción quirúrgica",
+        "D. Enemas regulares"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Enemas regulares"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 22,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 231,
+      "stem": "Recién nacido con dificultad para alimentarse, sialorrea y episodios de cianosis. La sonda nasogástrica no avanza más allá de 10 cm. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Atresia de esófago",
+        "B. Estenosis traqueal",
+        "C. Fístula traqueoesofágica aislada",
+        "D. Reflujo gastroesofágico"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Atresia de esófago"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 23,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 232,
+      "stem": "Neonato con atresia de esófago tipo A (sin fístula). ¿Cuál es el manejo inicial antes de la cirugía definitiva?",
+      "opts": [
+        "A. Gastrostomía y alimentación enteral",
+        "B. Ventilación mecánica",
+        "C. Antibioticoterapia",
+        "D. Observación"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Gastrostomía y alimentación enteral"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Pediátrica",
+        "n_fuente": 24,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía pediátrica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 233,
+      "stem": "Un varón de 30 años llega a emergencia con herida punzocortante en la pierna de 3 horas de evolución, bordes limpios, sin signos de infección. ¿Cuál es la conducta más adecuada?",
+      "opts": [
+        "A. Sutura diferida",
+        "B. Limpieza y cierre primario",
+        "C. Cierre por segunda intención",
+        "D. Solo antibióticos"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Limpieza y cierre primario"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 1,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 234,
+      "stem": "¿Cuál es la característica principal de una herida contusa?",
+      "opts": [
+        "A. Bordes regulares",
+        "B. Tejido desvitalizado extenso",
+        "C. Pérdida mínima de tejido",
+        "D. Sangrado profuso"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Tejido desvitalizado extenso"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 2,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 235,
+      "stem": "Paciente de 30 años rescatado de un incendio presenta disnea, estridor y hollín en cavidad oral. La saturación de oxígeno es 90%. ¿Cuál es el tratamiento inicial y la prioridad en el manejo?",
+      "opts": [
+        "A. Intubación endotraqueal, estabilización de",
+        "B. Broncoscopia diagnóstica, evaluar daño traqueal",
+        "C. Antibióticos profilácticos, prevenir infección",
+        "D. Oxigenoterapia con cánula, sonda nasogástrica"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Intubación endotraqueal, estabilización de"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 3,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Quemados",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 236,
+      "stem": "Paciente de 50 años sufre quemadura por llama en miembro superior con flictenas de contenido claro y piel eritematosa, muy dolorosa al tacto. ¿Qué tipo de quemadura es?",
+      "opts": [
+        "A. Epidérmica (1er grado)",
+        "B. Dérmica superficial (2do grado superficial)",
+        "C. Dérmica profunda (2do grado profundo)",
+        "D. Tercer grado"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Dérmica superficial (2do grado superficial)"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 4,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Quemados",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 237,
+      "stem": "Un paciente de 60 kg presenta quemaduras del 30% SCQ. Según la fórmula de Parkland, ¿cuánto volumen de líquidos requiere en las primeras 24 horas?",
+      "opts": [
+        "A. 2 ml x kg x %SCQ",
+        "B. 3 ml x kg x %SCQ",
+        "C. 4 ml x kg x %SCQ",
+        "D. 5 ml x kg x %SCQ"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "4 ml x kg x %SCQ"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 5,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Quemados",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 238,
+      "stem": "Hombre de 70 kg con quemaduras de segundo grado en el 20% de la superficie corporal según la regla de los nueves. ¿Cuál es el volumen de líquidos requerido en las primeras 24 horas según la fórmula de Parkland, y cómo se administra?",
+      "opts": [
+        "A. 11,200 mL, todo en las primeras 8 horas",
+        "B. 5,600 mL, mitad en las primeras 8 horas",
+        "C. 8,000 mL, todo en las primeras 12 horas",
+        "D. 16,000 mL, mitad en las primeras 8 horas"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "5,600 mL, mitad en las primeras 8 horas"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 6,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Quemados",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 239,
+      "stem": "Paciente con herida quirúrgica infectada y dehiscencia parcial. ¿Cuál es el manejo inicial?",
+      "opts": [
+        "A. Cierre primario inmediato",
+        "B. Desbridamiento y cura local",
+        "C. Antibióticos sistémicos solos",
+        "D. Reconstrucción con colgajo"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Desbridamiento y cura local"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 7,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 240,
+      "stem": "Paciente de 50 años con quemadura química por ácido clorhídrico en el torso, con eritema, ampollas y necrosis parcial en un 10% de la superficie corporal. ¿Cuál es el tratamiento inicial más adecuado tras la evaluación inicial?",
+      "opts": [
+        "A. Neutralización con bicarbonato",
+        "B. Irrigación copiosa con agua",
+        "C. Injerto cutáneo inmediato",
+        "D. Aplicación de sulfadiazina de plata"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Irrigación copiosa con agua"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 8,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Quemados",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 241,
+      "stem": "Mujer de 25 años con quemaduras en ambos miembros inferiores y el abdomen anterior tras un accidente con gasolina. Usando la regla de los nueves, ¿cuál es el porcentaje de superficie corporal",
+      "opts": [
+        "A. 0.27",
+        "B. 0.36",
+        "C. 0.45",
+        "D. 0.54"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "0.45"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 9,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Quemados",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 242,
+      "stem": "Hombre de 35 años con quemaduras por agua hirviendo en el brazo izquierdo y tronco, que presenta ampollas rotas, piel húmeda y dolor intenso al tacto. La lesión cubre aproximadamente el 27% de la superficie corporal. ¿Cuál es la clasificación de la quemadura y qué estudio adicional es necesario para evaluar complicaciones sistémicas?",
+      "opts": [
+        "A. Quemadura de primer grado, radiografía",
+        "B. Quemadura de segundo grado profunda,",
+        "C. Quemadura de tercer grado, biopsia de piel",
+        "D. Quemadura de cuarto grado, resonancia magnética"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Quemadura de segundo grado profunda,"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 10,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Quemados",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 243,
+      "stem": "Hombre de 45 años con quemaduras circunferenciales de tercer grado en la pierna derecha tras un accidente industrial. Presenta dolor intenso, parestesias y pulsos distales debilitados. ¿Cuál es el diagnóstico más probable y la acción diagnóstica inicial?",
+      "opts": [
+        "A. Síndrome compartimental, medición de",
+        "B. Infección profunda, cultivo de tejido",
+        "C. Embolia grasa, resonancia magnética",
+        "D. Daño nervioso, electromiografía"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Síndrome compartimental, medición de"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 11,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Quemados",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 244,
+      "stem": "Niño de 3 años ingresa con quemaduras simétricas en ambos glúteos, de profundidad uniforme y bordes bien definidos, sin historia clara del mecanismo. ¿Cuál es el diagnóstico más probable y la acción inicial?",
+      "opts": [
+        "A. Quemadura por maltrato",
+        "B. Quemadura térmica accidental",
+        "C. Quemadura química",
+        "D. Quemadura por radiación"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Quemadura por maltrato"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 12,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Urgencias y emergencias pediátricas",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 245,
+      "stem": "¿Cuál es el factor principal que determina una cicatrización patológica como queloide?",
+      "opts": [
+        "A. Exceso de colágeno tipo I",
+        "B. Deficiencia de colágeno tipo III",
+        "C. Hiperplasia de fibroblastos",
+        "D. Inflamación crónica"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Exceso de colágeno tipo I"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 13,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 246,
+      "stem": "Un adolescente de 15 años presenta quemadura en cara anterior del tronco y cara anterior de ambos miembros inferiores. Según la regla de los 9 de Wallace, ¿qué porcentaje de SCQ corresponde?",
+      "opts": [
+        "A. 0.27",
+        "B. 0.36",
+        "C. 0.45",
+        "D. 0.54"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "0.36"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 14,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Quemados",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 247,
+      "stem": "Paciente encamado presenta lesión en sacro: eritema no blanqueable a la presión, piel íntegra. ¿Qué grado de úlcera por presión corresponde?",
+      "opts": [
+        "A. Grado I",
+        "B. Grado II",
+        "C. Grado III",
+        "D. Grado IV"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Grado I"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 15,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Cirugía general",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 248,
+      "stem": "Paciente de 40 años sufre quemaduras por exposición prolongada a una estufa eléctrica en el muslo derecho. La lesión presenta eritema, dolor moderado y ausencia de ampollas, ¿Cuál es la clasificación de la quemadura según la profundidad y qué implica para el manejo inicial?",
+      "opts": [
+        "A. Quemadura de primer grado, tratamiento",
+        "B. Quemadura de segundo grado superficial, desbridamiento quirúrgico",
+        "C. Quemadura de segundo grado profunda, ingreso hospitalario",
+        "D. Quemadura de tercer grado, injerto inmediato"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Quemadura de primer grado, tratamiento"
+      },
+      "meta": {
+        "especialidad_fuente": "Cirugía Plástica",
+        "n_fuente": 16,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Cirugía",
+        "area": "Cirugía",
+        "subarea": "Quemados",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 249,
+      "stem": "Un preescolar presenta pápulas eritematosas que evolucionan a costras amarillentas alrededor de la nariz. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Impétigo no bulloso",
+        "B. Herpes simple",
+        "C. Ectima",
+        "D. Foliculitis"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Impétigo no bulloso"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 1,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 250,
+      "stem": "Un paciente con dermatitis presenta biopsia cutánea que muestra engrosamiento de la epidermis con paraqueratosis. ¿Cuál es el aspecto histológico clave en esta condición?",
+      "opts": [
+        "A. Acantosis y paraqueratosis en psoriasis",
+        "B. Liquenificación en dermatitis atópica",
+        "C. Espongiosis en dermatitis de contacto",
+        "D. Hipergranulosis en liquen plano"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Acantosis y paraqueratosis en psoriasis"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 2,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 251,
+      "stem": "Mujer de 50 años presenta ampollas flácidas y erosiones en mucosas orales. ¿Cuál es el mecanismo autoinmune?",
+      "opts": [
+        "A. Anticuerpos anti-MBG en pénfigo bulloso",
+        "B. Depósitos de IgA en pénfigo foliáceo",
+        "C. Autoanticuerpos contra desmogleína 3 en",
+        "D. Complejos inmunes en dermatitis herpetiforme"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Autoanticuerpos contra desmogleína 3 en"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 3,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 252,
+      "stem": "Un neonato presenta ampollas flácidas con costras marrones en tronco. ¿Cuál es el agente etiológico principal?",
+      "opts": [
+        "A. Staphylococcus aureus productor de toxina",
+        "B. Streptococcus pyogenes",
+        "C. Candida albicans",
+        "D. Virus herpes simple"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Staphylococcus aureus productor de toxina"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 4,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas en el recién nacido",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 253,
+      "stem": "Niño de 4 años con costras melicéricas periorales no responde a mupirocina tópica. ¿Cuál es el tratamiento sistémico?",
+      "opts": [
+        "A. Retapamulina tópica",
+        "B. Clindamicina tópica",
+        "C. Amoxicilina simple",
+        "D. Cefalexina oral"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Cefalexina oral"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 5,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 254,
+      "stem": "Hombre de 40 años presenta descamación grasa en cejas y nasogeniano, con prurito leve. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Rosácea",
+        "B. Dermatitis seborreica",
+        "C. Psoriasis facial",
+        "D. Dermatitis perioral"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Dermatitis seborreica"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 6,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 255,
+      "stem": "Un paciente con urticaria crónica refractaria a antihistamínicos H1 presenta ronchas diarias. ¿Cuál es el tratamiento escalonado?",
+      "opts": [
+        "A. Omalizumab subcutáneo",
+        "B. Corticoides orales crónicos",
+        "C. Antihistamínicos H2 solos",
+        "D. Inmunosupresores como azatioprina"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Omalizumab subcutáneo"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 7,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 256,
+      "stem": "Una paciente de 30 años presenta placas eritematosas escamosas en codos y rodillas. ¿Cuál es el factor patogénico principal?",
+      "opts": [
+        "A. Reacción alérgica tipo IV",
+        "B. Infección fúngica por Malassezia",
+        "C. Deficiencia de barrera cutánea por filagrina",
+        "D. Activación inmune por linfocitos T y"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Activación inmune por linfocitos T y"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 8,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 257,
+      "stem": "Una mujer que tenia una lesion circinada prurítica en la pierna uso coticoides tópicos trasformandose en una placa granulomatosa. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Tiña incognita",
+        "B. Granuloma de Majocchi",
+        "C. Eccema numular",
+        "D. Psoriasis guttata"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Granuloma de Majocchi"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 9,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 258,
+      "stem": "Un trabajador expuesto a detergentes desarrolla eritema y descamación en manos. ¿Cuál es el mecanismo patogénico principal?",
+      "opts": [
+        "A. Daño directo a la barrera cutánea por",
+        "B. Reacción de hipersensibilidad tipo IV",
+        "C. Infección secundaria por bacterias",
+        "D. Exposición a alérgenos alimentarios"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Daño directo a la barrera cutánea por"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 10,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 259,
+      "stem": "Un niño de 5 años con dermatitis atópica severa en flexuras, con prurito intenso y excoriaciones, no responde a emolientes y corticoides tópicos de baja potencia. ¿Cuál es el siguiente paso terapéutico?",
+      "opts": [
+        "A. Antihistamínicos orales",
+        "B. Tacrolimus tópico",
+        "C. Dupilumab subcutáneo",
+        "D. Fototerapia UVB"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Tacrolimus tópico"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 11,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 260,
+      "stem": "Un paciente con dermatitis alérgica consulta sobre el mecanismo. ¿Cuál es el aspecto general clave?",
+      "opts": [
+        "A. Hipersensibilidad retardada tipo IV",
+        "B. Hipersensibilidad inmediata tipo I por IgE",
+        "C. Hipersensibilidad por daño directo citotóxico tipo II",
+        "D. Formación de complejos inmunes tipo III"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hipersensibilidad retardada tipo IV"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 12,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 261,
+      "stem": "Un joven en clima cálido presenta máculas hipopigmentadas escamosas en tronco. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Pitiriasis versicolor",
+        "B. Pitiriasis alba",
+        "C. Vitíligo",
+        "D. Tiña corporis"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Pitiriasis versicolor"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 13,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 262,
+      "stem": "Paciente con psoriasis moderada en placas no responde a tópicos. ¿Cuál es el tratamiento sistémico inicial?",
+      "opts": [
+        "A. Secukinumab (anti-IL-17)",
+        "B. Metotrexato oral",
+        "C. Fototerapia UVB",
+        "D. Corticoides sistémicos"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Metotrexato oral"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 14,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 263,
+      "stem": "Lactante con impétigo bulloso diseminado requiere tratamiento. ¿Cuál es la opción sistémica?",
+      "opts": [
+        "A. Mupirocina tópica sola",
+        "B. Dicloxacilina oral",
+        "C. Aciclovir IV",
+        "D. Fluconazol oral"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Dicloxacilina oral"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 15,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 264,
+      "stem": "Un diabético presenta eritema caliente en pierna con fiebre. ¿Cuál es el agente principal?",
+      "opts": [
+        "A. Streptococcus pyogenes",
+        "B. Staphylococcus aureus",
+        "C. Pseudomonas aeruginosa",
+        "D. Clostridium perfringens"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Streptococcus pyogenes"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 16,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 265,
+      "stem": "Paciente presenta nódulo fluctuante eritematoso en axila. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Carbunco",
+        "B. Furúnculo",
+        "C. Absceso cutáneo",
+        "D. Hidradenitis"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Absceso cutáneo"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 17,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 266,
+      "stem": "Una paciente con dermatitis de contacto irritante en manos por exposición laboral no mejora con emolientes. ¿Cuál es el manejo óptimo?",
+      "opts": [
+        "A. Inmunosupresores como metotrexato",
+        "B. Antibióticos orales sistémicos",
+        "C. Corticoides tópicos de alta potencia y",
+        "D. Fototerapia UVB"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Corticoides tópicos de alta potencia y"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 18,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 267,
+      "stem": "Una anciana con erisipela en cara requiere tratamiento. ¿Cuál es la opción?",
+      "opts": [
+        "A. Penicilina V oral",
+        "B. Cefalexina IV",
+        "C. Clindamicina tópica",
+        "D. Doxiciclina oral"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Penicilina V oral"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 19,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 268,
+      "stem": "Un paciente con tiña corporis extensa no responde a clotrimazol. ¿Cuál es el tratamiento?",
+      "opts": [
+        "A. Griseofulvina oral",
+        "B. Terbinafina tópica",
+        "C. Fluconazol tópico",
+        "D. Corticoides solos"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Griseofulvina oral"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 20,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 269,
+      "stem": "Un paciente de 18 años con acné severo nodular en cara y tronco, con cicatrices previas, no responde a tratamiento tópico con retinoides y antibióticos orales. Presenta dolor en las lesiones y baja autoestima. ¿Cuál es el tratamiento de elección?",
+      "opts": [
+        "A. Doxiciclina combinada con peróxido de benzoilo",
+        "B. Isotretinoína oral",
+        "C. Corticoides tópicos de alta potencia",
+        "D. Cirugía de extirpación de nódulos"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Isotretinoína oral"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 21,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 270,
+      "stem": "Un agricultor presenta masa inflamatoria con múltiples drenajes purulentos. ¿Cuál es el agente?",
+      "opts": [
+        "A. Staphylococcus aureus",
+        "B. Bacillus anthracis",
+        "C. Pseudomonas aeruginosa",
+        "D. Streptococcus agalactiae"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Bacillus anthracis"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 22,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 271,
+      "stem": "Un inmunosuprimido presenta úlceras necróticas perineales con secresión verdosa. ¿Cuál es el agente causal típico?",
+      "opts": [
+        "A. Staphylococcus aureus",
+        "B. Pseudomonas aeruginosa",
+        "C. Candida spp.",
+        "D. Herpes zoster"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Pseudomonas aeruginosa"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 23,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 272,
+      "stem": "Un paciente con prurito interdigital y descamación en pies pregunta sobre el agente causal. ¿Cuál es el mas frecuente?",
+      "opts": [
+        "A. Malassezia furfur",
+        "B. Candida albicans",
+        "C. Trichophyton rubrum",
+        "D. Epidermophyton floccosum"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Trichophyton rubrum"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 24,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 273,
+      "stem": "Un paciente con hidradenitis supurativa estadio II presenta abscesos recurrentes en axilas. ¿Cuál es el tratamiento?",
+      "opts": [
+        "A. Cirugía de drenaje único",
+        "B. Clindamicina tópica sola",
+        "C. Doxiciclina oral",
+        "D. Adalimumab subcutáneo"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Adalimumab subcutáneo"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 25,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 274,
+      "stem": "Un paciente con baja higiene presenta úlceras punzadas con costras amarillas en extremidades. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Ectima",
+        "B. Impétigo no bulloso",
+        "C. Celulitis",
+        "D. Foliculitis"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Ectima"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 26,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 275,
+      "stem": "Una adolescente de 14 años consulta por lesiones faciales que han aparecido en las últimas semanas. Describe pápulas inflamatorias dispersas en la frente y mejillas, sin nódulos ni quistes profundos. No presenta cicatrices ni síntomas sistémicos. Al examen, se observan comedones abiertos y cerrados con algunas pápulas eritematosas. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Acné leve comedónico",
+        "B. Acné moderado papulopustular",
+        "C. Acné severo nodular",
+        "D. Acné fulminans"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Acné leve comedónico"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 27,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 276,
+      "stem": "Lactante de 6 meses presenta erupción eritematosa pruriginosa en mejillas y extremidades, con historia familiar de asma. ¿Cuál es el diagnóstico principal?",
+      "opts": [
+        "A. Pitiriasis alba",
+        "B. Dermatitis seborreica",
+        "C. Eccema numular",
+        "D. Dermatitis atópica"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Dermatitis atópica"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 28,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 277,
+      "stem": "Varón de 15 años desarrolla acné severo con fiebre, artralgias y mialgias. Al examen, presenta nódulos ulcerados y hemorrágicos en la cara y tronco, con leucocitosis. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Acné fulminans",
+        "B. Acné conglobata",
+        "C. Acné vulgar severo",
+        "D. Hidradenitis supurativa"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Acné fulminans"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 29,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 278,
+      "stem": "Un anciano presenta nódulo perlado con telangiectasias en nariz. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Queratosis actínica",
+        "B. Carcinoma espinocelular",
+        "C. Melanoma lentigo maligno",
+        "D. Carcinoma basocelular"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Carcinoma basocelular"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 30,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 279,
+      "stem": "Un adulto con dermatitis seborreica en cuero cabelludo y cara, refractaria a champús antifúngicos, presenta eritema persistente. ¿Cuál es el tratamiento avanzado?",
+      "opts": [
+        "A. Corticoides de mediana potencia",
+        "B. Ketoconazol tópico",
+        "C. Itraconazol oral",
+        "D. Inhibidores de calcineurina"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Itraconazol oral"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 31,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 280,
+      "stem": "Un niño presenta alopecia parcheada con escamas finas en cuero cabelludo. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Psoriasis capilar",
+        "B. Alopecia areata",
+        "C. Tricotilomanía",
+        "D. Tiña capitis no inflamatoria"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Tiña capitis no inflamatoria"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 32,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 281,
+      "stem": "Un hombre obeso presenta placas eritematosas húmedas en pliegues inguinales sin escamas. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Psoriasis inversa",
+        "B. Candidiasis intertriginosa",
+        "C. Dermatitis seborreica",
+        "D. Eccema flexural"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Psoriasis inversa"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 33,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 282,
+      "stem": "Mujer desarrolla erupción pruriginosa lineal en muñeca tras usar pulsera nueva. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Pitiriasis rosada",
+        "B. Dermatitis irritante por fricción",
+        "C. Eccema dishidrótico",
+        "D. Dermatitis alérgica de contacto por níquel"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Dermatitis alérgica de contacto por níquel"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 34,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 283,
+      "stem": "Un escolar con placa inflamatoria supurativa en cuero cabelludo. ¿Cuál es el agente etiológico?",
+      "opts": [
+        "A. Trichophyton tonsurans",
+        "B. Microsporum canis",
+        "C. Candida tropicalis",
+        "D. Staphylococcus aureus"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Microsporum canis"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 35,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 284,
+      "stem": "Un paciente con foliculitis pseudomonásica tras uso de tina caliente. ¿Cuál es el tratamiento?",
+      "opts": [
+        "A. Ciprofloxacino oral",
+        "B. Mupirocina tópica",
+        "C. Clindamicina IV",
+        "D. Fluconazol oral"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Ciprofloxacino oral"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 36,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 285,
+      "stem": "Paciente desarrolla erupciones mucocutáneas bullosas tras iniciar lamotrigina, con fiebre y afectación oral. ¿Cuál es el diagnóstico?",
+      "opts": [
+        "A. Urticaria aguda",
+        "B. Síndrome de Stevens-Johnson",
+        "C. Eritema multiforme menor",
+        "D. Dermatitis exfoliativa"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Eritema multiforme menor"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 37,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 286,
+      "stem": "Mujer de 25 años con dermatitis atópica crónica liquenificación y lesiones recurrentes. ¿Cuál es el aspecto general más relevante del problema?",
+      "opts": [
+        "A. Alteración de la barrera cutánea por",
+        "B. Infección bacteriana primaria por S. aureus",
+        "C. Exposición a alérgenos alimentarios exclusivos",
+        "D. Estrés como único desencadenante"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Alteración de la barrera cutánea por"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 38,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 287,
+      "stem": "Un adulto con tiña pedis moccasin refractaria a tópicos requiere tratamiento. ¿Cuál es la opción?",
+      "opts": [
+        "A. Terbinafina oral",
+        "B. Clotrimazol tópico",
+        "C. Ketoconazol shampoo",
+        "D. Fluconazol IV"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Terbinafina oral"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 39,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Dermatología",
+        "area": "Medicina",
+        "subarea": "Problemas de la piel",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 288,
+      "stem": "Un joven de 16 años presenta múltiples pápulas y pústulas en la cara y espalda, con comedones y algo de inflamación. Refiere que el problema inició hace meses y ha empeorado con el estrés. No hay nódulos profundos. ¿Cuál es el factor etiológico principal en este subtipo de acné?",
+      "opts": [
+        "A. Infección viral secundaria",
+        "B. Deficiencia hormonal exclusiva de andrógenos",
+        "C. Exposición ambiental a aceites industriales",
+        "D. Hiperqueratinización folicular y colonización"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Hiperqueratinización folicular y colonización"
+      },
+      "meta": {
+        "especialidad_fuente": "Dermatología",
+        "n_fuente": 40,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 289,
+      "stem": "Un diabético con úlcera plantar infectada y osteomielitis. ¿Manejo?",
+      "opts": [
+        "A. Hiperbárica exclusiva",
+        "B. Antibióticos orales solos",
+        "C. Desbridamiento quirúrgico y antibióticos IV",
+        "D. Amputación inmediata"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Desbridamiento quirúrgico y antibióticos IV"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 1,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 290,
+      "stem": "Una mujer de 45 años con fatiga, aumento de peso, intolerancia al frío y cabello seco presenta bocio difuso firme y no doloroso. Laboratorios revelan TSH elevada (25 mUI/L), T4 libre baja (0.6 ng/dL), anticuerpos anti-TPO muy positivos (>1000 UI/mL) y anti-tiroglobulina moderados. Ecografía muestra tiroides heterogéneo con pseudonódulos. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Tiroiditis linfocítica crónica de Hashimoto",
+        "B. Tiroiditis subaguda con recuperación incompleta",
+        "C. Cáncer tiroideo papilar con infiltración linfocítica",
+        "D. Enfermedad de Graves en fase hipotiroidea tardía"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Tiroiditis linfocítica crónica de Hashimoto"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 2,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 291,
+      "stem": "Un hombre de 50 años obeso con historia familiar de diabetes consulta por chequeo. ¿Cuál es el factor de riesgo principal?",
+      "opts": [
+        "A. Antecedentes familiares y obesidad",
+        "B. Edad avanzada sola",
+        "C. Sedentarismo exclusivo",
+        "D. Hipertensión aislada"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Antecedentes familiares y obesidad"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 3,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 292,
+      "stem": "Una mujer de 35 años consulta por taquicardia palpitante (110 lpm), pérdida de peso de 12 kg en 3 meses pese a apetito aumentado, intolerancia al calor con sudoración profusa, temblor fino distal, insomnio, diarrea intermitente y exoftalmos bilateral simétrico. Examen revela bocio difuso vascularizado, TSH <0.01 mUI/L, T4 libre elevada (3.5 ng/dL) y TSI positivos. ¿Cuál es el diagnóstico etiológico principal?",
+      "opts": [
+        "A. Tiroiditis subaguda post-viral con hipertiroidismo transitorio",
+        "B. Hipotiroidismo subclínico con síntomas atípicos",
+        "C. Enfermedad de Graves por autoanticuerpos",
+        "D. Nódulo tóxico autónomo secretor de T3/T4"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Enfermedad de Graves por autoanticuerpos"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 4,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 293,
+      "stem": "Una mujer de 42 años, 4 semanas post-infección viral respiratoria superior, presenta dolor cervical anterior irradiado a mandíbula, agravado al tragar, fiebre baja (38°C), fatiga, taquicardia (95 lpm) y bocio tiroides sensible y difuso. Laboratorios muestran VSG elevada (80 mm/h), TSH baja (0.1 mUI/L), T4 libre alta (2.5 ng/dL), captación yodo baja (<5%) y ausencia de anticuerpos tiroideos. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Enfermedad de Graves autoinmune con bocio vascular",
+        "B. Tiroiditis subaguda de De Quervain",
+        "C. Hipotiroidismo por Hashimoto con fase inicial hipertiroidea",
+        "D. Cáncer tiroideo anaplásico infiltrativo"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Tiroiditis subaguda de De Quervain"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 5,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 294,
+      "stem": "Un diabético tipo 2 con HbA1c 10% y síntomas catabólicos. ¿Cuál es el esquema inicial?",
+      "opts": [
+        "A. Insulina basal-bolo intensiva",
+        "B. Metformina monoterapia",
+        "C. Sulfonilurea más metformina",
+        "D. Inhibidor DPP-4"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Insulina basal-bolo intensiva"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 6,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 295,
+      "stem": "Un diabético con ERC incipiente necesita protección renal. ¿Cuál es el fármaco a elegir?",
+      "opts": [
+        "A. Dapagliflozina",
+        "B. Sitagliptina",
+        "C. Pioglitazona",
+        "D. Semaglutida"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Dapagliflozina"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 7,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 296,
+      "stem": "Una paciente de 55 años con artritis reumatoide tratada con prednisona 20 mg/día durante 2 años consulta por aumento de peso central (15 kg), facies lunar redondeada, estrías abdominales violáceas anchas (>1 cm), fragilidad cutánea con equimosis espontáneas, hipertensión de nueva aparición (160/95 mmHg) y osteoporosis detectada en densitometría ósea. Los exámenes muestran supresión de ACTH y cortisol matutino bajo tras intento de reducción de dosis. ¿Cuál es el diagnóstico principal?",
+      "opts": [
+        "A. Hipertiroidismo subclínico por exceso de levotiroxina",
+        "B. Enfermedad de Cushing iatrogénico por",
+        "C. Acromegalia por adenoma hipofisario",
+        "D. Feocromocitoma paroxístico"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Enfermedad de Cushing iatrogénico por"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 8,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 297,
+      "stem": "Una mujer de 32 años con Addison conocida llega a emergencias en shock (PA 70/40 mmHg), con náuseas, vómitos, hiponatremia (125 mEq/L), hiperkalemia (6.0 mEq/L) y cortisol bajo, tras omitir dosis de hidrocortisona durante una gastroenteritis. Se inicia resucitación. ¿Cuál es el tratamiento específico inicial?",
+      "opts": [
+        "A. Insulina IV para corrección de hiperkalemia",
+        "B. Hidrocortisona IV 100 mg bolus seguido de",
+        "C. Bicarbonato sodio para acidosis",
+        "D. Vasopresores como noradrenalina exclusiva"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Hidrocortisona IV 100 mg bolus seguido de"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 9,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla endocrina aguda y crónica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 298,
+      "stem": "Un paciente de 60 años en UCI por sepsis grave y neumonía, con ventilación mecánica, presenta T3 total baja (40 ng/dL, normal 80-200), T4 libre normal-baja (0.8 ng/dL), TSH normal (2.5 mUI/L) y rT3 elevada. No hay síntomas tiroideos previos ni bocio. ¿Cuál es la alteración tiroidea?",
+      "opts": [
+        "A. Hipotiroidismo central por inhibición hipofisaria en estrés",
+        "B. Hipertiroidismo subclínico inducido por fármacos como amiodarona",
+        "C. Deficiencia de yodo hospitalaria aguda",
+        "D. Síndrome eutiroideo enfermo"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Síndrome eutiroideo enfermo"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 10,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 299,
+      "stem": "Un diabético obeso con HbA1c 8% requiere tratamiento para bajar peso. ¿Cuál es el fármaco recomendado?",
+      "opts": [
+        "A. Sulfonilurea",
+        "B. Metformina",
+        "C. Insulina basal",
+        "D. Liraglutida"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Liraglutida"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 11,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 300,
+      "stem": "Un hombre de 38 años con episodios paroxísticos de hipertensión (220/120 mmHg), cefalea pulsátil, sudoración profusa y palpitaciones, tiene metanefrinas plasmáticas elevadas (x10 normal) y masa adrenal de 4 cm en TC con captación en MIBG. Se planea resección laparoscópica. ¿Cuál es la preparación farmacológica prequirúrgica esencial para prevenir crisis hipertensiva intraoperatoria?",
+      "opts": [
+        "A. Propranolol betabloqueador como monoterapia",
+        "B. Resección inmediata sin preparación",
+        "C. Fenoxibenzamina seguida de",
+        "D. Metoprolol selectivo beta1 exclusivo"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Fenoxibenzamina seguida de"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 12,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 301,
+      "stem": "Diabético de 45 años con agrandamiento de manos y pies. ¿qué hormona está involucrada?",
+      "opts": [
+        "A. Cortisol excesivo",
+        "B. TSH elevada",
+        "C. Hormona de crecimiento (GH) e IGF-1",
+        "D. Hormona de crecimiento (GH) y somatostatina elevada"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Hormona de crecimiento (GH) e IGF-1"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 13,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 302,
+      "stem": "Un hombre de 42 años con hipertensión refractaria, obesidad troncal, estrías violáceas y debilidad muscular proximal es diagnosticado con enfermedad de Cushing por adenoma hipofisario secretor de ACTH confirmado en RMN, con cortisol libre urinario elevado (x5 normal) y ACTH alta no suprimida con dexametasona baja dosis pero suprimida en alta dosis. Tras evaluación multidisciplinaria, se planea intervención. ¿Cuál es el tratamiento de elección curativo?",
+      "opts": [
+        "A. Ketoconazol oral como puente a cirugía",
+        "B. Resección transesfenoidal del adenoma",
+        "C. Radioterapia estereotáctica exclusiva",
+        "D. Bilateral adrenalectomía con reemplazo hormonal"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Resección transesfenoidal del adenoma"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 14,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 303,
+      "stem": "Un hombre de 55 años con alcoholismo crónico (consumo >200 g/día por 10 años) y malnutrición presenta confusión aguda, nistagmo horizontal, oftalmoplejía bilateral (parálisis del VI par craneal), ataxia de la marcha amplia y polineuropatía sensitiva distal en miembros inferiores. RMN muestra atrofia mamilar y lesiones periventriculares. No hay fiebre ni signos focales. ¿Cuál es la deficiencia neurológica?",
+      "opts": [
+        "A. Deficiencia de niacina (B3) con pelagra neurológica",
+        "B. Deficiencia de tiamina (B1) con",
+        "C. Deficiencia de piridoxina (B6) con neuropatía sensorial",
+        "D. Deficiencia de cobalamina (B12) con degeneración subaguda combinada"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Deficiencia de tiamina (B1) con"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 15,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Neurología",
+        "area": "Medicina",
+        "subarea": "Problemas del sistema nervioso",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 304,
+      "stem": "Un joven con xantomas tendinosos y LDL 250 mg/dL. ¿Cuál es el Diagnóstico?",
+      "opts": [
+        "A. Hipercolesterolemia familiar heterocigota",
+        "B. Hipertrigliceridemia familiar",
+        "C. Disbetalipoproteinemia",
+        "D. Hipercolesterolemia familiar homogigota"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hipercolesterolemia familiar heterocigota"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 16,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 305,
+      "stem": "Un paciente con hipercolesterolemia pregunta sobre las estatinas. ¿cuál es el mecanismo de acción?",
+      "opts": [
+        "A. Aumento de receptores LDL hepáticos",
+        "B. Inhibición de HMG-CoA reductasa",
+        "C. Bloqueo absorción intestinal de colesterol",
+        "D. Fibrilación de ácidos biliares"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Inhibición de HMG-CoA reductasa"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 17,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Ciencias Básicas",
+        "area": "Ciencias básicas",
+        "subarea": "Dinámicas",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 306,
+      "stem": "Un paciente con hipotiroidismo pregunta sobre la síntesis hormonal. ¿Cuál es el paso clave inhibido por tionamidas?",
+      "opts": [
+        "A. Captación de yodo por NIS",
+        "B. Deiodinasa en conversión T4 a T3",
+        "C. Peroxidasa tiroidea en la organificación de",
+        "D. Síntesis de tiroxina binding globulin"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Peroxidasa tiroidea en la organificación de"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 18,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Ciencias Básicas",
+        "area": "Ciencias básicas",
+        "subarea": "Dinámicas",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 307,
+      "stem": "Un hombre de 60 años diagnosticado con hipotiroidismo primario (TSH 30 mUI/L, T4 libre baja) presenta síntomas moderados como fatiga y constipación. No tiene cardiopatía conocida. Se inicia reemplazo hormonal con monitoreo. ¿Cuál es el tratamiento estándar de elección, dosis inicial y objetivo de ajuste?",
+      "opts": [
+        "A. Propiltiouracilo antitiróideo en dosis bajas",
+        "B. Levotiroxina oral 1.6 mcg/kg/día ajustando",
+        "C. Yodo radioactivo ablativo único",
+        "D. Cirugía tiroidea subtotal con levotiroxina postoperatoria"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Levotiroxina oral 1.6 mcg/kg/día ajustando"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 19,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 308,
+      "stem": "Un diabético en insulina presenta sudoración, taquicardia y confusión con glucosa 50 mg/dL. ¿cuál es el Diagnóstico?",
+      "opts": [
+        "A. Efecto Somogyi",
+        "B. Hiperinsulinismo endógeno",
+        "C. Cetoacidosis",
+        "D. Hipoglucemia reactiva"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Hipoglucemia reactiva"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 20,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 309,
+      "stem": "Un diabético de 45 años con riesgo cardiovascular calculado 15%. ¿cuál es el mejor tratamiento?",
+      "opts": [
+        "A. Estatinas de moderada intensidad",
+        "B. Estatinas de alta intensidad si RCV ≥20%",
+        "C. Fibratos primarios",
+        "D. Resinas secuestradoras"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Estatinas de alta intensidad si RCV ≥20%"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 21,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 310,
+      "stem": "Una mujer vegetariana estricta de 55 años sin suplementos presenta anemia macrocítica (Hb 8 g/dL, VCM 110 fL), parestesias distales simétricas en pies/manos, ataxia sensitiva con signo de Romberg positivo, demencia progresiva con memoria afectada y glositis atrófica. Laboratorios muestran B12 sérica baja (<100 pg/mL), homocisteína y metilmalonato elevados, anticuerpos anti-factor intrínseco negativos pero gastritis atrófica en endoscopía. ¿Cuál es la deficiencia vitamínica?",
+      "opts": [
+        "A. Deficiencia de folato (B9) con anemia megaloblástica sin neuropatía",
+        "B. Deficiencia de tiamina (B1) con polineuropatía alcohólica",
+        "C. Deficiencia de piridoxina (B6) con anemia sideroblástica",
+        "D. Deficiencia de cobalamina (B12)"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Deficiencia de cobalamina (B12)"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 22,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Hematología",
+        "area": "Medicina",
+        "subarea": "Problemas de la sangre y coagulación",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 311,
+      "stem": "Un hombre con Klinefelter (XXY) y testosterona baja. ¿cuál es el tratamiento?",
+      "opts": [
+        "A. Reemplazo con testosterona exógena",
+        "B. Gonadotrofinas",
+        "C. Clomifeno para estimulación",
+        "D. Cirugía testicular"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Reemplazo con testosterona exógena"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 23,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 312,
+      "stem": "Una mujer de 40 años con hipertiroidismo por Graves no tratado, tras cirugía abdominal electiva bajo estrés, desarrolla fiebre alta (40°C), taquicardia sinusal (160 lpm), agitación extrema, confusión, diarrea profusa y sudoración intensa, con TSH suprimida y T4 libre muy elevada. ¿Cuál es el factor precipitante más probable en este cuadro hipermetabólico agudo?",
+      "opts": [
+        "A. Infección viral respiratoria concurrente",
+        "B. Sobredosis accidental de levotiroxina",
+        "C. Deficiencia severa de yodo dietético",
+        "D. Estrés quirúrgico en hipertiroidismo"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Estrés quirúrgico en hipertiroidismo"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 24,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla endocrina aguda y crónica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 313,
+      "stem": "Una mujer de 35 años, con antecedentes de tuberculosis pulmonar tratada hace 10 años, consulta por fatiga progresiva durante los últimos 6 meses, acompañada de pérdida de peso de 8 kg, náuseas intermitentes, hipotensión ortostática (PA 90/60 mmHg en bipedestación) y hiperpigmentación cutánea notable en pliegues palmares, mucosas orales y áreas expuestas al sol. Los exámenes de laboratorio revelan sodio sérico de 128 mEq/L, potasio de 5.8 mEq/L, cortisol matutino bajo (2 mcg/dL) y ACTH elevada (250 pg/mL). La prueba de estimulación con ACTH sintética muestra ausencia de respuesta en cortisol. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Insuficiencia suprarrenal hipofisiaria",
+        "B. Síndrome de Cushing endógeno",
+        "C. Enfermedad de Addison",
+        "D. Hipopituitarismo secundario con deficiencia de ACTH"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Enfermedad de Addison"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 25,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 314,
+      "stem": "Adolescente de 13 años con poliuria, polidipsia y pérdida de peso presenta acidosis metabólica. ¿Cuál es el diagnóstico probable?",
+      "opts": [
+        "A. Diabetes tipo 1 autoinmune",
+        "B. Diabetes tipo 2",
+        "C. Diabetes MODY",
+        "D. Diabetes gestacional"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Diabetes tipo 1 autoinmune"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 26,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 315,
+      "stem": "Un hipertiroideo con hipertermia, fibrilación auricular con respuesta ventricular alta y diarrea ¿cuál es el tratamiento secuencial?",
+      "opts": [
+        "A. Amiodarona sola",
+        "B. Hidrocortisona y Levotiroxina IV",
+        "C. Propiltiouracilo, yodo, betabloqueadores",
+        "D. Cirugía inmediata"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Propiltiouracilo, yodo, betabloqueadores"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 27,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla endocrina aguda y crónica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 316,
+      "stem": "Un paciente con diabetes tipo 2 presenta hiperglucagonemia. ¿Cuál es el defecto patogénico?",
+      "opts": [
+        "A. Hipersecreción de glucagón por células",
+        "B. Déficit de insulina exclusiva",
+        "C. Aumento de reabsorción renal de glucosa",
+        "D. Inflamación crónica"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hipersecreción de glucagón por células"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 28,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 317,
+      "stem": "Una mujer de 65 años con hipotiroidismo no tratado ingresa con hipotermia (34°C), bradicardia (40 lpm), hipotensión (80/50 mmHg), edema generalizado, letargo profundo progresando a coma (Glasgow 8), mixedema facial y pleural, TSH >100 mUI/L, T4 libre indetectable. Se sospecha precipitante infeccioso (neumonía). Tras estabilización ABC y calentamiento pasivo, ¿cuál es el tratamiento específico inicial para revertir el coma?",
+      "opts": [
+        "A. Bicarbonato IV para corrección de acidosis metabólica",
+        "B. Intubación inmediata con ventilación mecánica exclusiva",
+        "C. Levotiroxina IV (200-400 mcg bolus) más",
+        "D. Calentamiento pasivo solo sin hormonas"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Levotiroxina IV (200-400 mcg bolus) más"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 29,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla endocrina aguda y crónica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 318,
+      "stem": "Una mujer de 45 años con sobrepeso y glicemia en ayunas de 110 mg/dL. ¿Cuál es el siguiente paso diagnóstico?",
+      "opts": [
+        "A. Repetir glicemia en ayunas",
+        "B. HbA1c inmediata",
+        "C. Test de tolerancia oral a glucosa",
+        "D. Monitoreo continuo de glucosa"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "HbA1c inmediata"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 30,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 319,
+      "stem": "Un hombre de 60 años con dieta exclusiva de alimentos procesados sin frutas/verduras por meses presenta encías hipertróficas sangrantes, petequias perisfoliculares en extremidades, equimosis espontáneas, artralgias por hemartrosis, anemia ferropénica y fatiga extrema. Examen muestra cabello en sacacorchos y pobre cicatrización. ¿Cuál es la deficiencia vitamínica?",
+      "opts": [
+        "A. Deficiencia de tiamina (B1) con beriberi húmedo",
+        "B. Deficiencia de vitamina C con escorbuto",
+        "C. Deficiencia de niacina (B3) con pelagra cutánea",
+        "D. Deficiencia de piridoxina (B6) con dermatitis seborreica"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Deficiencia de vitamina C con escorbuto"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 31,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 320,
+      "stem": "Un hipotiroideo pregunta sobre levotiroxina. ¿cuál es el mecanismo de acción?",
+      "opts": [
+        "A. Reemplazo de T4 convertida",
+        "B. Estimulación directa de TSH",
+        "C. Inhibición de peroxidasa tiroidea",
+        "D. Actividad directa como T3"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Reemplazo de T4 convertida"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 32,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Ciencias Básicas",
+        "area": "Ciencias básicas",
+        "subarea": "Dinámicas",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 321,
+      "stem": "Una mujer de 50 años consulta por fatiga extrema, intolerancia al frío, constipación crónica, ganancia de peso de 10 kg en 6 meses pese a dieta, piel seca, cabello quebradizo, bradipsiquia y mixedema periorbitario. Examen físico revela bocio difuso no doloroso, bradicardia (55 lpm) y reflejos retardados. Laboratorios muestran TSH 45 mUI/L (normal 0.4-4.0), T4 libre 0.5 ng/dL (normal 0.8- 1.8) y anticuerpos anti-TPO positivos (título alto). ¿Cuál es el diagnóstico etiológico más probable?",
+      "opts": [
+        "A. Hipotiroidismo primario por tiroiditis de",
+        "B. Eutiroidismo enfermo en paciente crítica",
+        "C. Hipotiroidismo central por adenoma hipofisario",
+        "D. Hipertiroidismo subclínico con TSH suprimida"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hipotiroidismo primario por tiroiditis de"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 33,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 322,
+      "stem": "Un paciente de 28 años con diagnóstico reciente de enfermedad de Addison primaria, en tratamiento irregular con hidrocortisona, desarrolla fiebre alta (39°C), vómitos profusos, dolor abdominal difuso, hipotensión severa (80/50 mmHg) resistente a fluidos, taquicardia (120 lpm), confusión mental y deshidratación evidente tras una infección gastrointestinal aguda. Los laboratorios muestran sodio 122 mEq/L, potasio 6.2 mEq/L, glucosa 50 mg/dL y cortisol <1 mcg/dL. ¿Cuál es el diagnóstico de esta presentación aguda?",
+      "opts": [
+        "A. Shock séptico por infección bacteriana",
+        "B. Hipoglucemia severa aislada",
+        "C. Crisis adrenal precipitada por estrés",
+        "D. Tormenta tiroidea en hipotiroidismo concurrente"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Crisis adrenal precipitada por estrés"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 34,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla endocrina aguda y crónica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 323,
+      "stem": "Una mujer con galactorrea y amenorrea presenta prolactina elevada. ¿cuál es el diagnóstico probable?",
+      "opts": [
+        "A. Prolactinoma hipofisario",
+        "B. Hipopitituarismo hipofisiario",
+        "C. Hipogonadismo hipergonadotrófico",
+        "D. Embarazo oculto"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Prolactinoma hipofisario"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 35,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 324,
+      "stem": "Una paciente con fatiga crónica y baja de peso ademas de hipotensión e hipoglucemia. ¿Cuál es la capa responsable de la producción de esta hormona?",
+      "opts": [
+        "A. Zona fasciculada",
+        "B. Zona glomerular",
+        "C. Zona reticular",
+        "D. Médula adrenal"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Zona fasciculada"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 36,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Ciencias Básicas",
+        "area": "Ciencias básicas",
+        "subarea": "Morfológicas",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 325,
+      "stem": "Un joven con poliuria, vómitos y aliento cetónico presenta pH 7.1 y glucosa 400 mg/dL. ¿Diagnóstico?",
+      "opts": [
+        "A. Estado hiperosmolar",
+        "B. Cetoacidosis diabética",
+        "C. Hipoglucemia",
+        "D. Acidosis láctica"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Cetoacidosis diabética"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 37,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla endocrina aguda y crónica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 326,
+      "stem": "Un paciente obeso con HTA, hipertrigliceridemia y baja HDL. ¿cuál es el probable diagnóstico?",
+      "opts": [
+        "A. Obesidad mórbida sola",
+        "B. Diabetes tipo 2 aislada",
+        "C. Hipercolesterolemia familiar",
+        "D. Síndrome metabólico"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Síndrome metabólico"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 38,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 327,
+      "stem": "Un diabético de 50 años sin ECV. ¿cuál es la indicación de estatinas?",
+      "opts": [
+        "A. No indicada en diabéticos",
+        "B. Solo si LDL >190 mg/dL",
+        "C. Prevención secundaria post-infarto",
+        "D. Prevención primaria en alto riesgo"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Prevención primaria en alto riesgo"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 39,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 328,
+      "stem": "Un niño de 2 años en zona de pobreza con dieta deficiente en lácteos y vegetales presenta xeroftalmia bilateral (sequedad corneal con úlceras de Bitot), ceguera nocturna, queratinización conjuntival y mayor susceptibilidad a infecciones respiratorias recurrentes. Examen oftalmológico muestra opacidades corneales y fondo de ojo normal. ¿Cuál es la deficiencia vitamínica?",
+      "opts": [
+        "A. Deficiencia de vitamina A con xeroftalmia y",
+        "B. Deficiencia de vitamina D con raquitismo ocular",
+        "C. Deficiencia de vitamina E con ataxia retiniana",
+        "D. Deficiencia de vitamina K con hemorragias retinianas"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Deficiencia de vitamina A con xeroftalmia y"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 40,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Pediatría y Neonatología",
+        "area": "Pediatría",
+        "subarea": "Problemas de salud del niño y del adolescente",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 329,
+      "stem": "Un hombre de 50 años con tormenta tiroidea confirmada (fiebre 39.5°C, taquicardia 150 lpm, delirio, T4 libre x10 normal) requiere manejo urgente en UCI tras estabilización hemodinámica con fluidos y enfriamiento. ¿Cuál es la secuencia farmacológica específica inicial recomendada?",
+      "opts": [
+        "A. Amiodarona IV seguida de bicarbonato y cirugía urgente",
+        "B. Levotiroxina IV más yodo para supresión",
+        "C. Propiltiouracilo seguido de yodo (Lugol)",
+        "D. Cirugía tiroidea inmediata sin preparación farmacológica"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Propiltiouracilo seguido de yodo (Lugol)"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 41,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla endocrina aguda y crónica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 330,
+      "stem": "Un paciente post-infarto con LDL 120 mg/dL. ¿Cuál es la indicación?",
+      "opts": [
+        "A. Atorvastatina 20 mg",
+        "B. Prevención primaria exclusiva",
+        "C. Ezetimiba sola",
+        "D. Rosuvastatina 40 mg"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Rosuvastatina 40 mg"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 42,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 331,
+      "stem": "Un paciente con IMC 42 y comorbilidades no responde a dieta y fentermina. ¿cuál es el tratamiento indicado?",
+      "opts": [
+        "A. Cirugía bariátrica",
+        "B. Orlistat oral",
+        "C. Liraglutida exclusiva",
+        "D. Ejercicio intensivo solo"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Cirugía bariátrica"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 43,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 332,
+      "stem": "Una mujer de 55 años asintomática presenta nódulo tiroideo solitario de 2 cm detectado incidentalmente en ecografía cervical, con características sospechosas: sólido hipoecoico, márgenes irregulares, microcalcificaciones y vascularización intranodular aumentada (TIRADS 5). TSH normal, sin historia familiar de cáncer tiroideo ni exposición a radiación. La gammagrafía muestra nódulo frío. ¿Cuál es el siguiente paso diagnóstico?",
+      "opts": [
+        "A. Vigilar con ecografía seriada cada 6 meses",
+        "B. Supresión con levotiroxina y reevaluar en 3 meses",
+        "C. Biopsia por aspiración con aguja fina",
+        "D. Resección quirúrgica total sin biopsia previa"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Biopsia por aspiración con aguja fina"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 44,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 333,
+      "stem": "Un hombre de 40 años con nódulo tiroideo palpable de 3 cm, indoloro y móvil, presenta en ecografía masa sólida hipoecoica con microcalcificaciones y linfadenopatías cervicales ipsilaterales sospechosas. BAAF revela arquitectura papilar con núcleos en vidrio esmerilado y surcos nucleares. TSH normal, calcitonina baja. ¿Cuál es el subtipo histológico de cáncer tiroideo más probable?",
+      "opts": [
+        "A. Cáncer papilar diferenciado",
+        "B. Cáncer folicular encapsulado mínimamente invasivo",
+        "C. Cáncer medular familiar asociado a MEN2",
+        "D. Cáncer anaplásico indiferenciado"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Cáncer papilar diferenciado"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 45,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 334,
+      "stem": "Un diabético tipo 2 con HbA1c 8.9% con metformina y riesgo cardiovascular alto. ¿cuál es el siguiente paso?",
+      "opts": [
+        "A. Agregar iSGLT2 o GLP-1 RA",
+        "B. Cambiar a insulina basal",
+        "C. Aumentar dosis metformina",
+        "D. Combinar con sulfonilurea"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Agregar iSGLT2 o GLP-1 RA"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 46,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 335,
+      "stem": "Un diabético con parestesias distales simétricas. ¿Cuál es el mecanismo?",
+      "opts": [
+        "A. Daño macrovascular por hiperglucemia persitente",
+        "B. Déficit vitamínico B12",
+        "C. Compresión nerviosa",
+        "D. Daño microvascular por hiperglucemia"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Daño microvascular por hiperglucemia"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 47,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 336,
+      "stem": "Un anciano diabético con glucosa 800 mg/dL y osmolaridad 320 mOsm/L, natremia de 134 mMol/L, sin cetonas. ¿Cuál es el Manejo?",
+      "opts": [
+        "A. Hidratación agresiva con salino hipotónico",
+        "B. Insulina IV bolus alta dosis",
+        "C. Bicarbonato y potasio",
+        "D. Hidratación agresiva con solucion fisiológica"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hidratación agresiva con salino hipotónico"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 48,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla endocrina aguda y crónica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 337,
+      "stem": "Una mujer de 40 años con dieta basada en maíz no nixtamalizado por meses en zona rural presenta dermatitis fotosensible simétrica en cuello (collar de Casal) y dorsos de manos, diarrea acuosa crónica con malabsorción, demencia progresiva con alucinaciones y confusión, además de glositis y anemia. Laboratorios muestran albúmina baja y VSG elevada. ¿Cuál es la deficiencia vitamínica?",
+      "opts": [
+        "A. Deficiencia de riboflavina (B2) con ariboflavinosis",
+        "B. Deficiencia de niacina (B3) con pelagra",
+        "C. Deficiencia de ácido ascórbico (C) con escorbuto",
+        "D. Deficiencia de folato (B9) con anemia megaloblástica"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Deficiencia de niacina (B3) con pelagra"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 49,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 338,
+      "stem": "Una mujer de 70 años presenta masa tiroidea rápidamente creciente (de 2 a 8 cm en 2 meses), dura e fija, con disfagia, disfonía por parálisis de cuerda vocal, estridor y linfadenopatías cervicales bilaterales. Biopsia muestra células pleomórficas indiferenciadas con mitosis abundantes y necrosis. Historia de bocio multinodular previo. ¿Cuál es el diagnóstico más probable?",
+      "opts": [
+        "A. Cáncer papilar variante folicular encapsulada",
+        "B. Cáncer medular esporádico con calcitonina elevada",
+        "C. Cáncer folicular ampliamente invasivo con metástasis óseas",
+        "D. Cáncer anaplásico indiferenciado"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Cáncer anaplásico indiferenciado"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 50,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 339,
+      "stem": "Un paciente con LDL muy elevado y aterosclerosis. ¿Tratamiento para reducir progresión?",
+      "opts": [
+        "A. Atorvastatina de alta intensidad",
+        "B. Gemfibrozilo solo",
+        "C. Ezetimiba monoterapia",
+        "D. Niacina exclusiva"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Atorvastatina de alta intensidad"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 51,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 340,
+      "stem": "Un paciente asintomático con glicemia aleatoria de 210 mg/dL. ¿Cuál es el criterio diagnóstico principal?",
+      "opts": [
+        "A. HbA1c ≥6.5% en dos ocasiones",
+        "B. Glicemia en ayunas ≥126 mg/dL",
+        "C. Test de tolerancia oral a glucosa ≥200 mg/dL",
+        "D. Sintomatología clásica más glicemia"
+      ],
+      "ans": {
+        "letra": "D",
+        "texto": "Sintomatología clásica más glicemia"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 52,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 341,
+      "stem": "En un diabético con hiperglucemia persistente, ¿cuál es el componente del octeto ominoso relacionado a hígado?",
+      "opts": [
+        "A. Resistencia muscular a insulina",
+        "B. Déficit de incretinas",
+        "C. Gluconeogénesis hepática aumentada",
+        "D. Lipólisis adiposa"
+      ],
+      "ans": {
+        "letra": "C",
+        "texto": "Gluconeogénesis hepática aumentada"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 53,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 342,
+      "stem": "Un hombre de 40 años diagnosticado con enfermedad de Addison primaria presenta síntomas de fatiga crónica, hipotensión postural y antojos de sal. Sus niveles de cortisol son bajos y aldosterona deficiente, con ACTH elevada. Se inicia tratamiento de reemplazo hormonal. ¿Cuál es el manejo farmacológico inicial recomendado?",
+      "opts": [
+        "A. Hidrocortisona oral diaria más",
+        "B. Prednisona sola en dosis altas",
+        "C. Desmopresina nasal para control de volumen",
+        "D. Testosterona intramuscular exclusiva"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hidrocortisona oral diaria más"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 54,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 343,
+      "stem": "En CAD con K+ 4.0 mEq/L, ¿cuál es el manejo inicial?",
+      "opts": [
+        "A. Hidratación con salino y luego insulina IV",
+        "B. Bicarbonato inmediato",
+        "C. Potasio suplementario con insulina",
+        "D. Glucagón IV"
+      ],
+      "ans": {
+        "letra": "A",
+        "texto": "Hidratación con salino y luego insulina IV"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 55,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Emergencias",
+        "area": "Emergencias y críticos adultos",
+        "subarea": "Falla endocrina aguda y crónica",
+        "tema_fuente": "ia_revisada"
+      }
+    },
+    {
+      "n": 344,
+      "stem": "Un hombre de 38 años con tiroiditis subaguda confirmada, dolor intenso tiroideo y síntomas hipertiroideos leves (taquicardia, sudoración), VSG 60 mm/h y T4 elevada. No responde a AINEs iniciales. ¿Cuál es el tratamiento escalonado para control sintomático e inflamatorio?",
+      "opts": [
+        "A. Tionamidas antitiróideas como metimazol",
+        "B. Prednisona oral en dosis descendente (40-",
+        "C. Yodo radioactivo ablativo",
+        "D. Levotiroxina de reemplazo inmediata"
+      ],
+      "ans": {
+        "letra": "B",
+        "texto": "Prednisona oral en dosis descendente (40-"
+      },
+      "meta": {
+        "especialidad_fuente": "Endocrinología",
+        "n_fuente": 56,
+        "origen": "qxmedic",
+        "status": "clave_academia",
+        "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "tema": "Endocrinología",
+        "area": "Medicina",
+        "subarea": "Problemas hormonales y metabólicos",
+        "tema_fuente": "ia_revisada"
+      }
+    }
   ]
 };
