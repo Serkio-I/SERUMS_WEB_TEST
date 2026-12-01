@@ -724,6 +724,29 @@
     html[data-theme="dark"] .area-btn.active, html[data-theme="dark"] .mode-btn.active, html[data-theme="dark"] .trato-switch button.active { background: var(--surface); color: var(--primary); }
     html[data-theme="dark"] .toast { background: #2e2a40; }
     html[data-theme="dark"] .ia-btn { color: #fff; }
+    /* T-38: selector de temas agrupado */
+    .tp-top { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .tp-summary { margin: 0; font-size: .82rem; color: var(--ink-2); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tp-summary b { color: var(--primary); }
+    .tp-clear { border: 0; background: var(--surface-2); color: var(--ink-2); border-radius: var(--r-pill); padding: 3px 10px; font-size: .74rem; font-weight: 700; cursor: pointer; }
+    .tp-search { width: 100%; min-height: 42px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: var(--r-pill); background: var(--surface); font-size: .9rem; }
+    .tp-allbtn { align-self: flex-start; }
+    .tp-list { display: flex; flex-direction: column; gap: 12px; }
+    .tp-block { border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px; background: var(--surface-2); }
+    .tp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: .84rem; color: var(--ink); }
+    .tp-head small { color: var(--ink-2); font-weight: 700; margin-left: 2px; }
+    .tp-all { flex: 0 0 auto; border: 0; background: none; color: var(--primary); font-weight: 800; font-size: .76rem; cursor: pointer; padding: 2px 4px; white-space: nowrap; }
+    .tp-head > span { min-width: 0; }
+    .tp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .topic-tile { --sc: #64748b; position: relative; display: flex; align-items: center; gap: 7px; min-height: 46px; padding: 7px 26px 7px 8px; border: 1.5px solid var(--line); border-radius: var(--r-sm); background: var(--surface); text-align: left; cursor: pointer; color: var(--ink); transition: border-color .2s, background .2s, transform .12s var(--ease-out); }
+    .topic-tile:active { transform: scale(.97); }
+    .topic-tile .tt-name { flex: 1; min-width: 0; font-size: .76rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+    .topic-tile .spec-ic { flex: 0 0 auto; }
+    .topic-tile .tt-n { position: absolute; right: 7px; top: 6px; font-size: .62rem; font-weight: 800; color: var(--ink-2); }
+    .topic-tile.selected { border-color: var(--sc); background: color-mix(in srgb, var(--sc) 12%, var(--surface)); }
+    .topic-tile.selected .tt-name { color: color-mix(in srgb, var(--sc) 75%, var(--ink)); }
+    .topic-tile .tt-check { position: absolute; right: 6px; bottom: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--sc); color: #fff; font-size: .62rem; font-weight: 900; display: grid; place-items: center; animation: fxPop .35s var(--ease-spring); }
+    html[data-theme="dark"] .topic-tile.selected .tt-name { color: color-mix(in srgb, var(--sc) 45%, white); }
     /* T-37: Estudia con música */
     .flash-music:empty { display: none; }
     .flash-music { margin: 14px 0 4px; padding: 14px; border-radius: var(--r-lg); color: #fff; background: radial-gradient(circle at 95% 0%, #1ed76055 0 30%, transparent 31%), linear-gradient(135deg, #191414, #2a1f4a); box-shadow: var(--sh-2); }
@@ -1031,8 +1054,12 @@
         </div>
         <div class="flash-field">
           <div class="flash-label">Temas <span class="flash-hint-inline">· puedes elegir varios</span></div>
-          <div id="flashTopicList" class="flash-exam-list"></div>
-          <button type="button" id="flashTopicAll" class="chip">Todos los temas</button>
+          <div class="tp-top">
+            <p class="tp-summary" id="flashTopicSummary"></p>
+            <input type="search" id="flashTopicSearch" class="tp-search" placeholder="🔍 Buscar tema: cardio, pediatría…" autocomplete="off">
+            <button type="button" id="flashTopicAll" class="chip tp-allbtn">🌐 Todos los temas</button>
+          </div>
+          <div id="flashTopicList" class="tp-list"></div>
           <p class="flash-pool" id="flashPoolInfo"></p>
           <div class="flash-music" id="flashMusic"></div>
         </div>
@@ -2517,33 +2544,76 @@
       groupKeys.forEach(function (e) {
         (groups[e] || []).forEach(function (g) { temas[g.tema] = (temas[g.tema] || 0) + g.keys.length; });
       });
-      // Selección múltiple de temas (antes solo uno): flash.topics; flash.topic queda solo si hay exactamente uno
+      // Selección múltiple de temas: flash.topics; flash.topic queda solo si hay exactamente uno.
+      // T-38: selector agrupado (4 bloques), buscador y tarjetas con el color de cada especialidad.
       const sel = flashSelectedTopics();
-      Object.keys(temas).sort(function (a, b) { return a.localeCompare(b, "es"); }).forEach(function (t) {
-        const b = document.createElement("button");
-        b.type = "button";
-        const active = sel.indexOf(t) !== -1;
-        b.className = "chip" + (active ? " selected" : "");
-        b.setAttribute("aria-pressed", active ? "true" : "false");
-        b.innerHTML = specArt(t, "sm") + "<span>" + escapeHtml(t) + " <small>" + temas[t] + "</small></span>" + (active ? '<span class="chip-check" aria-hidden="true">✓</span>' : "");
-        b.classList.add("topic-chip");
-        b.dataset.topic = t;
-        b.addEventListener("click", function () {
-          const cur = flashSelectedTopics().slice();
-          const i = cur.indexOf(t);
-          if (i >= 0) cur.splice(i, 1); else cur.push(t);
-          flash.topics = cur;
-          flash.topic = cur.length === 1 ? cur[0] : null;
-          flashRenderTopics();
-          flashRenderConfig();
-        });
-        list.appendChild(b);
+      const q = plainText((document.getElementById("flashTopicSearch") || {}).value || "").trim();
+      const used = {};
+      let html = "";
+      TOPIC_BLOCKS.forEach(function (B) {
+        const ts = B.temas.filter(function (t) { return temas[t]; });
+        used[B.id] = 1; ts.forEach(function (t) { used["t:" + t] = 1; });
+        html += topicBlockHTML(B, ts, temas, sel, q);
       });
+      const others = Object.keys(temas).filter(function (t) { return !used["t:" + t]; }).sort(function (a, b) { return a.localeCompare(b, "es"); });
+      if (others.length) html += topicBlockHTML({ id: "otros", name: "Otros temas", icon: "✨" }, others, temas, sel, q);
+      list.innerHTML = html || '<p class="muted">No hay temas con ese nombre.</p>';
+      const totalSel = sel.reduce(function (s, t) { return s + (temas[t] || 0); }, 0);
+      const sum = document.getElementById("flashTopicSummary");
+      if (sum) sum.innerHTML = sel.length
+        ? "<b>" + sel.length + (sel.length === 1 ? " tema" : " temas") + "</b> · " + totalSel + ' preguntas <button type="button" class="tp-clear" id="flashTopicClear">Limpiar ✕</button>'
+        : "Todos los temas · toca para elegir uno o varios";
       const all = document.getElementById("flashTopicAll");
       if (all) {
         all.classList.toggle("selected", sel.length === 0);
         all.onclick = function () { flash.topic = null; flash.topics = []; flashRenderTopics(); flashRenderConfig(); };
       }
+    }
+    const TOPIC_BLOCKS = [
+      { id: "grandes", name: "Grandes áreas", icon: "⭐", temas: ["Pediatría y Neonatología", "Ginecología", "Cirugía", "Emergencias", "Medicina Interna"] },
+      { id: "clinicas", name: "Especialidades clínicas", icon: "🩺", temas: ["Infectología", "Cardiología", "Neumología", "Gastroenterología", "Neurología", "Endocrinología", "Nefrología", "Hematología", "Reumatología", "Salud Mental", "Dermatología", "Inmunología", "Oncología"] },
+      { id: "quirurgicas", name: "Especialidades quirúrgicas", icon: "🔪", temas: ["Traumatología", "Urología", "Oftalmología", "Otorrinolaringología"] },
+      { id: "publica", name: "Salud pública y transversales", icon: "🌎", temas: ["Salud Pública", "Epidemiología", "Bioestadística", "Gestión", "Ética y Legal", "Investigación", "Ciencias Básicas"] }
+    ];
+    function topicBlockHTML(B, ts, temas, sel, q) {
+      const vis = q ? ts.filter(function (t) { return plainText(t).indexOf(q) !== -1; }) : ts;
+      if (!vis.length) return "";
+      const allOn = ts.length && ts.every(function (t) { return sel.indexOf(t) !== -1; });
+      const n = ts.reduce(function (s, t) { return s + temas[t]; }, 0);
+      return '<section class="tp-block"><div class="tp-head"><span>' + B.icon + " <b>" + escapeHtml(B.name) + "</b> <small>" + n + "</small></span>" +
+        (ts.length > 1 ? '<button type="button" class="tp-all" data-block="' + B.id + '" data-temas="' + escapeHtml(ts.join("|")) + '">' + (allOn ? "Quitar todos" : "Elegir todos") + "</button>" : "") + "</div>" +
+        '<div class="tp-grid">' + vis.map(function (t) {
+          const on = sel.indexOf(t) !== -1;
+          return '<button type="button" class="topic-tile' + (on ? " selected" : "") + '" data-topic="' + escapeHtml(t) + '" aria-pressed="' + on + '" style="--sc:' + (SPEC_ART[t] || SPEC_ART.General).c + '">' +
+            specArt(t, "sm") + '<span class="tt-name">' + escapeHtml(t) + '</span><span class="tt-n">' + temas[t] + "</span>" + (on ? '<span class="tt-check">✓</span>' : "") + "</button>";
+        }).join("") + "</div></section>";
+    }
+    function setFlashTopics(cur) {
+      flash.topics = cur;
+      flash.topic = cur.length === 1 ? cur[0] : null;
+      flashRenderTopics();
+      flashRenderConfig();
+    }
+    function bindTopicPicker() {
+      const list = document.getElementById("flashTopicList");
+      if (list) list.addEventListener("click", function (ev) {
+        const tile = ev.target.closest(".topic-tile");
+        if (tile) {
+          const t = tile.dataset.topic, cur = flashSelectedTopics().slice(), i = cur.indexOf(t);
+          if (i >= 0) cur.splice(i, 1); else cur.push(t);
+          setFlashTopics(cur); return;
+        }
+        const ab = ev.target.closest(".tp-all");
+        if (ab) {
+          const ts = ab.dataset.temas.split("|"), cur = flashSelectedTopics().slice();
+          const allOn = ts.every(function (t) { return cur.indexOf(t) !== -1; });
+          setFlashTopics(allOn ? cur.filter(function (t) { return ts.indexOf(t) === -1; }) : cur.concat(ts.filter(function (t) { return cur.indexOf(t) === -1; })));
+        }
+      });
+      const sum = document.getElementById("flashTopicSummary");
+      if (sum) sum.addEventListener("click", function (ev) { if (ev.target.closest("#flashTopicClear")) setFlashTopics([]); });
+      const s = document.getElementById("flashTopicSearch");
+      if (s) s.addEventListener("input", flashRenderTopics);
     }
     function flashSelectedTopics() {
       if (flash.topics && flash.topics.length) return flash.topics;
@@ -6009,6 +6079,7 @@
 
     function initApp() {
       applyAppearance();
+      bindTopicPicker();
       bindMusic();
       bindNotebook();
       bindTts();

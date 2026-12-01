@@ -286,6 +286,10 @@
 ### T-37 · Estudia con música — **✅ HECHO 2026-12-01**
 - [x] En la configuración del Flash: duración de la ronda (N × 72 s) ≈ canciones de 3.5 min y nivel: 🎵 Sencillo · 💿 EP · 📀 Álbum · 🎤 Concierto · 🎪 Festival; motiva a subir al siguiente. ▶️ abre Spotify (búsqueda) o la playlist propia guardada por nivel (`serums_profile.playlists`, solo enlaces open.spotify.com). La app no reproduce ni se conecta. `e2e_musica.js` 12/12; total 214/214.
 
+### T-38 · Selector de temas del Flash rediseñado — **✅ HECHO 2026-12-01**
+- [x] En vez de una nube de 29 pastillas: buscador sin tildes, 4 bloques (Grandes áreas · Especialidades clínicas · Especialidades quirúrgicas · Salud pública y transversales) con "Elegir/Quitar todos", tarjetas en 2 columnas con el color de cada especialidad y ✓, resumen "N temas · M preguntas · Limpiar ✕". Sin desbordes a 360 px; modo oscuro. `e2e_temas.js` 8/8.
+- [x] Revisión general: 1 script / 1 style, 0 funciones duplicadas, 0 llamadas de red, 3389 preguntas sin duplicados y todas con tema; 222/222 pruebas.
+
 ### T-22 · 25 preguntas generadas de anemia (NTS 213) — **✅ HECHO 2026-12-01**
 - [x] `tools/_gen_anemia.json` → examen `GEN-ANEMIA` ("Práctica · Anemia NTS 213 · no oficiales"), cifras verificadas contra `normas/RM-251-2024-anemia.txt`. Banco: **3045**.
 - [x] 2024-II · Medicina II: revisado con `parse_examprazol.py` → sus 100 preguntas son las mismas de Medicina I con opciones reordenadas. **No se importa** (SERUMS oficial 2024+ queda completo en 500).
