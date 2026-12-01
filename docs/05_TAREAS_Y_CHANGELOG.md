@@ -265,6 +265,12 @@
 - [x] Fix: cambiar de sección no actualizaba la tira de Pacha. `e2e_sesion.js` 14/14; total 168/168.
 - Dato: en ENAM, Obstetricia (≈22.6/examen), Niño y adolescente (≈21.7), Recién nacido, Cirugía general, Infecciosos, Ginecología, Digestivo y Promoción salen en los 14. En SERUMS, Gestión (≈22.6), Salud Pública, Epidemiología y Ética salen en los 5.
 
+### T-32 · Modo escucha (voz del dispositivo, sin IA ni internet) — **✅ HECHO 2026-12-01**
+- [x] `speechSynthesis` del navegador con **solo voces locales** (`localService = true`); si no hay voz en español instalada, avisa cómo activarla y NO usa voces en la nube. Sin reconocimiento de voz (enviaría audio a servidores).
+- [x] Banco: 🔊 en cada pregunta (lee enunciado y opciones; si ya respondió, dice la correcta). Flash: 🎧 Escuchar = lee cada pregunta sola, dice "Correcto/Incorrecto" y el resultado final (en el simulacro oficial no revela).
+- [x] Apariencia: velocidad (Lenta→Muy rápida, `serums_profile.ttsRate`), voz usada y 🔊 Probar voz. Se calla al cambiar de vista o salir.
+- [x] `e2e_voz.js` 11/11 con voz simulada; total 179/179.
+
 ### T-22 · 25 preguntas generadas de anemia (NTS 213) — **✅ HECHO 2026-12-01**
 - [x] `tools/_gen_anemia.json` → examen `GEN-ANEMIA` ("Práctica · Anemia NTS 213 · no oficiales"), cifras verificadas contra `normas/RM-251-2024-anemia.txt`. Banco: **3045**.
 - [x] 2024-II · Medicina II: revisado con `parse_examprazol.py` → sus 100 preguntas son las mismas de Medicina I con opciones reordenadas. **No se importa** (SERUMS oficial 2024+ queda completo en 500).

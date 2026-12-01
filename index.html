@@ -724,6 +724,10 @@
     html[data-theme="dark"] .area-btn.active, html[data-theme="dark"] .mode-btn.active, html[data-theme="dark"] .trato-switch button.active { background: var(--surface); color: var(--primary); }
     html[data-theme="dark"] .toast { background: #2e2a40; }
     html[data-theme="dark"] .ia-btn { color: #fff; }
+    /* T-32: Modo escucha */
+    .flash-listen { margin: 0 6px 0 auto; padding: 4px 10px; }
+    .flash-listen.on { background: var(--teal-soft); border-color: #bfe3d8; color: var(--teal); }
+    .q-listen { padding: 5px 9px; }
     /* T-31: Mi sesión de hoy + Lo que más toman */
     .session-cta { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; margin-top: 10px; padding: 13px 44px 13px 16px; border: 0; border-radius: var(--r-md); background: linear-gradient(120deg, #2d2a3e, #5b46d6); color: #fff; text-align: left; cursor: pointer; box-shadow: 0 10px 24px -10px rgba(91,70,214,.7); transition: transform .12s var(--ease-out); }
     .session-cta:active { transform: scale(.98); }
@@ -947,6 +951,7 @@
       <div id="flashPhaseExam" class="flash-phase" hidden>
         <div class="flash-topbar">
           <span id="flashCounter">Pregunta 1 / 20</span>
+          <button type="button" class="q-tool flash-listen" id="flashListen" aria-pressed="false" title="Leer cada pregunta en voz alta (voz del celular, sin internet)">🎧 Escuchar</button>
           <span id="flashTimer" class="flash-timer">24:00</span>
         </div>
         <div class="flash-progress"><div id="flashProgressBar" class="flash-progress-bar"></div></div>
@@ -1170,6 +1175,16 @@
           <button type="button" data-font="3">A++</button>
         </div>
         <p class="font-preview">Así se verá el texto de las preguntas: «Gestante de 32 semanas con PA 160/110 mmHg…»</p>
+        <label class="set-label">🎧 Modo escucha · velocidad de la voz</label>
+        <div class="trato-switch" id="ttsRate" role="radiogroup">
+          <button type="button" data-rate="0">Lenta</button>
+          <button type="button" data-rate="1">Normal</button>
+          <button type="button" data-rate="2">Rápida</button>
+          <button type="button" data-rate="3">Muy rápida</button>
+        </div>
+        <p class="muted" id="ttsInfo" style="margin-top:8px"></p>
+        <button type="button" class="btn-ghost" id="ttsTest" style="margin-top:6px">🔊 Probar voz</button>
+        <p class="muted" style="margin-top:10px">La voz es la de tu celular: no usa IA ni internet y no envía nada. En el Flash toca <b>🎧 Escuchar</b> y te lee cada pregunta; en el banco usa <b>🔊</b> en cada pregunta.</p>
         <p class="muted">En la laptop, en el Flash: <b>A–D</b> o <b>1–4</b> eligen, <b>Enter</b> pasa a la siguiente y <b>←</b> vuelve (simulacro oficial).</p>
       </div>
       <div class="card">
@@ -2509,6 +2524,7 @@
         next.textContent = (flash.idx + 1 >= flash.items.length) ? "📨 Entregar simulacro" : "Siguiente →";
       }
       renderFlashNav();
+      if (TTS_AUTO) flashSpeakCurrent();
     }
 
     function flashEvaluateMark(restoring) {
@@ -2535,6 +2551,7 @@
         return;
       }
       if (!restoring) fxSession(ok);
+      if (!restoring && TTS_AUTO) ttsSpeak(ok ? "Correcto." : "Incorrecto. Puedes cambiar tu respuesta.", true);
       if (fb) {
         fb.innerHTML = "";
         fb.className = "flash-feedback " + (ok ? "ok" : "bad");
@@ -2744,6 +2761,7 @@
         } else topicEl.style.display = "none";
       }
       flashSetPhase("done");
+      if (TTS_AUTO) ttsSpeak("Terminaste. " + okCount + " de " + total + " correctas.", true); else ttsStop();
       window.scrollTo({ top: 0, behavior: fxReduced() ? "auto" : "smooth" });
       flushToastQueue();
       if (flash.session) {
@@ -2763,6 +2781,7 @@
 
     function flashExit() {
       flashStopTimer();
+      ttsStop();
       flashSetPhase("config");
       flash.picked = null;
       flash.marks = {};
@@ -3877,6 +3896,7 @@
       renderHistory();
       renderSpecialties();
       renderBackupInfo();
+      renderTtsInfo();
       fxCountUp(document.getElementById("statQuestions"), t.q);
       if (t.q) fxCountUp(document.getElementById("statAccuracy"), Math.round(t.ok / t.q * 100), "%");
       else setText("statAccuracy", "—");
@@ -3947,6 +3967,7 @@
     }
 
     function switchView(view) {
+      ttsStop();
       ["practicar", "plan", "progreso"].forEach(function (v) {
         const el = document.getElementById("view" + v.charAt(0).toUpperCase() + v.slice(1));
         if (el) el.hidden = (v !== view);
@@ -4206,7 +4227,8 @@
     function buildCardTools(card) {
       const row = document.createElement("div");
       row.className = "q-tools";
-      row.innerHTML = '<button type="button" class="q-tool q-doubt" title="Marca si respondiste con duda: volverá en el repaso">🤔 La dudé</button>' +
+      row.innerHTML = '<button type="button" class="q-tool q-listen" title="Escuchar la pregunta (voz del celular, sin internet)">🔊</button>' +
+        '<button type="button" class="q-tool q-doubt" title="Marca si respondiste con duda: volverá en el repaso">🤔 La dudé</button>' +
         '<button type="button" class="q-tool q-note-btn" title="Escribe una nota tuya para esta pregunta">📝 Nota</button>' +
         '<span class="q-srs" hidden></span>';
       card.appendChild(row);
@@ -4216,6 +4238,13 @@
     }
     function handleCardTool(ev, card) {
       const key = cardKey(card);
+      if (ev.target.closest(".q-listen")) {
+        const q = card._q;
+        let t = questionSpeech(q);
+        if (card._picked) t += " Marcaste la " + card._picked + ". La respuesta correcta es la " + q.ans.letra + ": " + q.ans.texto + ".";
+        ttsSpeak(t);
+        return true;
+      }
       if (ev.target.closest(".q-star")) {
         const r = rvGet(key) || {};
         rvPatch(key, { star: !r.star });
@@ -4276,6 +4305,7 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
       showToast("✅ Respaldo descargado. Guárdalo en tu Drive o mándatelo por WhatsApp.", "ok");
       renderBackupInfo();
+      renderTtsInfo();
     }
     function restoreBackup(file) {
       const fr = new FileReader();
@@ -4909,6 +4939,73 @@
       renderTodayStrip();
     }
 
+    // ===================== T-32: Modo escucha =====================
+    // Usa la voz del propio dispositivo (speechSynthesis del navegador). SIN IA y SIN internet:
+    // solo voces con localService = true (instaladas en el celular). No se usa reconocimiento de voz (enviaría audio a servidores).
+    const TTS_RATES = [0.85, 1, 1.15, 1.3];
+    let TTS_AUTO = false;
+    function ttsSupported() { return typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; }
+    function ttsVoice() {
+      if (!ttsSupported()) return null;
+      const vs = (speechSynthesis.getVoices() || []).filter(function (v) { return /^es/i.test(v.lang) && v.localService; });
+      const pref = ["es-PE", "es-419", "es-US", "es-MX", "es-CO", "es-AR", "es-CL", "es-ES"];
+      vs.sort(function (a, b) {
+        const ia = pref.indexOf(a.lang.replace("_", "-")), ib = pref.indexOf(b.lang.replace("_", "-"));
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+      return vs[0] || null;
+    }
+    function ttsSpeak(text, quiet) {
+      if (!ttsSupported()) { if (!quiet) showToast("Este navegador no puede leer en voz alta.", "bad"); return false; }
+      const v = ttsVoice();
+      if (!v) { if (!quiet) showToast("Tu celular no tiene una voz en español instalada (sin internet). Actívala en Ajustes › Accesibilidad › Texto a voz.", "bad"); return false; }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text).replace(/X'/g, " por minuto").replace(/\s+/g, " "));
+      u.voice = v; u.lang = v.lang;
+      u.rate = TTS_RATES[loadProfile().ttsRate == null ? 1 : loadProfile().ttsRate] || 1;
+      speechSynthesis.speak(u);
+      return true;
+    }
+    function ttsStop() { if (ttsSupported()) speechSynthesis.cancel(); }
+    function questionSpeech(q) {
+      return q.stem + ". " + q.opts.map(function (o) { return "Opción " + o.charAt(0) + ": " + o.slice(2).trim(); }).join(". ") + ".";
+    }
+    function flashSpeakCurrent() {
+      const it = flash.items && flash.items[flash.idx];
+      if (it) ttsSpeak("Pregunta " + (flash.idx + 1) + ". " + questionSpeech(it.q), true);
+    }
+    function setTtsAuto(on) {
+      TTS_AUTO = !!on;
+      const b = document.getElementById("flashListen");
+      if (b) { b.classList.toggle("on", TTS_AUTO); b.textContent = TTS_AUTO ? "🎧 Leyendo" : "🎧 Escuchar"; b.setAttribute("aria-pressed", TTS_AUTO ? "true" : "false"); }
+      if (!TTS_AUTO) ttsStop();
+    }
+    function renderTtsInfo() {
+      const el = document.getElementById("ttsInfo");
+      if (!el) return;
+      const v = ttsVoice();
+      el.textContent = !ttsSupported() ? "Este navegador no tiene voz." : v ? "Voz del celular: " + v.name + " (" + v.lang + ") · funciona sin internet." : "No encontré una voz en español instalada en el celular. Actívala en Ajustes › Accesibilidad › Texto a voz (descarga la voz para usarla sin internet).";
+      const r = loadProfile().ttsRate == null ? 1 : loadProfile().ttsRate;
+      document.querySelectorAll("#ttsRate [data-rate]").forEach(function (b) { b.classList.toggle("active", b.dataset.rate === String(r)); });
+    }
+    function bindTts() {
+      if (ttsSupported() && speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", renderTtsInfo);
+      const fl = document.getElementById("flashListen");
+      if (fl) fl.addEventListener("click", function () {
+        setTtsAuto(!TTS_AUTO);
+        if (TTS_AUTO && !ttsVoice()) { ttsSpeak("", false); setTtsAuto(false); return; }
+        if (TTS_AUTO) flashSpeakCurrent();
+      });
+      const rr = document.getElementById("ttsRate");
+      if (rr) rr.addEventListener("click", function (ev) {
+        const b = ev.target.closest("[data-rate]"); if (!b) return;
+        const p = loadProfile(); p.ttsRate = parseInt(b.dataset.rate, 10); saveProfile(p); renderTtsInfo();
+        ttsSpeak("Así sonará la lectura de tus preguntas.");
+      });
+      const tp = document.getElementById("ttsTest");
+      if (tp) tp.addEventListener("click", function () { ttsSpeak("Hola, soy Pacha. Te leo las preguntas para que repases donde estés."); });
+    }
+
     function bindStudyTools() {
       const fl = document.getElementById("freqList");
       if (fl) fl.addEventListener("click", function (ev) { const r = ev.target.closest(".freq-row"); if (r) startGroupFlash(r.dataset.group); });
@@ -5472,6 +5569,7 @@
 
     function initApp() {
       applyAppearance();
+      bindTts();
       bindRecap();
       bindAppearance();
       setupPWA();
