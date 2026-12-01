@@ -258,6 +258,13 @@
 - [x] 📤 Compartir usa el menú del celular (WhatsApp/Instagram); en PC descarga el PNG. Inspirado en la vibra de los resúmenes anuales de apps de música, sin copiar marca ni diseño.
 - [x] Fix: `addDaysISO(n)` del repaso chocaba con `addDaysISO(s, n)` del plan (mismo nombre) → renombrada a `srsDueIn`. `e2e_recap.js` 9/9; total 154/154.
 
+### T-31 · "Mi sesión de hoy" + "Lo que más toman" — **✅ HECHO 2026-12-01**
+- [x] Lo que más toman (Progreso): frecuencia real en los exámenes oficiales (ENAM 14, por subárea ASPEFAM; SERUMS 5, por tema): en cuántos sale, ≈ preguntas por examen, último año y tu dominio; "🔥 Siempre sale". Tocar → Flash de 10 (no vistas y falladas primero). `officialFreq()`.
+- [x] Mi sesión de hoy (acción principal en la tira de Pacha): ≈40 % repasos pendientes + ≈40 % de lo que más toman y menos dominas (50 % si faltan ≤ 30 días) + nuevas. Estable todo el día (`serums_profile.session`), tamaño 10/20/30/40 (por defecto la meta del plan o 20). Al terminar: "✅ Sesión de hoy completa" y queda en el historial.
+- [x] Fecha del examen por sección (Progreso › Temario oficial, `serums_profile.examDates`) → "⏳ Faltan N días"; con ≤ 21 días sugiere simulacro oficial. Sin fecha: "📅 ¿Cuándo es tu ENAM?".
+- [x] Fix: cambiar de sección no actualizaba la tira de Pacha. `e2e_sesion.js` 14/14; total 168/168.
+- Dato: en ENAM, Obstetricia (≈22.6/examen), Niño y adolescente (≈21.7), Recién nacido, Cirugía general, Infecciosos, Ginecología, Digestivo y Promoción salen en los 14. En SERUMS, Gestión (≈22.6), Salud Pública, Epidemiología y Ética salen en los 5.
+
 ### T-22 · 25 preguntas generadas de anemia (NTS 213) — **✅ HECHO 2026-12-01**
 - [x] `tools/_gen_anemia.json` → examen `GEN-ANEMIA` ("Práctica · Anemia NTS 213 · no oficiales"), cifras verificadas contra `normas/RM-251-2024-anemia.txt`. Banco: **3045**.
 - [x] 2024-II · Medicina II: revisado con `parse_examprazol.py` → sus 100 preguntas son las mismas de Medicina I con opciones reordenadas. **No se importa** (SERUMS oficial 2024+ queda completo en 500).

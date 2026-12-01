@@ -724,6 +724,30 @@
     html[data-theme="dark"] .area-btn.active, html[data-theme="dark"] .mode-btn.active, html[data-theme="dark"] .trato-switch button.active { background: var(--surface); color: var(--primary); }
     html[data-theme="dark"] .toast { background: #2e2a40; }
     html[data-theme="dark"] .ia-btn { color: #fff; }
+    /* T-31: Mi sesión de hoy + Lo que más toman */
+    .session-cta { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; margin-top: 10px; padding: 13px 44px 13px 16px; border: 0; border-radius: var(--r-md); background: linear-gradient(120deg, #2d2a3e, #5b46d6); color: #fff; text-align: left; cursor: pointer; box-shadow: 0 10px 24px -10px rgba(91,70,214,.7); transition: transform .12s var(--ease-out); }
+    .session-cta:active { transform: scale(.98); }
+    .session-cta .sc-k { font-weight: 800; font-size: .98rem; }
+    .session-cta .sc-t { font-size: .76rem; opacity: .88; }
+    .session-cta .arrow { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; animation: fxNudge 1.8s ease-in-out infinite; }
+    .session-alt { margin-top: 6px; text-align: center; font-size: .76rem; color: var(--ink-2); }
+    .session-alt button { border: 0; background: none; color: var(--primary); font-weight: 700; font-size: .76rem; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+    .session-done { margin-top: 10px; padding: 9px 12px; border-radius: var(--r-md); background: var(--ok-soft); color: var(--ok); font-weight: 700; font-size: .84rem; text-align: center; }
+    .count-pill { display: block; width: 100%; margin-top: 10px; padding: 8px 12px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-size: .8rem; text-align: left; }
+    .count-pill.set { cursor: pointer; color: var(--primary); font-weight: 700; border-style: dashed; }
+    .count-pill.hot { background: var(--bad-soft); border-color: #f3c9c4; }
+    .exam-date-input { width: 100%; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+    .freq-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .freq-row { --sc: #64748b; display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); text-align: left; cursor: pointer; animation: fxCardIn .4s var(--ease-out) both; animation-delay: calc(var(--fx-i, 0) * 35ms); }
+    .freq-row:active { transform: scale(.98); }
+    .freq-rank { flex: 0 0 22px; font-weight: 900; font-size: .95rem; color: var(--ink-2); padding-top: 1px; }
+    .freq-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .freq-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .freq-top b { font-size: .86rem; color: var(--ink); }
+    .freq-tag { font-size: .66rem; font-weight: 800; padding: 2px 7px; border-radius: var(--r-pill); background: var(--warn-soft); color: var(--warn); }
+    .freq-sub { font-size: .72rem; color: var(--ink-2); }
+    .freq-sub b { color: var(--ink); }
+    .freq-row .progress { margin: 3px 0 0; height: 6px; }
     /* Recap (T-30) */
     .recap-cta, #flashSaveImg.recap-cta { background: linear-gradient(120deg, #2a0f5c, #5b46d6 55%, #c7f464 160%); color: #fff; border: 0; box-shadow: 0 10px 24px -10px rgba(91,70,214,.7); }
     .study-recap { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; position: relative; width: 100%; margin: 0 0 14px; padding: 18px 18px; border: 0; border-radius: var(--r-lg); cursor: pointer; text-align: left; color: #fff; overflow: hidden;
@@ -1083,10 +1107,18 @@
       <div class="card official-card" id="officialCard">
         <h2>Temario oficial</h2>
         <p class="muted" id="officialSrc"></p>
+        <label class="set-label" id="examDateLabel" for="examDateInput">Fecha de tu examen</label>
+        <input type="date" id="examDateInput" class="exam-date-input">
         <div class="official-proj" id="officialProj"></div>
         <button type="button" class="official-mock" id="officialMockBtn"><span class="om-ic">🎓</span><span><b>Rendir simulacro oficial</b><small>Con el mismo peso por área que el examen real</small></span><span class="arrow">→</span></button>
         <p class="official-prio" id="officialPrio" hidden></p>
         <div class="off-list" id="officialList"></div>
+      </div>
+      <div class="card" id="freqCard">
+        <h2>📊 Lo que más toman</h2>
+        <p class="muted" id="freqSrc"></p>
+        <div class="freq-list" id="freqList"></div>
+        <p class="muted" style="margin-top:8px">Toca un tema para practicar 10 preguntas: primero las que no has visto y las que fallaste.</p>
       </div>
       <div class="card" id="historyCard" hidden>
         <h2>Tus simulacros</h2>
@@ -1346,6 +1378,7 @@
       try { localStorage.setItem(TOPIC_KEY, JSON.stringify(TOPIC_CACHE)); } catch (e) {}
       CERT_POOL_CACHE = null;
       SPEC_POOL_CACHE = {};
+      if (typeof FREQ_CACHE !== "undefined") FREQ_CACHE = {};
     }
     function topicOverride(exam, n) { return loadTopicOverrides()[exam + ":" + n] || null; }
     function cleanTopic(t) {
@@ -1744,6 +1777,7 @@
       else { render(); }
       const vp = document.getElementById("viewProgreso");
       if (vp && !vp.hidden && typeof renderProgress === "function") renderProgress();
+      if (typeof renderTodayStrip === "function" && document.getElementById("todayStrip")) renderTodayStrip(); // sesión y cuenta regresiva de la sección activa
       if (!opts || !opts.keepFlash) {
         if (flash.phase === "done") flashExit();
         flash.exams = [];
@@ -2578,7 +2612,7 @@
         });
         flash.recorded = true;
         const badKeys = flash.items.filter(function (it, i) { const m = flash.marks[i]; return !(m && m.answered && m.correct); }).map(function (it) { return it.exam + ":" + it.q.n; });
-        const kind = flash.real ? "oficial" : flash.cert ? "cert" : flash.keysOverride ? "repaso" : (flashSelectedTopics().length ? "tema" : "flash");
+        const kind = flash.real ? "oficial" : flash.session ? "sesion" : flash.cert ? "cert" : flash.keysOverride ? "repaso" : (flashSelectedTopics().length ? "tema" : "flash");
         recordFlashSession(okCount, total, flash.exams, Math.max(0, (flash.totalMs || 0) - (flash.remainingMs || 0)), { kind: kind, bad: badKeys });
       }
       const scoreEl = document.getElementById("flashScore");
@@ -2712,6 +2746,13 @@
       flashSetPhase("done");
       window.scrollTo({ top: 0, behavior: fxReduced() ? "auto" : "smooth" });
       flushToastQueue();
+      if (flash.session) {
+        flash.session = false;
+        const ps = loadProfile(); ps.sessionDone = todayISO() + ":" + activeArea; saveProfile(ps);
+        showToast("🎯 ¡Sesión de hoy completa! " + okCount + " de " + total + ". Pacha está orgullosa.", "gold");
+        setTimeout(fxCelebrate, 500);
+        renderTodayStrip();
+      }
       if (flash.qod) {
         flash.qod = false;
         const pr = loadProfile(); pr.qod = todayISO() + ":" + activeArea; saveProfile(pr);
@@ -2731,7 +2772,7 @@
       flash.cert = null;
       flash.offArea = null;
       flash.keysOverride = null;
-      flash.real = false; flash.flags = {}; flash.qod = false;
+      flash.real = false; flash.flags = {}; flash.qod = false; flash.session = false;
       flashRenderConfig();
       flashRenderTopics();
     }
@@ -2740,7 +2781,7 @@
       flash.phase = "config";
       flash.offArea = null;
       flash.keysOverride = null;
-      flash.real = false; flash.flags = {}; flash.qod = false;
+      flash.real = false; flash.flags = {}; flash.qod = false; flash.session = false;
       flash.n = 20;
       flash.exams = [];
       flash.topic = null; flash.topics = [];
@@ -3769,6 +3810,26 @@
       const dueN = reviewDueKeys(activeArea).length;
       const duePill = dueN ? '<button type="button" class="due-pill" id="duePill">🔁 <b>' + dueN + '</b> ' + (dueN === 1 ? "pregunta" : "preguntas") + ' para repasar hoy <span class="arrow">→</span></button>' : "";
       const ctaTxt = (day && day.target > 0 && q < day.target) ? "Hacer mis " + (day.target - q) + " de hoy" : (q > 0 ? "Seguir donde quedé" : "Empezar a practicar");
+      // T-31: cuenta regresiva + "Mi sesión de hoy" como acción principal
+      const exName = activeArea === "enam" ? "ENAM" : "SERUMS";
+      const dLeft = daysLeft(activeArea);
+      const countdown = dLeft === null
+        ? '<button type="button" class="count-pill set" id="countPill">📅 ¿Cuándo es tu ' + exName + '? Ponle fecha</button>'
+        : (dLeft >= 0 ? '<div class="count-pill' + (dLeft <= 14 ? " hot" : "") + '">⏳ Faltan <b>' + dLeft + "</b> " + (dLeft === 1 ? "día" : "días") + " para tu " + exName + (dLeft <= 21 ? " · haz un simulacro oficial esta semana" : "") + "</div>" : "");
+      let sessHTML = "";
+      if (!sessionDone()) {
+        const ss = todaySession();
+        const pp = ss.parts;
+        const bits = [];
+        if (pp.due) bits.push(pp.due + " de repaso");
+        if (pp.weak) bits.push(pp.weak + " de lo que más toman" + (pp.weakLabels.length ? " (" + pp.weakLabels.slice(0, 2).join(", ") + (pp.weakLabels.length > 2 ? "…" : "") + ")" : ""));
+        if (pp.fresh) bits.push(pp.fresh + " nuevas");
+        sessHTML = '<button type="button" class="session-cta" id="sessionCta"><span class="sc-k">🎯 Mi sesión de hoy · ' + ss.keys.length + ' preguntas</span><span class="sc-t">' + escapeHtml(bits.join(" · ")) + '</span><span class="arrow">→</span></button>' +
+          '<div class="session-alt"><button type="button" id="sessionSize">Cambiar a ' + ({ 10: 20, 20: 30, 30: 40, 40: 10 }[ss.size] || 20) + '</button> · <button type="button" id="heroCta">o ' + escapeHtml(ctaTxt.toLowerCase()) + '</button></div>';
+      } else {
+        sessHTML = '<div class="session-done">✅ Sesión de hoy completa. ¡Bien!</div>' +
+          '<button type="button" class="hero-cta" id="heroCta">' + escapeHtml(ctaTxt) + ' <span class="arrow">→</span></button>';
+      }
       host.innerHTML = '<div class="hero-row">' + mascotHTML(p) +
         '<div class="hero-body">' +
           '<div class="bubble">' + escapeHtml(moodLine(p)) + '</div>' +
@@ -3779,8 +3840,17 @@
             '<span class="session-chip" id="sessionChip"' + (sessionStreak < 2 ? " hidden" : "") + '>🔥 ' + sessionStreak + ' seguidas</span>' +
           '</div>' +
         '</div></div>' + favPill + qodPill + duePill +
-        '<button type="button" class="hero-cta" id="heroCta">' + escapeHtml(ctaTxt) + ' <span class="arrow">→</span></button>';
+        countdown + sessHTML;
       fxRingRun(host);
+      const scta = document.getElementById("sessionCta");
+      if (scta) scta.addEventListener("click", startTodaySession);
+      const ssz = document.getElementById("sessionSize");
+      if (ssz) ssz.addEventListener("click", cycleSessionSize);
+      const cpl = document.getElementById("countPill");
+      if (cpl) cpl.addEventListener("click", function () {
+        switchView("progreso");
+        setTimeout(function () { const i = document.getElementById("examDateInput"); if (i) { i.scrollIntoView({ block: "center" }); i.focus(); try { i.showPicker && i.showPicker(); } catch (e) {} } }, 150);
+      });
       const cta = document.getElementById("heroCta");
       if (cta) cta.addEventListener("click", goToNextPending);
       const qp = document.getElementById("qodPill");
@@ -3800,6 +3870,9 @@
       const av = document.getElementById("companionAvatar");
       if (av) av.innerHTML = mascotHTML(p);
       renderOfficial();
+      renderFreq();
+      const edi = document.getElementById("examDateInput");
+      if (edi) { edi.value = examDateOf(activeArea) || ""; setText("examDateLabel", "Fecha de tu " + (activeArea === "enam" ? "ENAM" : "SERUMS")); }
       renderProjection();
       renderHistory();
       renderSpecialties();
@@ -4094,7 +4167,7 @@
       if (t) t.scrollIntoView({ behavior: fxReduced() ? "auto" : "smooth", block: "start" });
     }
     // Flash con una lista fija de preguntas (repaso)
-    function startKeysFlash(keys, label) {
+    function startKeysFlash(keys, label, nWanted) {
       const idx = qIndex();
       const items = keys.filter(function (k) { return idx[k]; });
       if (!items.length) { showToast("No hay preguntas para repasar."); return; }
@@ -4103,7 +4176,7 @@
       const btn = document.querySelector('.mode-btn[data-mode="flash"]');
       if (btn) btn.click();
       flash.keysOverride = items;
-      flash.n = Math.min(items.length, 30);
+      flash.n = Math.min(items.length, nWanted || 30);
       flashSetPhase("config"); flashRenderConfig();
       flashStart();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -4361,7 +4434,7 @@
         '<span class="proj-v"><b class="pct ' + pctLevel(pc) + '">≈ ' + Math.round(r.pct * r.total) + "/" + r.total + "</b> · " + pc + "% · ≈ " + (r.pct * 20).toFixed(1) + "/20</span>" +
         '<span class="proj-n">Estimación con tus ' + r.ans + " respuestas y el peso oficial de cada área. No es una nota oficial: mientras más practiques, más exacta.</span>";
     }
-    const SESSION_KIND = { flash: "⚡ Flash", oficial: "🎓 Simulacro oficial", repaso: "🔁 Repaso", cert: "🏅 Certificación", tema: "🎯 Por tema" };
+    const SESSION_KIND = { sesion: "🎯 Sesión de hoy", flash: "⚡ Flash", oficial: "🎓 Simulacro oficial", repaso: "🔁 Repaso", cert: "🏅 Certificación", tema: "🎯 Por tema" };
     function renderHistory() {
       const host = document.getElementById("historyList");
       const chart = document.getElementById("historyChart");
@@ -4700,7 +4773,151 @@
       if (sr) sr.addEventListener("click", function () { openRecap("estudio"); });
     }
 
+    // ===================== T-31: "Lo que más toman" (frecuencia real en exámenes oficiales) + "Mi sesión de hoy" =====================
+    function examYear(e) { const m = String(e).match(/(20\d\d)/); return m ? parseInt(m[1], 10) : 0; }
+    // Agrupa por subárea oficial (ENAM) o por tema (SERUMS): en cuántos exámenes sale, cuántas preguntas por examen y tu dominio.
+    let FREQ_CACHE = {};
+    function officialFreq(area) {
+      if (!FREQ_CACHE[area]) {
+        const exams = officialExamsOf(area);
+        const groups = {};
+        exams.forEach(function (e) {
+          (EXAMES[e] || []).forEach(function (q) {
+            const m = q.meta || {};
+            const g = area === "enam" ? (m.subarea || m.area) : topicOf(e, q);
+            if (!g) return;
+            const G = groups[g] || (groups[g] = { group: g, area: m.area, exams: {}, total: 0, keys: [], temas: {} });
+            G.exams[e] = (G.exams[e] || 0) + 1; G.total++;
+            if (!m.repetida_de) G.keys.push(e + ":" + q.n);
+            const tm = topicOf(e, q); G.temas[tm] = (G.temas[tm] || 0) + 1;
+          });
+        });
+        FREQ_CACHE[area] = { nExams: exams.length, list: Object.keys(groups).map(function (k) {
+          const G = groups[k];
+          const yrs = Object.keys(G.exams).map(examYear);
+          G.nIn = Object.keys(G.exams).length;
+          G.perExam = G.total / exams.length;
+          G.lastYear = Math.max.apply(null, yrs);
+          G.tema = Object.keys(G.temas).sort(function (a, b) { return G.temas[b] - G.temas[a]; })[0];
+          return G;
+        }) };
+      }
+      const amap = answerMap();
+      const out = FREQ_CACHE[area];
+      out.list.forEach(function (G) {
+        let ok = 0, ans = 0;
+        G.keys.forEach(function (k) { if (k in amap) { ans++; if (amap[k]) ok++; } });
+        G.answered = ans; G.correct = ok; G.mastery = G.keys.length ? ok / G.keys.length : 0;
+        G.priority = G.perExam * (1 - G.mastery);
+      });
+      return out;
+    }
+    function renderFreq() {
+      const host = document.getElementById("freqList");
+      if (!host) return;
+      const F = officialFreq(activeArea);
+      const name = activeArea === "enam" ? "ENAM" : "SERUMS";
+      setText("freqSrc", "Analicé los " + F.nExams + " exámenes oficiales de " + name + (activeArea === "enam" ? " por subárea de la tabla ASPEFAM." : " por tema."));
+      const list = F.list.slice().sort(function (a, b) { return b.nIn - a.nIn || b.perExam - a.perExam; }).slice(0, 12);
+      host.innerHTML = "";
+      list.forEach(function (G, i) {
+        const pc = Math.round(G.mastery * 100);
+        const always = G.nIn === F.nExams;
+        const row = document.createElement("button");
+        row.type = "button"; row.className = "freq-row"; row.dataset.group = G.group;
+        row.style.setProperty("--sc", (SPEC_ART[G.tema] || SPEC_ART.General).c);
+        row.style.setProperty("--fx-i", i);
+        row.innerHTML = '<span class="freq-rank">' + (i + 1) + "</span>" + specArt(G.tema, "sm") +
+          '<span class="freq-body"><span class="freq-top"><b>' + escapeHtml(G.group) + "</b>" + (always ? '<span class="freq-tag">🔥 Siempre sale</span>' : "") + "</span>" +
+          '<span class="freq-sub">Salió en <b>' + G.nIn + " de " + F.nExams + "</b> exámenes · ≈ " + G.perExam.toFixed(1) + " por examen · último " + G.lastYear + "</span>" +
+          progressBarHTML(pc) + '<span class="freq-sub">Dominas ' + pc + "% (" + G.correct + " de " + G.keys.length + ")</span></span>";
+        host.appendChild(row);
+      });
+    }
+    function startGroupFlash(group) {
+      const G = officialFreq(activeArea).list.filter(function (x) { return x.group === group; })[0];
+      if (!G) return;
+      const seen = answerMap();
+      const keys = flashShuffle(G.keys).sort(function (a, b) { return (a in seen ? (seen[a] ? 2 : 1) : 0) - (b in seen ? (seen[b] ? 2 : 1) : 0); });
+      startKeysFlash(keys.slice(0, 10), group);
+    }
+    // ---- Mi sesión de hoy ----
+    function examDateOf(area) {
+      const prof = loadProfile();
+      const d = (prof.examDates || {})[area];
+      if (d) return d;
+      const p = loadProgress();
+      return p.plan && p.plan.examDate ? p.plan.examDate : null;
+    }
+    function daysLeft(area) {
+      const d = examDateOf(area);
+      if (!d) return null;
+      return Math.round((new Date(d + "T00:00:00") - new Date(todayISO() + "T00:00:00")) / 86400000);
+    }
+    function sessionSize() {
+      const prof = loadProfile();
+      if (prof.sessionSize) return prof.sessionSize;
+      const p = loadProgress(), day = planDay(p, todayISO());
+      return day && day.target > 0 ? Math.min(40, day.target) : 20;
+    }
+    function buildTodaySession(area, size) {
+      const seen = answerMap();
+      const used = {};
+      const take = function (arr, n) { const o = []; for (let i = 0; i < arr.length && o.length < n; i++) { if (!used[arr[i]]) { used[arr[i]] = 1; o.push(arr[i]); } } return o; };
+      const due = take(flashShuffle(reviewDueKeys(area)), Math.round(size * 0.4));
+      const F = officialFreq(area);
+      const dl = daysLeft(area);
+      const nWeak = Math.round(size * (dl !== null && dl <= 30 ? 0.5 : 0.4)) + Math.max(0, Math.round(size * 0.4) - due.length);
+      const weakG = F.list.filter(function (G) { return G.keys.length >= 3; }).sort(function (a, b) { return b.priority - a.priority; }).slice(0, 3);
+      const weakPool = [];
+      weakG.forEach(function (G) {
+        flashShuffle(G.keys).filter(function (k) { return !(k in seen) || seen[k] === 0; }).forEach(function (k) { weakPool.push(k); });
+      });
+      // intercala los 3 grupos para que no salgan todas del mismo
+      weakPool.sort(function () { return Math.random() - .5; });
+      const weak = take(weakPool, nWeak);
+      const allNew = [];
+      officialExamsOf(area).forEach(function (e) { (EXAMES[e] || []).forEach(function (q) { const k = e + ":" + q.n; if (!(k in seen) && !(q.meta || {}).repetida_de) allNew.push(k); }); });
+      const fresh = take(flashShuffle(allNew), size - due.length - weak.length);
+      return {
+        date: todayISO(), area: area, size: size,
+        keys: flashShuffle(due.concat(weak, fresh)),
+        parts: { due: due.length, weak: weak.length, fresh: fresh.length, weakLabels: weakG.map(function (G) { return G.group; }) }
+      };
+    }
+    function todaySession() {
+      const prof = loadProfile();
+      const s = prof.session;
+      const size = sessionSize();
+      if (s && s.date === todayISO() && s.area === activeArea && s.size === size && s.keys && s.keys.length) return s;
+      const ns = buildTodaySession(activeArea, size);
+      prof.session = ns; saveProfile(prof);
+      return ns;
+    }
+    function sessionDone() { return loadProfile().sessionDone === todayISO() + ":" + activeArea; }
+    function startTodaySession() {
+      const s = todaySession();
+      if (!s.keys.length) { showToast("¡Respondiste todo el banco oficial! Prueba un simulacro oficial.", "ok"); return; }
+      startKeysFlash(s.keys, "🎯 Tu sesión de hoy", s.keys.length);
+      flash.session = true;
+    }
+    function cycleSessionSize() {
+      const steps = [10, 20, 30, 40];
+      const cur = sessionSize();
+      const nx = steps[(steps.indexOf(cur) + 1) % steps.length] || 20;
+      const prof = loadProfile(); prof.sessionSize = nx; delete prof.session; saveProfile(prof);
+      renderTodayStrip();
+    }
+
     function bindStudyTools() {
+      const fl = document.getElementById("freqList");
+      if (fl) fl.addEventListener("click", function (ev) { const r = ev.target.closest(".freq-row"); if (r) startGroupFlash(r.dataset.group); });
+      const ed = document.getElementById("examDateInput");
+      if (ed) ed.addEventListener("change", function () {
+        const prof = loadProfile(); prof.examDates = prof.examDates || {}; prof.examDates[activeArea] = ed.value || null; delete prof.session; saveProfile(prof);
+        renderTodayStrip();
+        if (ed.value) showToast("📅 Listo. Pacha te hará la cuenta regresiva.", "ok");
+      });
       const hl = document.getElementById("historyList");
       if (hl) hl.addEventListener("click", function (ev) {
         const b = ev.target.closest("[data-hist]");
