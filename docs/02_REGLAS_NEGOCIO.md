@@ -139,6 +139,12 @@ Las **barras** usan el color exacto; el **texto del %** usa un tono más oscuro 
 
 **RN-38 · Preguntas generadas.** Solo se generan desde una ficha cotejada con la norma oficial, con `ref` a la tabla/sección y `meta.origen = "generada"`; van en un examen propio (`GEN-…`) cuya etiqueta dice "no oficiales". ✅
 
+**RN-39 · Repaso espaciado.** Fallada o marcada 'La dudé' → vuelve al día siguiente; cada acierto la manda a 3, 7, 21 y 60 días; tras eso queda 'Dominada'. Se guarda en `serums_review` junto con ⭐ y notas. ✅
+
+**RN-40 · Simulacro oficial.** ENAM: 180 con la Tabla de especificaciones ASPEFAM; SERUMS: 100 repartidas por bloques. Solo preguntas oficiales; no muestra aciertos hasta entregar; 72 s/pregunta (RN-08). La nota proyectada es una estimación y se rotula como tal. ✅
+
+**RN-41 · Comodín de racha.** Un día sin estudiar cada 7 no corta la racha de estudio (no suma). ✅
+
 ## Resumen de cambios a implementar (para trazabilidad)
 
 | ID | Cambio | Prioridad |

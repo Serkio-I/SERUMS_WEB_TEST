@@ -680,6 +680,50 @@
     .hist-k { flex: 1; min-width: 0; font-size: .86rem; font-weight: 700; color: var(--ink); }
     .hist-k small { display: block; font-weight: 500; font-size: .72rem; color: var(--ink-2); }
     .hist-row b.pct { font-size: 1rem; }
+    /* Bloque 3 (T-29): letra, tema oscuro, pregunta del día */
+    :root { --fs-scale: 1; }
+    .q-text, .flash-q .q-text { font-size: calc(1rem * var(--fs-scale)); }
+    .opt { font-size: calc(.95rem * var(--fs-scale)); }
+    .font-preview { margin: 10px 0; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); font-size: calc(1rem * var(--fs-scale)); line-height: 1.5; }
+    .set-label { display: block; font-size: .74rem; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; margin: 12px 0 6px; }
+    .theme-toggle { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 1.1rem; cursor: pointer; box-shadow: var(--sh-1); }
+    .qod-pill { display: flex; align-items: center; gap: 6px; width: 100%; margin-top: 10px; padding: 9px 12px; border: 1px solid #f1d98a; border-radius: var(--r-pill); background: var(--gold-soft); color: var(--ink); font-size: .84rem; cursor: pointer; text-align: left; }
+    .qod-pill .arrow { margin-left: auto; }
+    .qod-pill.done { cursor: default; color: var(--ink-2); }
+
+    /* ---------- Modo oscuro ---------- */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #15131d; --surface: #201d2b; --surface-2: #2a2638; --wool: #2a2433;
+      --ink: #ece9f5; --ink-2: #a9a4bd; --line: #353046;
+      --primary: #a99cff; --primary-press: #8f80f5; --primary-soft: #2e2950;
+      --teal: #5eead4; --teal-soft: #173230;
+      --ok: #5fd39a; --ok-soft: #173326; --bad: #ff8a80; --bad-soft: #3a1c1c;
+      --warn: #f6c56b; --warn-soft: #3a2e17; --gold: #f1d36b; --gold-soft: #3a3417;
+    }
+    html[data-theme="dark"] body::before { background-image: radial-gradient(60% 40% at 100% 0%, rgba(139,124,246,.18), transparent 70%), radial-gradient(50% 35% at 0% 8%, rgba(43,179,163,.12), transparent 70%); }
+    html[data-theme="dark"] .app-nav { background: rgba(32,29,43,.88); border-color: var(--line); }
+    html[data-theme="dark"] .today-strip, html[data-theme="dark"] .companion { background: linear-gradient(135deg, #2a2433 0%, #251f3d 60%, #17302c 130%); }
+    html[data-theme="dark"] .today-strip .bubble, html[data-theme="dark"] .field input, html[data-theme="dark"] .field select,
+    html[data-theme="dark"] .te-actions button, html[data-theme="dark"] .label-tools .lt-btn, html[data-theme="dark"] .task-row .chk,
+    html[data-theme="dark"] .topic-editor, html[data-theme="dark"] .topic-editor input, html[data-theme="dark"] .q-topic { background: var(--surface); color: var(--ink); }
+    html[data-theme="dark"] .fav-pill { background: rgba(32,29,43,.75); }
+    html[data-theme="dark"] .today-strip .bubble::after { border-right-color: var(--surface); }
+    html[data-theme="dark"] .today-strip .hero-cta { background: var(--primary); color: #15131d; }
+    html[data-theme="dark"] .chip.active, html[data-theme="dark"] .chip.selected { background: var(--primary); border-color: var(--primary); color: #15131d; }
+    html[data-theme="dark"] .btn-primary, html[data-theme="dark"] .flash-start, html[data-theme="dark"] .flash-next { color: #15131d; }
+    html[data-theme="dark"] .opt .letra { background: var(--surface-2); }
+    html[data-theme="dark"] .opt.selected .letra, html[data-theme="dark"] .opt.correct .letra, html[data-theme="dark"] .opt.wrong .letra { color: #15131d; }
+    html[data-theme="dark"] .spec-ic { background: color-mix(in srgb, var(--sc) 22%, #201d2b); color: color-mix(in srgb, var(--sc) 55%, white); }
+    html[data-theme="dark"] .spec-ring .r-bg { stroke: color-mix(in srgb, var(--sc) 25%, #201d2b); }
+    html[data-theme="dark"] .spec-tile.fav, html[data-theme="dark"] .spec-tile.lv-4 { background: color-mix(in srgb, var(--sc) 14%, #201d2b); }
+    html[data-theme="dark"] .off-w { background: color-mix(in srgb, var(--sc) 22%, #201d2b); color: color-mix(in srgb, var(--sc) 55%, white); }
+    html[data-theme="dark"] .result.ok { border-color: #245a3d; } html[data-theme="dark"] .result.bad { border-color: #5a2b2b; }
+    html[data-theme="dark"] .countdown, html[data-theme="dark"] .countdown.warn { background: var(--surface-2); border-color: var(--line); color: var(--ink); }
+    html[data-theme="dark"] .q-star { color: #6f6a85; } html[data-theme="dark"] .q-star.on { color: #f1c40f; }
+    html[data-theme="dark"] .area-btn.active, html[data-theme="dark"] .mode-btn.active, html[data-theme="dark"] .trato-switch button.active { background: var(--surface); color: var(--primary); }
+    html[data-theme="dark"] .toast { background: #2e2a40; }
+    html[data-theme="dark"] .ia-btn { color: #fff; }
     /* Flash: temas de opción múltiple */
     .flash-hint-inline { font-weight: 500; color: var(--ink-2); font-size: .78rem; }
     .chip-check { margin-left: 2px; font-weight: 800; }
@@ -778,6 +822,7 @@
           <div class="source" id="sourceInfo">Cargando banco…</div>
         </div>
       </div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro">🌙</button>
     </header>
 
     <div class="area-switch" id="areaSwitch" role="tablist" aria-label="Sección de estudio">
@@ -1046,6 +1091,24 @@
       <div class="card">
         <h2>Avance por examen</h2>
         <div id="examProgress"></div>
+      </div>
+      <div class="card">
+        <h2>Apariencia</h2>
+        <label class="set-label">Tema</label>
+        <div class="trato-switch" id="themeSwitch" role="radiogroup">
+          <button type="button" data-theme-opt="auto">Automático</button>
+          <button type="button" data-theme-opt="light">☀️ Claro</button>
+          <button type="button" data-theme-opt="dark">🌙 Oscuro</button>
+        </div>
+        <label class="set-label">Letra de las preguntas</label>
+        <div class="trato-switch" id="fontSwitch" role="radiogroup">
+          <button type="button" data-font="0">A−</button>
+          <button type="button" data-font="1">A</button>
+          <button type="button" data-font="2">A+</button>
+          <button type="button" data-font="3">A++</button>
+        </div>
+        <p class="font-preview">Así se verá el texto de las preguntas: «Gestante de 32 semanas con PA 160/110 mmHg…»</p>
+        <p class="muted">En la laptop, en el Flash: <b>A–D</b> o <b>1–4</b> eligen, <b>Enter</b> pasa a la siguiente y <b>←</b> vuelve (simulacro oficial).</p>
       </div>
       <div class="card">
         <h2>Respaldo y datos</h2>
@@ -2602,6 +2665,12 @@
       flashSetPhase("done");
       window.scrollTo({ top: 0, behavior: fxReduced() ? "auto" : "smooth" });
       flushToastQueue();
+      if (flash.qod) {
+        flash.qod = false;
+        const pr = loadProfile(); pr.qod = todayISO() + ":" + activeArea; saveProfile(pr);
+        showToast(okCount ? "🌟 ¡Pregunta del día resuelta! Mañana te espera otra." : "🌟 Pregunta del día hecha. Mírala con la IA y mañana vamos por otra.", "gold");
+        renderTodayStrip();
+      }
     }
 
     function flashExit() {
@@ -2615,7 +2684,7 @@
       flash.cert = null;
       flash.offArea = null;
       flash.keysOverride = null;
-      flash.real = false; flash.flags = {};
+      flash.real = false; flash.flags = {}; flash.qod = false;
       flashRenderConfig();
       flashRenderTopics();
     }
@@ -2624,7 +2693,7 @@
       flash.phase = "config";
       flash.offArea = null;
       flash.keysOverride = null;
-      flash.real = false; flash.flags = {};
+      flash.real = false; flash.flags = {}; flash.qod = false;
       flash.n = 20;
       flash.exams = [];
       flash.topic = null; flash.topics = [];
@@ -2937,12 +3006,23 @@
       p.plan.days.forEach(function (d) { if (d.date < t && dayComplete(p, d.date) === false) n++; });
       return n;
     }
+    // Racha de estudio con COMODÍN (T-29): 1 día libre cada 7 no rompe la racha (no suma, pero tampoco la corta).
     function activityStreak(p) {
+      const has = function (iso) { return !!(p.daily[iso] && (p.daily[iso].q || 0) > 0); };
       let cur = 0;
       const d = new Date();
       let iso = isoDate(d);
-      if (!p.daily[iso] || (p.daily[iso].q || 0) === 0) { d.setDate(d.getDate() - 1); iso = isoDate(d); }
-      while (p.daily[iso] && (p.daily[iso].q || 0) > 0) { cur++; d.setDate(d.getDate() - 1); iso = isoDate(d); }
+      if (!has(iso)) { d.setDate(d.getDate() - 1); iso = isoDate(d); }
+      let sinceGap = 99;
+      while (true) {
+        if (has(iso)) { cur++; sinceGap++; }
+        else {
+          const prev = new Date(d); prev.setDate(prev.getDate() - 1);
+          if (cur > 0 && sinceGap >= 6 && has(isoDate(prev))) { sinceGap = 0; }
+          else break;
+        }
+        d.setDate(d.getDate() - 1); iso = isoDate(d);
+      }
       return cur;
     }
     function planStreak(p) {
@@ -3667,6 +3747,10 @@
         favPill = '<button type="button" class="fav-pill" id="favPill" style="--sc:' + (SPEC_ART[fav] || SPEC_ART.General).c + '">' + specArt(fav, "sm") +
           '<span>Camino a ' + escapeHtml(fav) + (fs ? ' · <b>' + SPEC_LEVELS[fs.level].name + '</b>' : '') + '</span></button>';
       }
+      const qodK = qodPick(activeArea);
+      const qodPill = !qodK ? "" : (qodDone()
+        ? '<div class="qod-pill done">🌟 Pregunta del día: ¡hecha! Vuelve mañana.</div>'
+        : '<button type="button" class="qod-pill" id="qodPill">🌟 <b>Pregunta del día</b> · 1 minuto <span class="arrow">→</span></button>');
       const dueN = reviewDueKeys(activeArea).length;
       const duePill = dueN ? '<button type="button" class="due-pill" id="duePill">🔁 <b>' + dueN + '</b> ' + (dueN === 1 ? "pregunta" : "preguntas") + ' para repasar hoy <span class="arrow">→</span></button>' : "";
       const ctaTxt = (day && day.target > 0 && q < day.target) ? "Hacer mis " + (day.target - q) + " de hoy" : (q > 0 ? "Seguir donde quedé" : "Empezar a practicar");
@@ -3676,14 +3760,16 @@
           '<div class="hero-stats">' +
             (pct === null ? '' : fxRingSVG(pctVal) + '<span class="pct ' + pctLevel(pctVal) + '">' + pctVal + '%</span>') +
             '<span class="hero-left">' + left + '</span>' +
-            '<span class="streak" title="Días seguidos estudiando">🔥 ' + a + '</span>' +
+            '<span class="streak" title="Días seguidos estudiando · 1 día libre por semana no corta tu racha">🔥 ' + a + '</span>' +
             '<span class="session-chip" id="sessionChip"' + (sessionStreak < 2 ? " hidden" : "") + '>🔥 ' + sessionStreak + ' seguidas</span>' +
           '</div>' +
-        '</div></div>' + favPill + duePill +
+        '</div></div>' + favPill + qodPill + duePill +
         '<button type="button" class="hero-cta" id="heroCta">' + escapeHtml(ctaTxt) + ' <span class="arrow">→</span></button>';
       fxRingRun(host);
       const cta = document.getElementById("heroCta");
       if (cta) cta.addEventListener("click", goToNextPending);
+      const qp = document.getElementById("qodPill");
+      if (qp) qp.addEventListener("click", startQod);
       const dp = document.getElementById("duePill");
       if (dp) dp.addEventListener("click", goToReview);
       const fp = document.getElementById("favPill");
@@ -4292,6 +4378,75 @@
       });
     }
 
+    // ===================== Bloque 3 (T-29): apariencia, pregunta del día, atajos de teclado =====================
+    const FONT_STEPS = [0.92, 1, 1.1, 1.22];
+    function applyAppearance() {
+      const prof = loadProfile();
+      const pref = prof.theme || "auto";
+      const dark = pref === "dark" || (pref === "auto" && !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches));
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      const fs = prof.font == null ? 1 : prof.font;
+      document.documentElement.style.setProperty("--fs-scale", String(FONT_STEPS[fs] || 1));
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#17151f" : "#5b46d6");
+      document.querySelectorAll("#themeSwitch [data-theme-opt]").forEach(function (b) { b.classList.toggle("active", b.dataset.themeOpt === pref); });
+      document.querySelectorAll("#fontSwitch [data-font]").forEach(function (b) { b.classList.toggle("active", b.dataset.font === String(fs)); });
+      const tb = document.getElementById("themeToggle");
+      if (tb) { tb.textContent = dark ? "☀️" : "🌙"; tb.setAttribute("aria-label", dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"); }
+    }
+    function bindAppearance() {
+      const set = function (patch) { const p = loadProfile(); Object.assign(p, patch); saveProfile(p); applyAppearance(); };
+      const ts = document.getElementById("themeSwitch");
+      if (ts) ts.addEventListener("click", function (ev) { const b = ev.target.closest("[data-theme-opt]"); if (b) set({ theme: b.dataset.themeOpt }); });
+      const fsw = document.getElementById("fontSwitch");
+      if (fsw) fsw.addEventListener("click", function (ev) { const b = ev.target.closest("[data-font]"); if (b) set({ font: parseInt(b.dataset.font, 10) }); });
+      const tt = document.getElementById("themeToggle");
+      if (tt) tt.addEventListener("click", function () { set({ theme: document.documentElement.dataset.theme === "dark" ? "light" : "dark" }); });
+      if (window.matchMedia) {
+        const mq = matchMedia("(prefers-color-scheme: dark)");
+        const fn = function () { if ((loadProfile().theme || "auto") === "auto") applyAppearance(); };
+        if (mq.addEventListener) mq.addEventListener("change", fn); else if (mq.addListener) mq.addListener(fn);
+      }
+      // Atajos de teclado en el Flash (laptop): A–D o 1–4 eligen, Enter/→ siguiente, ← anterior (simulacro oficial)
+      document.addEventListener("keydown", function (ev) {
+        if (flash.phase !== "exam" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        const tag = (ev.target && ev.target.tagName) || "";
+        if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+        const k = ev.key.toLowerCase();
+        const map = { a: "A", b: "B", c: "C", d: "D", "1": "A", "2": "B", "3": "C", "4": "D" };
+        if (map[k]) {
+          const o = document.querySelector('#flashCardHost .flash-opt[data-l="' + map[k] + '"]');
+          if (o && !o.classList.contains("selected")) { o.click(); ev.preventDefault(); }
+        } else if (k === "enter" || k === "arrowright") {
+          const nx = document.getElementById("flashNext");
+          if (nx && !nx.hidden && !nx.disabled) { nx.click(); ev.preventDefault(); }
+        } else if (k === "arrowleft" && flash.real) {
+          const pv = document.getElementById("flashPrev");
+          if (pv && !pv.disabled) { pv.click(); ev.preventDefault(); }
+        }
+      });
+    }
+    // Pregunta del día: una oficial no vista, elegida por fecha (la misma todo el día), del área con más peso pendiente
+    function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+    function qodPick(area) {
+      const seen = answerMap();
+      let pool = [];
+      officialExamsOf(area).forEach(function (e) {
+        (EXAMES[e] || []).forEach(function (q) { if (!(q.meta || {}).repetida_de) pool.push(e + ":" + q.n); });
+      });
+      const fresh = pool.filter(function (k) { return !(k in seen); });
+      if (fresh.length) pool = fresh;
+      if (!pool.length) return null;
+      return pool[hashStr(todayISO() + "|" + area) % pool.length];
+    }
+    function qodDone() { return loadProfile().qod === todayISO() + ":" + activeArea; }
+    function startQod() {
+      const k = qodPick(activeArea);
+      if (!k) return;
+      startKeysFlash([k], "🌟 Pregunta del día");
+      flash.qod = true;
+    }
+
     function bindStudyTools() {
       const hl = document.getElementById("historyList");
       if (hl) hl.addEventListener("click", function (ev) {
@@ -4846,6 +5001,8 @@
     }
 
     function initApp() {
+      applyAppearance();
+      bindAppearance();
       setupPWA();
       bindStudyTools();
       // Avisar antes de cerrar o recargar con un Flash en curso (RN-17: la sesión se pierde)

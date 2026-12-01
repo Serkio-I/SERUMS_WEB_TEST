@@ -22,6 +22,7 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 - **Practicar | Mi plan | Progreso**: plan con metas, meta en %, quiz por tema, **certificación por tema** con medallas, mascota **Pacha** y % con colores. **30 medallas**.
 - **Todo etiquetado según el temario oficial** (RN-37): `meta.tema/area/subarea`; Progreso › "Temario oficial" (peso ASPEFAM y prioridad) y "Mi consultorio".
 - PWA instalable ("Pacha Med", `manifest.webmanifest` + `sw.js`).
+- Estudio inteligente: repaso espaciado (`serums_review`), simulacro oficial por tabla ASPEFAM/MINSA con nota proyectada e historial, modo oscuro, pregunta del día, respaldo.
 - Pendientes: subtemas oficiales SERUMS de Medicina (PDF de gob.pe que la usuaria debe bajar), OCR NTS 246 (inmunizaciones) para generar más.
 
 ## 3. Dónde está todo
@@ -52,7 +53,7 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 2. Cada pregunta: **4 opciones** con prefijo `"X. "` y `ans.letra` válida.
 3. Después de `registro.py import` → **siempre** `python tools/sync_index.py`.
 4. La app debe abrir con **doble clic** (sin servidor) y en GitHub Pages.
-5. No romper `localStorage['serums_marks']` (marcas), `['serums_progress']` (plan/progreso), `['serums_topics']` (etiquetas manuales) ni `['serums_profile']` (especialidad soñada y forma de los títulos).
+5. No romper `localStorage['serums_marks']` (marcas), `['serums_progress']` (plan/progreso), `['serums_topics']` (etiquetas manuales), `['serums_profile']` (especialidad soñada, títulos, tema y letra) ni `['serums_review']` (repaso espaciado, ⭐, notas, dudas). El respaldo exporta todo lo `serums_*`.
 6. Mobile-first (~360–480 px). **Sin frameworks, sin CDN, sin build.**
 7. Textos en **español, tuteo neutro peruano**. Sin voseo.
 8. No persistir datos personales ni credenciales.
@@ -125,6 +126,7 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-12-01 | **Exámenes también de opción múltiple** (Simulacro y Flash) | `index.html` (`areaExamFilter` como lista), T-24 |
 | 2026-12-01 | **La app NO muestra explicaciones** aunque los datos traigan `meta.explicacion` (2591): la explicación se pide con "Adéntrate en esta pregunta con la IA", que da detalle según la necesidad y es gratis. No "arreglarlo" | `index.html` (`deepUrl`), RN-13 |
 | 2026-12-01 | **Banco Selecto (Qx Medic)** importado en la app pública por decisión de la usuaria (344, `ENAM-BANCO-SELECTO`, clave de la academia leída del solucionario en verde). Ocultarlo/mover a otro hosting se evaluará después (seguridad) | `tools/parse_qxmedic.py`, T-25 |
+| 2026-12-01 | "Llevarla al siguiente nivel": repaso espaciado, dudé/⭐/notas, filtros y buscador, respaldo, simulacro oficial por tabla, nota proyectada, historial, modo oscuro, letra, pregunta del día, comodín, teclado | `index.html`, T-27…T-29, RN-39…RN-41 |
 | 2026-12-01 | Las repetidas **entre exámenes** se conservan (cada examen completo); el anti-duplicado solo aplica dentro del mismo examen | `tools/registro.py`, RN-03, invariante 10 |
 
 ## 9. Cómo actualizar este arnés

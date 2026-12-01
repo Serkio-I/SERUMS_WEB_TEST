@@ -230,6 +230,27 @@
 - [x] Fix: la línea "Tu respuesta · Clave" estaba oculta por la regla general `.ans`; ahora se ve, en rojo o verde.
 - [x] `_tmp/pruebas/e2e_flash_ia.js` 5/5; resto de suites en verde.
 
+### T-27 · Estudio inteligente (Bloque 1) — **✅ HECHO 2026-12-01**
+- [x] Repaso espaciado (`serums_review`): fallada o dudada → vuelve mañana; si se acierta, a los 3, 7, 21 y 60 días; luego "Dominada". Re-responder el mismo día no cuenta doble. Simulacro y Flash alimentan el repaso.
+- [x] "🤔 La dudé" (tarjeta y Flash), "⭐ Guardar" (tarjeta y resultados del Flash) y "📝 Nota" personal por pregunta.
+- [x] Banco: buscador sin tildes + filtros con conteo (Sin responder, Falladas, Dudadas, Guardadas, Para repasar hoy) y "Practicar esta lista en modo Flash". Pacha avisa "N para repasar hoy".
+- [x] Respaldo: descargar/restaurar todo lo `serums_*` en un JSON (aviso si pasan 7 días sin respaldo). "Sin clave" se oculta si no hay preguntas sin clave.
+- [x] `e2e_estudio.js` 20/20.
+
+### T-28 · Simulacro oficial, nota proyectada, historial (Bloque 2) — **✅ HECHO 2026-12-01**
+- [x] Simulacro oficial: ENAM 180 con la tabla ASPEFAM exacta; SERUMS 100 repartidas por bloques. Solo preguntas oficiales (sin Banco Selecto ni generadas), primero las no vistas, 72 s c/u.
+- [x] Modo examen real: no muestra acierto hasta entregar; ← Anterior, 🗺 mapa (respondidas/🚩), 🚩 revisar después, "📨 Entregar" con aviso de pendientes. Resultado por área oficial.
+- [x] Nota proyectada ("Si el ENAM fuera hoy ≈ X/180 · % · /20") con el peso oficial y tus respuestas (≥ 20). Temario y consultorio cuentan Simulacro + Flash (`answerMap`).
+- [x] Historial "Tus simulacros": gráfico de los últimos 15 (meta 75 %) y "🔁 Repasar falladas" de cada uno (se guardan en las 15 últimas sesiones).
+- [x] `e2e_oficial.js` 15/15.
+
+### T-29 · Comodidad (Bloque 3) — **✅ HECHO 2026-12-01**
+- [x] Modo oscuro (automático/claro/oscuro, botón 🌙 en el encabezado) y tamaño de letra de las preguntas (A− a A++), en `serums_profile`.
+- [x] 🌟 Pregunta del día (oficial no vista, la misma todo el día) en la tira de Pacha.
+- [x] Comodín de racha: 1 día libre cada 7 no corta la racha.
+- [x] Atajos de teclado en el Flash: A–D / 1–4, Enter/→, ← (simulacro oficial).
+- [x] `e2e_b3.js` 16/16. Total de pruebas: 145/145.
+
 ### T-22 · 25 preguntas generadas de anemia (NTS 213) — **✅ HECHO 2026-12-01**
 - [x] `tools/_gen_anemia.json` → examen `GEN-ANEMIA` ("Práctica · Anemia NTS 213 · no oficiales"), cifras verificadas contra `normas/RM-251-2024-anemia.txt`. Banco: **3045**.
 - [x] 2024-II · Medicina II: revisado con `parse_examprazol.py` → sus 100 preguntas son las mismas de Medicina I con opciones reordenadas. **No se importa** (SERUMS oficial 2024+ queda completo en 500).

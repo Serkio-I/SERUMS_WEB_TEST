@@ -102,6 +102,7 @@ Scripts listos en `_tmp/pruebas/` (carpeta ignorada por git):
 - `e2e.js` → 28 checks (banco, marcas, certificación, mascota, colores, Desmarcar). Requiere el servidor en 8765.
 - `e2e_v2.js <carpeta>` → 28 checks del rediseño (feedback ✓/✕, CTA, Desmarcar+Deshacer, Flash, resultados, ENAM no oficial, 390 px).
 - `e2e_esp.js <carpeta>` → 15 checks de Mi consultorio (íconos, niveles, soñada, Médica/Médico/Especialista, `serums_profile`).
+- `e2e_multi.js` (9), `e2e_examenes.js` (9), `e2e_flash_ia.js` (5), `e2e_estudio.js` (20: repaso, dudé, ⭐, nota, filtros, buscador, respaldo), `e2e_oficial.js` (15: simulacro oficial, mapa, proyección, historial), `e2e_b3.js` (16: oscuro, letra, pregunta del día, comodín, teclado). Total esperado: 145/145.
 - `preview.js` → captura de las 5 caras de Doki en `$env:SHOT`.
 - `live.js` → espera a que GitHub Pages publique la versión nueva y la valida.
 
