@@ -1,34 +1,38 @@
-# Plan de trabajo — mañana (continuación del banco SERUMS)
+# Plan de trabajo — siguiente tanda (banco Salud Ocupacional + ENAM)
 
-Actualizado: **2026-11-30 (cierre ~18:00)**. Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`.
+Actualizado: **2026-12-01**. Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`.
 
-> ## ⏸️ PUNTO DE RETOMA (cierre 2026-11-30) — empezar directo acá, sin preguntar
-> - **Hoy cerró:** fix de producción del commit roto `b0409e9` (T-15 reimplementado limpio, `2c2481a`) ✅ · certificación por tema con medallas y % con colores (RN-30…33) ✅ · mascota **Pacha** (alpaca doctora animada, grande en Practicar y Progreso) publicada en `fbc06ed` y **verificada en vivo** ✅.
-> - **Subido:** todo commiteado y pusheado a `main`; GitHub Pages sirve la versión con Pacha.
-> - **Orden:** respaldos sueltos (`index_backup.html`, `*.bak-400.*`) movidos a `_tmp/respaldos/`; capturas `_preview_*.png` a `_tmp/capturas/`. Raíz limpia. Los cambios de cierre (`PLAN_MANANA.md`, `NOTES.md`, skill `serums-datos`) quedaron **sin commitear**: subirlos junto con el próximo commit. Temporales y pruebas Playwright en `_tmp/` (ignorado por git; scripts en `_tmp/pruebas/`).
-> - **Primer paso de mañana:** **importar 2024-II · Medicina II** (Paso 1 abajo) → banco a 600 → `sync_index.py` → `registro.py check` → e2e → commit/push solo si el usuario lo pide.
-> - **Después, en orden:** revisar etiquetado `TOPIC_KEYWORDS` (General = 395 de 500, muy alto: ampliar palabras clave para que más temas sean certificables) · T-08 casos borde · T-09 docs/tests · T-10 PWA · generar 25 de anemia.
-> - **Si el usuario da feedback de Pacha** (nombre/colores): eso va primero; tocar `mascotSVG`/`MOODS`/CSS y correr `_tmp/pruebas/preview.js` + `e2e.js`.
-> - **Antes de cualquier commit:** 1 solo `<script>`, 1 solo `<style>`, `node --check`, Playwright `_tmp/pruebas/e2e.js` (30 checks).
+> ## ⏸️ PUNTO DE RETOMA (2026-12-01) — empezar directo acá
+> - **Cerrado y publicado:** commit `185732d` en `main` y **verificado en vivo** en GitHub Pages.
+> - **Qué hay ahora:** **3020 preguntas** en dos secciones — **Salud Ocupacional** (500 SERUMS/ENCAPS) y **ENAM** (14 exámenes oficiales ASPEFAM 2020–2026, 2520). Panel por sección, práctica Simulacro | Flash, etiquetado por pregunta con exportar/importar JSON.
+> - **Clave ENAM:** no existe oficial; las respuestas son elaboradas (ExamPrazol) y la app lo avisa. No cambiar ese aviso.
+> - **Siguiente, en orden:**
+>   1. **Etiquetado manual asistido de ENAM** (2520 preguntas): empezar por las que caen en “General” (725 en todo el banco) y por `ENAM-2025-O` + `ENAM-2025-PRE` (se solapan 152). Flujo en `docs/06_ETIQUETADO.md`.
+>   2. **Importar 2024-II · Medicina II** (Paso 1 abajo) → Salud Ocupacional a 600.
+>   3. T-08 casos borde · T-09 docs/tests · T-10 PWA.
+> - **Si el usuario da feedback de Pacha** (nombre/colores): tocar `mascotSVG`/`MOODS`/CSS y correr `_tmp/pruebas/preview.js` + `e2e.js`.
+> - **Antes de cualquier commit:** 1 solo `<script>`, 1 solo `<style>`, `node --check`, `registro.py check` y Playwright.
+> - **Ojo con la caché:** si el usuario ve la versión vieja, `Ctrl+F5` (o abrir con `?v=fecha`).
 
 ## Estado al cerrar hoy
 
-- **500 preguntas** integradas y verificadas en la app (`index.html`).
-  - 2024-II · Medicina I: **100** (NUEVO, oficial, clave MINSA) ✅
-  - 2025-I: 100 · 2025-II: 100 · 2026-I: 100 · 2026-II: 100
-- App probada en navegador: 500 tarjetas, 6 pestañas (Todas + 5 exámenes), marcar→evaluar→IA, persistencia en `localStorage`, "Desmarcar" OK.
-- Verificaciones: `node --check` OK, 0 duplicados (`registro.py check`), 0 solape con los 4 exámenes previos.
+- **3020 preguntas** integradas y verificadas en la app (`index.html`).
+  - Salud Ocupacional: 2024-II-I, 2025-I, 2025-II, 2026-I, 2026-II (100 c/u) — **500**
+  - ENAM: 2020-E, 2020-O, 2021-E1, 2021-E2, 2023-O, 2024-E1, 2024-E2, 2024-O, 2025-E1, 2025-O, 2025-PRE, 2025-E2, 2026-E1, 2026-E2 (180 c/u) — **2520**
+- App probada en navegador (local y producción): secciones, chips por sección, marcar→evaluar→IA, persistencia, “Desmarcar”, Flash por tema, plan con 19 exámenes, etiquetado con guardar/automático/importar, 390 px sin overflow.
+- Verificaciones: `node --check` OK, 0 duplicados **dentro del mismo examen**, 152 repetidas entre exámenes conservadas.
 
 ## Cómo está armado (no romper)
 
 | Archivo | Rol |
 |---|---|
-| `serums_banco_data.js` | **Fuente única de datos** (`EXAMES`, 500 preguntas). |
+| `serums_banco_data.js` | **Fuente única de datos** (`EXAMES`, 3020 preguntas). |
 | `index.html` | App. Tiene los datos **embebidos** (autocontenida). |
-| `tools/registro.py` | `build` / `stats` / `check` / `import` + registro anti-solape. |
-| `tools/sync_index.py` | Re-embebe datos en `index.html` y regenera pestañas/etiquetas. **Correr SIEMPRE después de importar.** |
-| `tools/parse_examprazol.py` | Extrae preguntas de páginas `/rendir` de examprazol (oficiales, con clave). |
-| `banco_registro.json` | Registro de huellas SHA-1 (500). |
+| `tools/registro.py` | `build` / `stats` / `check` / `import` + registro anti-solape v2 (`EXAMEN:n`). |
+| `tools/sync_index.py` | Re-embebe datos en `index.html` y regenera etiquetas. **Correr SIEMPRE después de importar.** |
+| `tools/parse_examprazol.py` | Extrae preguntas de páginas `/rendir` de examprazol. |
+| `banco_registro.json` | Registro de huellas SHA-1 por examen (3020). |
+| `docs/06_ETIQUETADO.md` | Protocolo y taxonomía del etiquetado por pregunta. |
 | `normas/` | PDFs oficiales (NTS 246-2026 inmunizaciones, NTS 213-2024 anemia) + fichas coteadas. |
 
 ### Flujo estándar para sumar un examen oficial
