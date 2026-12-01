@@ -724,6 +724,33 @@
     html[data-theme="dark"] .area-btn.active, html[data-theme="dark"] .mode-btn.active, html[data-theme="dark"] .trato-switch button.active { background: var(--surface); color: var(--primary); }
     html[data-theme="dark"] .toast { background: #2e2a40; }
     html[data-theme="dark"] .ia-btn { color: #fff; }
+    /* T-36: clóset de Pacha */
+    .closet-wrap { display: flex; gap: 12px; align-items: flex-start; margin-top: 8px; }
+    .closet-preview { flex: 0 0 104px; height: 104px; border-radius: var(--r-lg); background: linear-gradient(135deg, var(--wool), var(--primary-soft)); display: grid; place-items: center; }
+    .closet-preview .mascot { width: 96px; height: 96px; }
+    .closet-list { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .closet-row { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border: 1px dashed var(--line); border-radius: var(--r-sm); }
+    .closet-row.got { border-style: solid; background: var(--surface); }
+    .cl-ic { font-size: 1.1rem; flex: 0 0 24px; text-align: center; }
+    .cl-body { flex: 1; min-width: 0; line-height: 1.2; }
+    .cl-body b { display: block; font-size: .78rem; color: var(--ink); }
+    .cl-body small { font-size: .68rem; color: var(--ink-2); }
+    .closet-row .q-tool { padding: 4px 9px; font-size: .7rem; }
+    /* T-34: ritmo */
+    .pace-line { margin: 6px auto 0; padding: 6px 12px; border-radius: var(--r-pill); font-size: .82rem; display: inline-block; }
+    .pace-line.ok { background: var(--ok-soft); } .pace-line.warn { background: var(--warn-soft); } .pace-line.bad { background: var(--bad-soft); }
+    .pace-head { font-size: .88rem; margin: 0 0 4px; color: var(--ink); }
+    .pace-head b { font-size: 1.15rem; }
+    .pace-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .pace-row { display: flex; align-items: center; gap: 8px; }
+    .pace-name { flex: 0 0 38%; font-size: .78rem; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .pace-name small { display: block; font-weight: 500; color: var(--ink-2); font-size: .66rem; }
+    .pace-bar { position: relative; flex: 1; height: 9px; border-radius: 9px; background: var(--surface-2); }
+    .pace-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 9px; transform-origin: left; animation: fxFill .9s var(--ease-out) both; }
+    .pace-bar i.ok { background: var(--ok); } .pace-bar i.warn { background: #ffbd2e; } .pace-bar i.bad { background: #ff5f57; }
+    .pace-bar em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); opacity: .5; }
+    .pace-s { flex: 0 0 42px; text-align: right; font-size: .84rem; }
+    .pace-s.ok { color: var(--ok); } .pace-s.warn { color: var(--warn); } .pace-s.bad { color: var(--bad); }
     /* T-33: Cuaderno de errores */
     .notebook-btn { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); text-align: left; cursor: pointer; box-shadow: var(--sh-1); color: var(--ink); }
     .notebook-btn .nbb-ic { font-size: 1.6rem; }
@@ -1036,6 +1063,17 @@
     </section><!-- /viewPracticar -->
 
     <section id="viewPlan" hidden>
+      <div class="card reminder-card">
+        <h2>📅 Recordatorio diario</h2>
+        <p class="muted">Crea un evento que se repite todos los días, con alarma, en el calendario de tu celular. Es un archivo que abre tu propio calendario: la app no envía nada.</p>
+        <div class="form-row">
+          <div class="field"><label for="remTime">Hora</label><input type="time" id="remTime" value="20:00"></div>
+          <div class="field"><label for="remMin">Duración</label>
+            <select id="remMin"><option value="20">20 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">1 hora</option></select>
+          </div>
+        </div>
+        <button class="btn-primary" id="remIcs" type="button">📅 Agregar a mi calendario</button>
+      </div>
       <div class="card">
         <h2>Mi plan de estudio</h2>
         <div id="planEmpty">
@@ -1171,10 +1209,25 @@
         <div class="freq-list" id="freqList"></div>
         <p class="muted" style="margin-top:8px">Toca un tema para practicar 10 preguntas: primero las que no has visto y las que fallaste.</p>
       </div>
+      <div class="card" id="paceCard" hidden>
+        <h2>⏱️ Tu ritmo</h2>
+        <p class="pace-head">Promedio por pregunta en tus Flash y simulacros: <b id="paceAvg"></b> <span class="muted">(meta ≤ 72 s)</span></p>
+        <p class="muted" id="paceMsg"></p>
+        <div class="pace-list" id="paceList"></div>
+      </div>
       <div class="card" id="historyCard" hidden>
         <h2>Tus simulacros</h2>
         <div class="history-chart" id="historyChart"></div>
         <div class="history-list" id="historyList"></div>
+      </div>
+      <div class="card closet-card">
+        <h2>🦙 El clóset de Pacha</h2>
+        <p class="muted" id="closetCount"></p>
+        <div class="closet-wrap">
+          <div class="closet-preview" id="closetPreview"></div>
+          <div class="closet-list" id="closetList"></div>
+        </div>
+        <p class="muted" style="margin-top:8px">Pacha gana accesorios con tus logros y los luce en toda la app y en tu Recap.</p>
       </div>
       <div class="card spec-card">
         <h2>Mi consultorio</h2>
@@ -2572,6 +2625,7 @@
       }
       card.appendChild(optsDiv);
       host.appendChild(card);
+      flash.qStart = Date.now(); // T-34: tiempo por pregunta
       const fb = document.getElementById("flashFeedback");
       if (fb) { fb.innerHTML = ""; fb.className = "flash-feedback"; }
       const next = document.getElementById("flashNext");
@@ -2602,7 +2656,8 @@
       const item = flash.items[flash.idx];
       const ok = picked === item.q.ans.letra;
       const prevDoubt = !!(flash.marks[flash.idx] && flash.marks[flash.idx].doubt);
-      flash.marks[flash.idx] = { picked: picked, correct: ok, answered: true, doubt: prevDoubt };
+      const prevMs = flash.marks[flash.idx] && flash.marks[flash.idx].ms;
+      flash.marks[flash.idx] = { picked: picked, correct: ok, answered: true, doubt: prevDoubt, ms: prevMs || Math.max(0, Date.now() - (flash.qStart || Date.now())) };
       // Las respuestas del Flash también cuentan para "preguntas de hoy" y la meta diaria (no tocan serums_marks)
       if (!restoring) trackAnswer(item.exam, item.q.n, ok);
       const fb = document.getElementById("flashFeedback");
@@ -2695,7 +2750,14 @@
         flash.recorded = true;
         const badKeys = flash.items.filter(function (it, i) { const m = flash.marks[i]; return !(m && m.answered && m.correct); }).map(function (it) { return it.exam + ":" + it.q.n; });
         const kind = flash.real ? "oficial" : flash.session ? "sesion" : flash.cert ? "cert" : flash.keysOverride ? "repaso" : (flashSelectedTopics().length ? "tema" : "flash");
-        recordFlashSession(okCount, total, flash.exams, Math.max(0, (flash.totalMs || 0) - (flash.remainingMs || 0)), { kind: kind, bad: badKeys });
+        const times = {};
+        flash.items.forEach(function (it, i) {
+          const m = flash.marks[i];
+          if (!m || !m.ms) return;
+          const g = ((it.q.meta || {}).area) || "Otras";
+          const t = times[g] || (times[g] = [0, 0]); t[0] += Math.min(m.ms, 600000); t[1]++;
+        });
+        recordFlashSession(okCount, total, flash.exams, Math.max(0, (flash.totalMs || 0) - (flash.remainingMs || 0)), { kind: kind, bad: badKeys, times: times });
       }
       const scoreEl = document.getElementById("flashScore");
       const pctScore = total ? Math.round((okCount / total) * 100) : 0;
@@ -2711,7 +2773,7 @@
           '<circle class="ring-bg" cx="60" cy="60" r="52" fill="none" stroke-width="12"/>' +
           '<circle class="ring-fg" cx="60" cy="60" r="52" fill="none" stroke-width="12" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-to="' + (C * (1 - pctScore / 100)).toFixed(1) + '"/></svg>' +
           '<div class="ring-txt"><div><div class="ring-pct">' + pctScore + '%</div><div class="ring-sub">' + okCount + ' de ' + total + ' correctas</div></div></div></div>' +
-          '<p class="done-line">' + escapeHtml(line) + '</p>';
+          '<p class="done-line">' + escapeHtml(line) + '</p>' + flashPaceLine();
         const fg = scoreEl.querySelector(".ring-fg");
         requestAnimationFrame(function () { requestAnimationFrame(function () { if (fg) fg.style.strokeDashoffset = fg.dataset.to; }); });
         if (!flash.cert && total >= 5 && pctScore >= 75) setTimeout(fxCelebrate, 350);
@@ -2826,6 +2888,7 @@
         } else topicEl.style.display = "none";
       }
       flashSetPhase("done");
+      checkNewGear();
       if (TTS_AUTO) ttsSpeak("Terminaste. " + okCount + " de " + total + " correctas.", true); else ttsStop();
       window.scrollTo({ top: 0, behavior: fxReduced() ? "auto" : "smooth" });
       flushToastQueue();
@@ -3333,6 +3396,7 @@
       saveProgress(p);
       renderTodayStrip();
       evaluateBadges();
+      checkNewGear();
       const pd = planDay(p, d);
       if (pd && (day.q || 0) === pd.target) {
         showToast("🎉 ¡Meta de hoy cumplida! Lo demás es extra. Descansar también es estudiar.", "gold");
@@ -3343,7 +3407,7 @@
     function recordFlashSession(ok, n, exams, ms, extra) {
       const p = loadProgress();
       const s = { t: Date.now(), n: n, ok: ok, exams: exams || [], ms: ms || 0 };
-      if (extra) { s.kind = extra.kind; s.bad = (extra.bad || []).slice(0, 200); }
+      if (extra) { s.kind = extra.kind; s.bad = (extra.bad || []).slice(0, 200); if (extra.times) s.times = extra.times; }
       p.sessions.push(s);
       if (p.sessions.length > 300) p.sessions = p.sessions.slice(-300);
       // Solo las 15 últimas guardan sus falladas (para no llenar el almacenamiento)
@@ -3769,8 +3833,10 @@
       }
       return '<polygon' + (cls ? ' class="' + cls + '"' : '') + ' points="' + pts.trim() + '" fill="' + fill + '"/>';
     }
-    function mascotSVG(mood) {
+    function mascotSVG(mood, gear) {
       const INK = "#2d2a3e", WOOL = "#fff1de", TUFT = "#fbe0bd", LINE = "#ead6b8", VIOLET = "#8b7cf6", TEAL = "#2bb3a3";
+      gear = gear || {}; // T-36: accesorios que Pacha gana con tus logros
+      const STETH = gear.esteto ? "#c9a227" : "#3e3a5a";
       const ink = 'stroke="' + INK + '" stroke-linecap="round" stroke-linejoin="round" fill="none"';
       const blush = '<ellipse cx="43.5" cy="55.5" rx="4.2" ry="2.5" fill="#ffb39a" opacity=".55"/><ellipse cx="76.5" cy="55.5" rx="4.2" ry="2.5" fill="#ffb39a" opacity=".55"/>';
       const openEyes = '<g class="mc-eyes">' +
@@ -3823,16 +3889,23 @@
           '<path d="M52 88.5 L60 103 L68 88.5 Q60 92 52 88.5 Z" fill="' + VIOLET + '"/>' +
           '<path d="M52 88.5 L56.5 116 M68 88.5 L63.5 116" stroke="#e3dcf2" stroke-width="1.6" fill="none"/>' +
           '<rect x="73" y="100" width="13" height="8" rx="2" fill="' + TEAL + '"/><rect x="75.5" y="103.2" width="8" height="1.6" rx=".8" fill="#fff"/>' +
+          (gear.estrella ? svgStar(79.5, 94, 3.6, "#f1c40f") : "") +
+          (gear.pin ? '<circle cx="40.5" cy="99" r="4.6" fill="' + gear.pin + '" stroke="#fff" stroke-width="1.2"/>' + svgStar(40.5, 99, 2.2, "#fff") : "") +
           // cabeza y copete de lana
           '<ellipse cx="60" cy="50" rx="24.5" ry="22.5" fill="' + WOOL + '" stroke="' + LINE + '" stroke-width="1.2"/>' +
           '<g fill="' + TUFT + '" stroke="' + LINE + '" stroke-width="1"><circle cx="49.5" cy="31" r="7.5"/><circle cx="71" cy="31" r="7.5"/><circle cx="56.5" cy="25.5" r="8.5"/><circle cx="64.5" cy="25.5" r="8.5"/><circle cx="60.5" cy="31.5" r="8"/></g>' +
           svgStar(73.5, 23.5, 4.2, VIOLET) +
+          (gear.gorro ? '<path d="M37 35 C37 21 47 14.5 60 14.5 C73 14.5 83 21 83 35 C75.5 31 68 29.6 60 29.6 C52 29.6 44.5 31 37 35 Z" fill="' + TEAL + '" stroke="#1f8f83" stroke-width="1"/>' +
+            '<path d="M37.5 34 C45 30.4 52 29.3 60 29.3 C68 29.3 75 30.4 82.5 34" stroke="#fff" stroke-width="1.6" fill="none" opacity=".75"/>' +
+            '<g fill="#fff" opacity=".8"><circle cx="49" cy="22" r="1.1"/><circle cx="58" cy="19" r="1.1"/><circle cx="67" cy="20.5" r="1.1"/><circle cx="74" cy="25" r="1.1"/><circle cx="44" cy="27" r="1.1"/></g>' : "") +
           '<ellipse cx="60" cy="61" rx="12.5" ry="9.5" fill="#fffaf3"/>' +
           face +
           '<ellipse cx="57.6" cy="57.4" rx="1.3" ry=".95" fill="' + INK + '"/><ellipse cx="62.4" cy="57.4" rx="1.3" ry=".95" fill="' + INK + '"/>' +
+          (gear.lentes ? '<g fill="#ffffff" fill-opacity=".18" stroke="' + INK + '" stroke-width="1.7"><circle cx="49" cy="47" r="6.9"/><circle cx="71" cy="47" r="6.9"/></g>' +
+            '<path d="M55.9 46.4 Q60 44.6 64.1 46.4 M42.1 45.8 L37.2 43.8 M77.9 45.8 L82.8 43.8" stroke="' + INK + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>' : "") +
           // estetoscopio
-          '<g class="mc-steth"><path d="M47.5 84 Q43.5 101 56 103 Q66.5 104.5 68 95.5" stroke="#3e3a5a" stroke-width="3" stroke-linecap="round" fill="none"/>' +
-            '<circle cx="68.2" cy="93.6" r="4.6" fill="#d9d4f0" stroke="#3e3a5a" stroke-width="1.8"/><circle cx="68.2" cy="93.6" r="1.6" fill="#3e3a5a"/></g>' +
+          '<g class="mc-steth"><path d="M47.5 84 Q43.5 101 56 103 Q66.5 104.5 68 95.5" stroke="' + STETH + '" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+            '<circle cx="68.2" cy="93.6" r="4.6" fill="' + (gear.esteto ? "#ffe08a" : "#d9d4f0") + '" stroke="' + STETH + '" stroke-width="1.8"/><circle cx="68.2" cy="93.6" r="1.6" fill="' + STETH + '"/></g>' +
         '</g>' +
         front +
         '</svg>';
@@ -3861,7 +3934,7 @@
     }
     function mascotHTML(p, size) {
       const m = moodFor(p);
-      return '<span class="mascot m-' + m + (size ? " " + size : "") + '" role="img" aria-label="' + MOODS[m].label + '" title="' + MASCOT_NAME + '">' + mascotSVG(m) + '</span>';
+      return '<span class="mascot m-' + m + (size ? " " + size : "") + '" role="img" aria-label="' + MOODS[m].label + '" title="' + MASCOT_NAME + '">' + mascotSVG(m, pachaGear(p)) + '</span>';
     }
 
     function renderTodayStrip() {
@@ -3959,6 +4032,8 @@
       if (edi) { edi.value = examDateOf(activeArea) || ""; setText("examDateLabel", "Fecha de tu " + (activeArea === "enam" ? "ENAM" : "SERUMS")); }
       renderProjection();
       renderHistory();
+      renderPace();
+      renderCloset();
       renderSpecialties();
       renderBackupInfo();
       renderTtsInfo();
@@ -4732,7 +4807,7 @@
         wrapLines(x, slide.quote, W - 480).slice(0, 4).forEach(function (l, i) { x.fillText(l, 80, H - 360 + i * 60); });
       }
       // Pacha abajo a la derecha, sobre su círculo
-      const img = await svgImage(mascotSVG(slide.mood || "super"));
+      const img = await svgImage(mascotSVG(slide.mood || "super", pachaGear()));
       if (img) x.drawImage(img, W - 400, H - 470, 360, 360);
       x.font = "700 34px " + RECAP_FONT; x.fillStyle = T.sub;
       x.fillText(new Date().toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric" }), 80, H - 80);
@@ -5004,6 +5079,135 @@
       renderTodayStrip();
     }
 
+    // ===================== T-36: Pacha evoluciona (accesorios por logros) =====================
+    const PACHA_GEAR = [
+      { id: "lentes", icon: "👓", name: "Lentes de estudio", req: "Responde 50 preguntas" },
+      { id: "gorro", icon: "🧢", name: "Gorro quirúrgico", req: "Llega a una racha de 7 días" },
+      { id: "estrella", icon: "⭐", name: "Estrella dorada en la bata", req: "Gana 5 medallas" },
+      { id: "pin", icon: "📍", name: "Pin de tu especialidad soñada", req: "Elige tu especialidad soñada y llega a «En práctica» en ella" },
+      { id: "esteto", icon: "🩺", name: "Estetoscopio dorado", req: "Saca 75 % o más en un simulacro oficial" }
+    ];
+    function gearUnlocked(p) {
+      p = p || loadProgress();
+      const prof = loadProfile();
+      const t = totalsFromDaily(p);
+      const best = Math.max((p.best || {}).activity || 0, activityStreak(p));
+      const nBadges = Object.keys(p.badges || {}).length;
+      let favLv = 0;
+      if (prof.fav) ["salud", "enam"].forEach(function (a) { const s = specStats(a)[prof.fav]; if (s && s.level > favLv) favLv = s.level; });
+      const mock75 = (p.sessions || []).some(function (s) { return s.kind === "oficial" && s.n && s.ok / s.n >= 0.75; });
+      return { lentes: t.q >= 50, gorro: best >= 7, estrella: nBadges >= 5, pin: !!prof.fav && favLv >= 2, esteto: mock75 };
+    }
+    function pachaGear(p) {
+      const un = gearUnlocked(p), off = loadProfile().gearOff || {}, prof = loadProfile();
+      const g = {};
+      PACHA_GEAR.forEach(function (it) { if (un[it.id] && !off[it.id]) g[it.id] = true; });
+      if (g.pin) g.pin = (SPEC_ART[prof.fav] || SPEC_ART.General).c;
+      return g;
+    }
+    // Avisa cuando Pacha estrena algo (una sola vez por accesorio)
+    function checkNewGear() {
+      const un = gearUnlocked();
+      const prof = loadProfile(); prof.gearSeen = prof.gearSeen || {};
+      const nuevos = PACHA_GEAR.filter(function (it) { return un[it.id] && !prof.gearSeen[it.id]; });
+      if (!nuevos.length) return;
+      nuevos.forEach(function (it) { prof.gearSeen[it.id] = new Date().toISOString(); });
+      saveProfile(prof);
+      nuevos.forEach(function (it) { showToast("🦙 ¡Pacha estrenó " + it.icon + " " + it.name + "! Míralo en Progreso › El clóset de Pacha.", "gold"); });
+      if (flash.phase !== "exam") fxCelebrate();
+    }
+    function renderCloset() {
+      const host = document.getElementById("closetList");
+      if (!host) return;
+      const un = gearUnlocked(), off = loadProfile().gearOff || {};
+      const pv = document.getElementById("closetPreview");
+      if (pv) pv.innerHTML = '<span class="mascot m-feliz">' + mascotSVG("feliz", pachaGear()) + "</span>";
+      const got = PACHA_GEAR.filter(function (it) { return un[it.id]; }).length;
+      setText("closetCount", got + " de " + PACHA_GEAR.length + " accesorios");
+      host.innerHTML = PACHA_GEAR.map(function (it) {
+        const has = un[it.id], wearing = has && !off[it.id];
+        return '<div class="closet-row' + (has ? " got" : "") + '"><span class="cl-ic">' + (has ? it.icon : "🔒") + "</span>" +
+          '<span class="cl-body"><b>' + escapeHtml(it.name) + "</b><small>" + (has ? (wearing ? "Lo lleva puesto" : "Guardado en el clóset") : escapeHtml(it.req)) + "</small></span>" +
+          (has ? '<button type="button" class="q-tool' + (wearing ? " on" : "") + '" data-gear="' + it.id + '">' + (wearing ? "Quitar" : "Ponérselo") + "</button>" : "") + "</div>";
+      }).join("");
+    }
+
+    // ===================== T-35: Recordatorio diario en el calendario del celular (.ics generado en la app) =====================
+    function icsEscape(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+    function buildReminderIcs(time, mins) {
+      const pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      const hm = String(time || "20:00").split(":");
+      const d = new Date(); d.setHours(parseInt(hm[0], 10) || 20, parseInt(hm[1], 10) || 0, 0, 0);
+      if (d < new Date()) d.setDate(d.getDate() + 1); // empieza hoy si aún no pasó la hora; si no, mañana
+      const start = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
+      const now = new Date();
+      const stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + "T" + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + "Z";
+      const exName = activeArea === "enam" ? "ENAM" : "SERUMS";
+      return [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pacha Med//Recordatorio//ES", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        "UID:pacha-med-" + now.getTime() + "@pacha-med.local",
+        "DTSTAMP:" + stamp,
+        "DTSTART:" + start,
+        "DURATION:PT" + (parseInt(mins, 10) || 30) + "M",
+        "RRULE:FREQ=DAILY",
+        "SUMMARY:" + icsEscape("📚 Estudiar con Pacha · " + exName),
+        "DESCRIPTION:" + icsEscape("Tu sesión de hoy te espera en Pacha Med. Una pregunta ya es avance. 💪"),
+        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEscape("Hora de estudiar con Pacha"), "TRIGGER:-PT0M", "END:VALARM",
+        "END:VEVENT", "END:VCALENDAR", ""
+      ].join("\r\n");
+    }
+    function downloadReminder() {
+      const t = (document.getElementById("remTime") || {}).value || "20:00";
+      const m = (document.getElementById("remMin") || {}).value || "30";
+      const pr = loadProfile(); pr.remTime = t; pr.remMin = m; saveProfile(pr);
+      const blob = new Blob([buildReminderIcs(t, m)], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "pacha-med-recordatorio.ics";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      showToast("📅 Abre el archivo descargado y tu calendario creará el recordatorio diario de las " + t + ".", "ok");
+    }
+
+    // ===================== T-34: Dónde te demoras (ritmo por pregunta, meta 72 s) =====================
+    function flashPaceLine() {
+      let sum = 0, n = 0;
+      Object.keys(flash.marks || {}).forEach(function (i) { const m = flash.marks[i]; if (m && m.ms) { sum += Math.min(m.ms, 600000); n++; } });
+      if (!n) return "";
+      const avg = Math.round(sum / n / 1000);
+      const cls = avg <= 60 ? "ok" : avg <= 72 ? "warn" : "bad";
+      return '<p class="pace-line ' + cls + '">⏱️ Promedio <b>' + avg + " s</b> por pregunta · meta del examen ≤ 72 s" + (avg > 72 ? " · ¡apura un poquito!" : avg <= 45 ? " · ¡vas sobrada!" : "") + "</p>";
+    }
+    function renderPace() {
+      const host = document.getElementById("paceList");
+      const card = document.getElementById("paceCard");
+      if (!host) return;
+      const agg = {};
+      let sum = 0, n = 0;
+      (loadProgress().sessions || []).slice(-30).forEach(function (s) {
+        Object.keys(s.times || {}).forEach(function (g) {
+          const t = s.times[g]; const a = agg[g] || (agg[g] = [0, 0]); a[0] += t[0]; a[1] += t[1]; sum += t[0]; n += t[1];
+        });
+      });
+      const validAreas = {}; (OFFICIAL_AREAS[activeArea] || { areas: [] }).areas.forEach(function (a) { validAreas[a.area] = a.tema; });
+      const rows = Object.keys(agg).filter(function (g) { return validAreas[g] && agg[g][1] >= 3; })
+        .map(function (g) { return { g: g, avg: agg[g][0] / agg[g][1] / 1000, n: agg[g][1], tema: validAreas[g] }; })
+        .sort(function (a, b) { return b.avg - a.avg; });
+      if (card) card.hidden = n < 5;
+      if (n < 5) return;
+      const avg = Math.round(sum / n / 1000);
+      setText("paceAvg", avg + " s");
+      setText("paceMsg", rows.length && rows[0].avg > 60 ? "Donde más te demoras: " + rows[0].g + " (≈ " + Math.round(rows[0].avg) + " s). Practícala en Flash para ganar soltura." : "Vas a buen ritmo para el examen (meta ≤ 72 s por pregunta).");
+      host.innerHTML = rows.map(function (r) {
+        const s = Math.round(r.avg), w = Math.min(100, Math.round(r.avg / 90 * 100));
+        const cls = s <= 60 ? "ok" : s <= 72 ? "warn" : "bad";
+        return '<div class="pace-row" style="--sc:' + (SPEC_ART[r.tema] || SPEC_ART.General).c + '">' + specArt(r.tema, "sm") +
+          '<span class="pace-name">' + escapeHtml(r.g) + "<small>" + r.n + " respondidas</small></span>" +
+          '<span class="pace-bar"><i class="' + cls + '" style="width:' + w + '%"></i><em style="left:' + Math.round(72 / 90 * 100) + '%"></em></span>' +
+          '<b class="pace-s ' + cls + '">' + s + " s</b></div>";
+      }).join("");
+    }
+
     // ===================== T-33: Cuaderno de errores (imprimible / PDF con la impresión del propio celular) =====================
     let NB = { sets: { bad: true, doubt: true, star: true, note: true } };
     function notebookItems() {
@@ -5152,6 +5356,18 @@
     }
 
     function bindStudyTools() {
+      const cll = document.getElementById("closetList");
+      if (cll) cll.addEventListener("click", function (ev) {
+        const b = ev.target.closest("[data-gear]"); if (!b) return;
+        const pr = loadProfile(); pr.gearOff = pr.gearOff || {}; pr.gearOff[b.dataset.gear] = !pr.gearOff[b.dataset.gear]; saveProfile(pr);
+        renderCloset(); renderTodayStrip();
+        const av = document.getElementById("companionAvatar"); if (av) av.innerHTML = mascotHTML(loadProgress());
+      });
+      const ri = document.getElementById("remIcs");
+      if (ri) ri.addEventListener("click", downloadReminder);
+      const prR = loadProfile();
+      if (prR.remTime && document.getElementById("remTime")) document.getElementById("remTime").value = prR.remTime;
+      if (prR.remMin && document.getElementById("remMin")) document.getElementById("remMin").value = prR.remMin;
       const fl = document.getElementById("freqList");
       if (fl) fl.addEventListener("click", function (ev) { const r = ev.target.closest(".freq-row"); if (r) startGroupFlash(r.dataset.group); });
       const ed = document.getElementById("examDateInput");
