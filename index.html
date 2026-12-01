@@ -648,6 +648,38 @@
     .due-pill .arrow { margin-left: auto; }
     .backup-info { margin: 0 0 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--ok-soft); color: var(--ink); font-size: .84rem; line-height: 1.45; }
     .backup-info.warn { background: var(--warn-soft); }
+    /* Bloque 2 (T-28): simulacro oficial, nota proyectada, historial */
+    .official-mock { display: flex; align-items: center; gap: 12px; width: 100%; margin: 6px 0 16px; padding: 14px; border: 0; border-radius: var(--r-md); background: linear-gradient(135deg, #2d2a3e, #4a3fb8); color: #fff; text-align: left; cursor: pointer; box-shadow: var(--sh-2); transition: transform .12s var(--ease-out); }
+    .official-mock:active { transform: scale(.98); }
+    .official-mock .om-ic { font-size: 1.6rem; }
+    .official-mock b { display: block; font-size: .95rem; }
+    .official-mock small { display: block; font-size: .74rem; opacity: .85; margin-top: 2px; }
+    .official-mock .arrow { margin-left: auto; font-size: 1.1rem; }
+    .official-proj { margin: 10px 0 12px; padding: 12px 14px; border-radius: var(--r-md); background: linear-gradient(120deg, var(--primary-soft), var(--teal-soft)); font-size: .84rem; line-height: 1.45; color: var(--ink); }
+    .official-proj .proj-k { display: block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); }
+    .official-proj .proj-v { display: block; font-size: 1rem; margin: 2px 0 4px; }
+    .official-proj .proj-v b { font-size: 1.35rem; }
+    .official-proj .proj-n { display: block; font-size: .72rem; color: var(--ink-2); }
+    .flash-nav { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+    .flash-nav[hidden], .flash-map[hidden] { display: none; }
+    .flash-nav button:disabled { opacity: .4; }
+    #flashFlag.on { background: var(--bad-soft); border-color: #f3c9c4; color: var(--bad); }
+    .flash-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 5px; margin: 0 0 12px; max-height: 220px; overflow-y: auto; padding: 2px; }
+    .map-q { height: 34px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); font-size: .74rem; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+    .map-q.done { background: var(--primary-soft); border-color: #d8d0ff; color: var(--primary); }
+    .map-q.flag { box-shadow: inset 0 -3px 0 var(--bad); }
+    .map-q.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+    #flashPhaseExam.real #flashFeedback:empty::before { content: "Elige una opción o pasa a la siguiente; puedes volver con el mapa."; }
+    .flash-feedback.saved { background: var(--primary-soft); color: var(--ink); }
+    .history-chart svg { width: 100%; height: 70px; display: block; }
+    .history-chart .h-line { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .history-chart .h-dot { fill: var(--surface); stroke: var(--primary); stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .history-chart .h-goal { stroke: var(--ok); stroke-dasharray: 4 4; stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .history-chart .h-legend { display: block; font-size: .7rem; color: var(--ink-2); margin: 4px 0 8px; }
+    .hist-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .hist-k { flex: 1; min-width: 0; font-size: .86rem; font-weight: 700; color: var(--ink); }
+    .hist-k small { display: block; font-weight: 500; font-size: .72rem; color: var(--ink-2); }
+    .hist-row b.pct { font-size: 1rem; }
     /* Flash: temas de opción múltiple */
     .flash-hint-inline { font-weight: 500; color: var(--ink-2); font-size: .78rem; }
     .chip-check { margin-left: 2px; font-weight: 800; }
@@ -786,7 +818,8 @@
 
     <section id="viewFlash" class="view-flash" hidden>
       <div id="flashPhaseConfig" class="flash-phase">
-        <h2>⚡ Modo Flash</h2><p class="muted" style="margin:-6px 0 14px">Como el examen real: preguntas al azar, 72 s cada una.</p>
+        <h2>⚡ Modo Flash</h2><p class="muted" style="margin:-6px 0 14px">Preguntas al azar, 72 s cada una.</p>
+        <button type="button" class="official-mock" id="flashOfficialBtn"><span class="om-ic">🎓</span><span><b>Simulacro oficial</b><small>Armado con el peso del temario · sin ver respuestas hasta entregar</small></span><span class="arrow">→</span></button>
         <div class="flash-field">
           <div class="flash-label">Cantidad de preguntas</div>
           <div class="flash-q-row">
@@ -819,6 +852,12 @@
           <span id="flashTimer" class="flash-timer">24:00</span>
         </div>
         <div class="flash-progress"><div id="flashProgressBar" class="flash-progress-bar"></div></div>
+        <div class="flash-nav" id="flashNav" hidden>
+          <button type="button" class="q-tool" id="flashPrev">← Anterior</button>
+          <button type="button" class="q-tool" id="flashFlag">🚩 Revisar después</button>
+          <button type="button" class="q-tool" id="flashMapBtn">🗺 Mapa</button>
+        </div>
+        <div class="flash-map" id="flashMap" hidden></div>
         <div id="flashCardHost"></div>
         <div id="flashFeedback" class="flash-feedback"></div>
         <button type="button" id="flashNext" class="flash-next" hidden>Siguiente →</button>
@@ -969,8 +1008,15 @@
       <div class="card official-card" id="officialCard">
         <h2>Temario oficial</h2>
         <p class="muted" id="officialSrc"></p>
+        <div class="official-proj" id="officialProj"></div>
+        <button type="button" class="official-mock" id="officialMockBtn"><span class="om-ic">🎓</span><span><b>Rendir simulacro oficial</b><small>Con el mismo peso por área que el examen real</small></span><span class="arrow">→</span></button>
         <p class="official-prio" id="officialPrio" hidden></p>
         <div class="off-list" id="officialList"></div>
+      </div>
+      <div class="card" id="historyCard" hidden>
+        <h2>Tus simulacros</h2>
+        <div class="history-chart" id="historyChart"></div>
+        <div class="history-list" id="historyList"></div>
       </div>
       <div class="card spec-card">
         <h2>Mi consultorio</h2>
@@ -2306,11 +2352,22 @@
       if (fb) { fb.innerHTML = ""; fb.className = "flash-feedback"; }
       const next = document.getElementById("flashNext");
       if (next) { next.hidden = true; next.disabled = true; }
-      if (counter) counter.textContent = "Pregunta " + (flash.idx + 1) + " / " + flash.n;
+      if (counter) counter.textContent = (flash.real ? "🎓 " : "") + "Pregunta " + (flash.idx + 1) + " / " + flash.n;
       if (bar) bar.style.width = String(((flash.idx + 1) / flash.n) * 100) + "%";
+      // Al volver a una pregunta ya respondida (simulacro oficial), se restaura la selección
+      const prevM = flash.marks[flash.idx];
+      if (prevM && prevM.answered) {
+        const el = host.querySelector('.flash-opt[data-l="' + prevM.picked + '"]');
+        if (el) { el.classList.add("selected"); flashEvaluateMark(true); }
+      }
+      if (flash.real && next) {
+        next.hidden = false; next.disabled = false;
+        next.textContent = (flash.idx + 1 >= flash.items.length) ? "📨 Entregar simulacro" : "Siguiente →";
+      }
+      renderFlashNav();
     }
 
-    function flashEvaluateMark() {
+    function flashEvaluateMark(restoring) {
       const host = document.getElementById("flashCardHost");
       if (!host) return;
       const pickedEl = host.querySelector(".opt.flash-opt.selected");
@@ -2322,9 +2379,18 @@
       const prevDoubt = !!(flash.marks[flash.idx] && flash.marks[flash.idx].doubt);
       flash.marks[flash.idx] = { picked: picked, correct: ok, answered: true, doubt: prevDoubt };
       // Las respuestas del Flash también cuentan para "preguntas de hoy" y la meta diaria (no tocan serums_marks)
-      trackAnswer(item.exam, item.q.n, ok);
-      fxSession(ok);
+      if (!restoring) trackAnswer(item.exam, item.q.n, ok);
       const fb = document.getElementById("flashFeedback");
+      if (flash.real) {
+        // Simulacro oficial: como el examen real, no se dice si acertó hasta entregar
+        if (fb) { fb.className = "flash-feedback saved"; fb.textContent = "✔ Respuesta guardada (" + picked + "). Puedes cambiarla, volver atrás o seguir."; }
+        host.querySelectorAll(".opt.flash-opt").forEach(function (o) { o.classList.remove("correct", "wrong"); });
+        const nx = document.getElementById("flashNext");
+        if (nx) { nx.hidden = false; nx.disabled = false; }
+        renderFlashNav();
+        return;
+      }
+      if (!restoring) fxSession(ok);
       if (fb) {
         fb.innerHTML = "";
         fb.className = "flash-feedback " + (ok ? "ok" : "bad");
@@ -2340,12 +2406,13 @@
       }
       host.querySelectorAll(".opt.flash-opt").forEach(function (o) { o.classList.remove("correct", "wrong"); });
       if (pickedEl) pickedEl.classList.add(ok ? "correct" : "wrong");
-      fxAnswer(host, pickedEl, ok, null);
+      if (!restoring) fxAnswer(host, pickedEl, ok, null);
       const next = document.getElementById("flashNext");
       if (next) {
         next.hidden = false; next.disabled = false;
         next.textContent = (flash.idx + 1 >= flash.items.length) ? "Ver mi resultado" : "Siguiente →";
       }
+      renderFlashNav();
     }
 
     function flashMark() {
@@ -2359,7 +2426,7 @@
     }
 
     function flashNext() {
-      if (flash.idx + 1 >= flash.items.length) { flashFinish(); return; }
+      if (flash.idx + 1 >= flash.items.length) { if (flash.real) flashSubmit(); else flashFinish(); return; }
       flash.idx = flash.idx + 1;
       flash.picked = null;
       flashRenderExam();
@@ -2400,7 +2467,9 @@
           if (m && m.answered) srsAnswer(it.exam + ":" + it.q.n, !!m.correct, !!m.doubt);
         });
         flash.recorded = true;
-        recordFlashSession(okCount, total, flash.exams, Math.max(0, (flash.totalMs || 0) - (flash.remainingMs || 0)));
+        const badKeys = flash.items.filter(function (it, i) { const m = flash.marks[i]; return !(m && m.answered && m.correct); }).map(function (it) { return it.exam + ":" + it.q.n; });
+        const kind = flash.real ? "oficial" : flash.cert ? "cert" : flash.keysOverride ? "repaso" : (flashSelectedTopics().length ? "tema" : "flash");
+        recordFlashSession(okCount, total, flash.exams, Math.max(0, (flash.totalMs || 0) - (flash.remainingMs || 0)), { kind: kind, bad: badKeys });
       }
       const scoreEl = document.getElementById("flashScore");
       const pctScore = total ? Math.round((okCount / total) * 100) : 0;
@@ -2511,18 +2580,21 @@
       } else if (topicEl) {
         // Varios temas: desglose por tema, el más flojo primero
         const selT = flashSelectedTopics();
-        if (selT.length > 1) {
+        if (flash.real || selT.length > 1) {
           const per = {};
+          const offTema = {};
+          (OFFICIAL_AREAS[activeArea] || { areas: [] }).areas.forEach(function (a) { offTema[a.area] = a.tema; });
           flash.items.forEach(function (it, i) {
-            const r = per[it.tema] || (per[it.tema] = { ok: 0, n: 0 });
+            const g = flash.real ? (((it.q.meta || {}).area) || "Otras") : it.tema;
+            const r = per[g] || (per[g] = { ok: 0, n: 0 });
             r.n++;
             const m = flash.marks[i];
             if (m && m.answered && m.correct) r.ok++;
           });
           const rows = Object.keys(per).sort(function (a, b) { return per[a].ok / per[a].n - per[b].ok / per[b].n; });
-          topicEl.innerHTML = "<b>Por tema</b><br>" + rows.map(function (t) {
+          topicEl.innerHTML = "<b>" + (flash.real ? "Por área del temario oficial" : "Por tema") + "</b><br>" + rows.map(function (t) {
             const r = per[t], pc = Math.round(r.ok / r.n * 100);
-            return '<span class="topic-res">' + specArt(t, "sm") + " " + escapeHtml(t) + ': <b class="pct ' + pctLevel(pc) + '">' + r.ok + "/" + r.n + "</b></span>";
+            return '<span class="topic-res">' + specArt(flash.real ? (offTema[t] || "General") : t, "sm") + " " + escapeHtml(t) + ': <b class="pct ' + pctLevel(pc) + '">' + r.ok + "/" + r.n + "</b></span>";
           }).join("") + (rows.length ? '<span class="topic-tip">Refuerza primero: <b>' + escapeHtml(rows[0]) + "</b></span>" : "");
           topicEl.style.display = "block";
         } else topicEl.style.display = "none";
@@ -2543,6 +2615,7 @@
       flash.cert = null;
       flash.offArea = null;
       flash.keysOverride = null;
+      flash.real = false; flash.flags = {};
       flashRenderConfig();
       flashRenderTopics();
     }
@@ -2551,6 +2624,7 @@
       flash.phase = "config";
       flash.offArea = null;
       flash.keysOverride = null;
+      flash.real = false; flash.flags = {};
       flash.n = 20;
       flash.exams = [];
       flash.topic = null; flash.topics = [];
@@ -3046,10 +3120,14 @@
       }
     }
 
-    function recordFlashSession(ok, n, exams, ms) {
+    function recordFlashSession(ok, n, exams, ms, extra) {
       const p = loadProgress();
-      p.sessions.push({ t: Date.now(), n: n, ok: ok, exams: exams || [], ms: ms || 0 });
+      const s = { t: Date.now(), n: n, ok: ok, exams: exams || [], ms: ms || 0 };
+      if (extra) { s.kind = extra.kind; s.bad = (extra.bad || []).slice(0, 200); }
+      p.sessions.push(s);
       if (p.sessions.length > 300) p.sessions = p.sessions.slice(-300);
+      // Solo las 15 últimas guardan sus falladas (para no llenar el almacenamiento)
+      p.sessions.forEach(function (x, i) { if (i < p.sessions.length - 15) delete x.bad; });
       saveProgress(p);
       evaluateBadges();
     }
@@ -3621,6 +3699,8 @@
       const av = document.getElementById("companionAvatar");
       if (av) av.innerHTML = mascotHTML(p);
       renderOfficial();
+      renderProjection();
+      renderHistory();
       renderSpecialties();
       renderBackupInfo();
       fxCountUp(document.getElementById("statQuestions"), t.q);
@@ -4049,7 +4129,194 @@
         : (days === 0 ? "Último respaldo: hoy. ¡Bien!" : "Último respaldo: hace " + days + (days === 1 ? " día." : " días.") + (days >= 7 ? " Te conviene uno nuevo." : ""));
     }
 
+    // ===================== Bloque 2 (T-28): simulacro oficial, nota proyectada, historial =====================
+    // Última respuesta conocida por pregunta (Simulacro + Flash): días del progreso (lo más reciente manda) + marcas antiguas.
+    function answerMap() {
+      const p = loadProgress(), m = {};
+      Object.keys(p.daily || {}).sort().forEach(function (d) {
+        const ks = (p.daily[d] || {}).keys || {};
+        Object.keys(ks).forEach(function (k) { m[k] = ks[k] ? 1 : 0; });
+      });
+      const marks = getMarks(), idx = qIndex();
+      Object.keys(marks).forEach(function (k) {
+        const q = idx[k];
+        if (q && marks[k] && marks[k].picked && !(k in m)) m[k] = marks[k].picked === q.ans.letra ? 1 : 0;
+      });
+      return m;
+    }
+    function officialExamsOf(area) {
+      return examsOfArea(area).filter(function (e) { return e !== "ENAM-BANCO-SELECTO" && e.indexOf("GEN-") !== 0; });
+    }
+    // Arma el simulacro con el peso oficial (ENAM: tabla ASPEFAM; SERUMS: 100 repartidas según los bloques del banco), primero lo no visto.
+    function buildOfficialMock(area) {
+      const seen = answerMap();
+      const pools = {};
+      officialExamsOf(area).forEach(function (e) {
+        (EXAMES[e] || []).forEach(function (q) {
+          const a = (q.meta || {}).area;
+          if (!a || (q.meta || {}).repetida_de) return;
+          (pools[a] = pools[a] || []).push(e + ":" + q.n);
+        });
+      });
+      let plan;
+      if (area === "enam") plan = OFFICIAL_AREAS.enam.areas.map(function (a) { return [a.area, a.n]; });
+      else {
+        const blocks = OFFICIAL_AREAS.salud.areas.map(function (a) { return a.area; });
+        const tot = blocks.reduce(function (s, b) { return s + ((pools[b] || []).length); }, 0) || 1;
+        plan = blocks.map(function (b) { return [b, Math.round(100 * ((pools[b] || []).length) / tot)]; });
+        const diff = 100 - plan.reduce(function (s, x) { return s + x[1]; }, 0);
+        plan.sort(function (a, b) { return b[1] - a[1]; }); plan[0][1] += diff;
+      }
+      const keys = [];
+      plan.forEach(function (pl) {
+        const pool = flashShuffle(pools[pl[0]] || []);
+        pool.sort(function (a, b) { return (a in seen ? 1 : 0) - (b in seen ? 1 : 0); });
+        Array.prototype.push.apply(keys, pool.slice(0, pl[1]));
+      });
+      return flashShuffle(keys);
+    }
+    function startOfficialMock() {
+      const keys = buildOfficialMock(activeArea);
+      if (!keys.length) { showToast("Aún no hay preguntas etiquetadas para armar el simulacro.", "bad"); return; }
+      const mins = Math.round(keys.length * 72 / 60);
+      const name = activeArea === "enam" ? "ENAM" : "SERUMS";
+      if (!confirm("Simulacro oficial " + name + ": " + keys.length + " preguntas con el peso del temario, " + Math.floor(mins / 60) + " h " + (mins % 60) + " min (72 s c/u).\n\nComo el examen real: no verás si acertaste hasta entregar. Puedes ir y volver entre preguntas y marcar 🚩 para revisar. ¿Empezamos?")) return;
+      if (flash.phase === "exam" && !flash.finished && !confirm("Hay un Flash en curso. ¿Salir y empezar el simulacro?")) return;
+      switchView("practicar");
+      const btn = document.querySelector('.mode-btn[data-mode="flash"]');
+      if (btn) btn.click();
+      flash.keysOverride = keys;
+      flash.real = true;
+      flash.flags = {};
+      flash.n = keys.length;
+      flashSetPhase("config"); flashRenderConfig();
+      flashStart();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function renderFlashNav() {
+      const nav = document.getElementById("flashNav");
+      const map = document.getElementById("flashMap");
+      const ph = document.getElementById("flashPhaseExam");
+      if (ph) ph.classList.toggle("real", !!flash.real);
+      if (!nav) return;
+      nav.hidden = !flash.real;
+      if (!flash.real) { if (map) map.hidden = true; return; }
+      const prev = document.getElementById("flashPrev");
+      if (prev) prev.disabled = flash.idx === 0;
+      const fl = document.getElementById("flashFlag");
+      const flagged = !!(flash.flags && flash.flags[flash.idx]);
+      if (fl) { fl.classList.toggle("on", flagged); fl.textContent = flagged ? "🚩 Marcada para revisar" : "🚩 Revisar después"; }
+      const answered = Object.keys(flash.marks).filter(function (i) { return flash.marks[i] && flash.marks[i].answered; }).length;
+      const mb = document.getElementById("flashMapBtn");
+      if (mb) mb.textContent = "🗺 Mapa · " + answered + "/" + flash.items.length;
+      if (map && !map.hidden) {
+        map.innerHTML = "";
+        flash.items.forEach(function (it, i) {
+          const b = document.createElement("button");
+          b.type = "button";
+          const m = flash.marks[i];
+          b.className = "map-q" + (m && m.answered ? " done" : "") + (flash.flags && flash.flags[i] ? " flag" : "") + (i === flash.idx ? " cur" : "");
+          b.textContent = String(i + 1);
+          b.dataset.i = i;
+          map.appendChild(b);
+        });
+      }
+    }
+    function flashSubmit() {
+      const left = flash.items.length - Object.keys(flash.marks).filter(function (i) { return flash.marks[i] && flash.marks[i].answered; }).length;
+      const flags = Object.keys(flash.flags || {}).filter(function (i) { return flash.flags[i]; }).length;
+      let msg = "¿Entregar el simulacro?";
+      if (left) msg += "\n\nTe faltan " + left + (left === 1 ? " pregunta" : " preguntas") + " sin responder (cuentan como incorrectas).";
+      if (flags) msg += "\nTienes " + flags + " marcada(s) 🚩 para revisar.";
+      if (!confirm(msg)) return;
+      flashFinish();
+    }
+    function projectedScore(area) {
+      const def = OFFICIAL_AREAS[area], st = officialStats(area);
+      let ans = 0, ok = 0, pool = 0;
+      def.areas.forEach(function (a) { const s = st[a.area]; if (s) { ans += s.answered; ok += s.correct; pool += s.pool; } });
+      if (ans < 20) return { ready: false, ans: ans };
+      const overall = ok / ans;
+      let est = 0;
+      def.areas.forEach(function (a) {
+        const s = st[a.area] || { answered: 0, correct: 0, pool: 0 };
+        const w = a.n ? a.n / 180 : (pool ? s.pool / pool : 0);
+        const acc = s.answered >= 5 ? s.correct / s.answered : overall;
+        est += w * acc;
+      });
+      return { ready: true, pct: est, ans: ans, total: area === "enam" ? 180 : 100 };
+    }
+    function renderProjection() {
+      const el = document.getElementById("officialProj");
+      if (!el) return;
+      const r = projectedScore(activeArea);
+      const name = activeArea === "enam" ? "el ENAM" : "el SERUMS";
+      if (!r.ready) {
+        el.innerHTML = "🎯 <b>Nota proyectada</b><br>Responde al menos 20 preguntas (llevas " + r.ans + ") y te digo cuánto sacarías si " + name + " fuera hoy.";
+        return;
+      }
+      const pc = Math.round(r.pct * 100);
+      el.innerHTML = '<span class="proj-k">Si ' + name + " fuera hoy</span>" +
+        '<span class="proj-v"><b class="pct ' + pctLevel(pc) + '">≈ ' + Math.round(r.pct * r.total) + "/" + r.total + "</b> · " + pc + "% · ≈ " + (r.pct * 20).toFixed(1) + "/20</span>" +
+        '<span class="proj-n">Estimación con tus ' + r.ans + " respuestas y el peso oficial de cada área. No es una nota oficial: mientras más practiques, más exacta.</span>";
+    }
+    const SESSION_KIND = { flash: "⚡ Flash", oficial: "🎓 Simulacro oficial", repaso: "🔁 Repaso", cert: "🏅 Certificación", tema: "🎯 Por tema" };
+    function renderHistory() {
+      const host = document.getElementById("historyList");
+      const chart = document.getElementById("historyChart");
+      if (!host) return;
+      const ss = (loadProgress().sessions || []).slice().reverse();
+      const card = document.getElementById("historyCard");
+      if (card) card.hidden = !ss.length;
+      if (!ss.length) return;
+      const last = ss.slice(0, 15).reverse();
+      if (chart) {
+        const W = 300, H = 70, n = last.length;
+        const pts = last.map(function (s, i) { const x = n === 1 ? W / 2 : 8 + i * (W - 16) / (n - 1); const y = H - 8 - (s.n ? s.ok / s.n : 0) * (H - 16); return [x, y]; });
+        chart.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+          '<line x1="0" x2="' + W + '" y1="' + (H - 8 - .75 * (H - 16)) + '" y2="' + (H - 8 - .75 * (H - 16)) + '" class="h-goal"/>' +
+          '<polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '" class="h-line"/>' +
+          pts.map(function (p) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.2" class="h-dot"/>'; }).join("") + "</svg>" +
+          '<span class="h-legend">Tus últimos ' + n + " · la línea punteada es 75 %</span>";
+      }
+      host.innerHTML = "";
+      ss.slice(0, 8).forEach(function (s, i) {
+        const pc = s.n ? Math.round(s.ok / s.n * 100) : 0;
+        const d = new Date(s.t);
+        const row = document.createElement("div");
+        row.className = "hist-row";
+        row.innerHTML = '<span class="hist-k">' + (SESSION_KIND[s.kind] || SESSION_KIND.flash) + '<small>' + d.toLocaleDateString("es-PE", { day: "numeric", month: "short" }) + " · " + s.n + " preg. · " + Math.max(1, Math.round((s.ms || 0) / 60000)) + " min</small></span>" +
+          '<b class="pct ' + pctLevel(pc) + '">' + pc + "%</b>" +
+          (s.bad && s.bad.length ? '<button type="button" class="q-tool" data-hist="' + i + '">🔁 Repasar ' + s.bad.length + "</button>" : "");
+        host.appendChild(row);
+      });
+    }
+
     function bindStudyTools() {
+      const hl = document.getElementById("historyList");
+      if (hl) hl.addEventListener("click", function (ev) {
+        const b = ev.target.closest("[data-hist]");
+        if (!b) return;
+        const s = (loadProgress().sessions || []).slice().reverse()[parseInt(b.dataset.hist, 10)];
+        if (s && s.bad) startKeysFlash(flashShuffle(s.bad), "Falladas de ese simulacro");
+      });
+      const om = document.getElementById("officialMockBtn");
+      if (om) om.addEventListener("click", startOfficialMock);
+      const om2 = document.getElementById("flashOfficialBtn");
+      if (om2) om2.addEventListener("click", startOfficialMock);
+      const fp = document.getElementById("flashPrev");
+      if (fp) fp.addEventListener("click", function () { if (flash.idx > 0) { flash.idx--; flashRenderExam(); } });
+      const ff = document.getElementById("flashFlag");
+      if (ff) ff.addEventListener("click", function () { flash.flags = flash.flags || {}; flash.flags[flash.idx] = !flash.flags[flash.idx]; renderFlashNav(); });
+      const fmb = document.getElementById("flashMapBtn");
+      const fmap = document.getElementById("flashMap");
+      if (fmb && fmap) fmb.addEventListener("click", function () { fmap.hidden = !fmap.hidden; renderFlashNav(); });
+      if (fmap) fmap.addEventListener("click", function (ev) {
+        const b = ev.target.closest(".map-q");
+        if (!b) return;
+        flash.idx = parseInt(b.dataset.i, 10);
+        flashRenderExam();
+      });
       const s = document.getElementById("bankSearch");
       let tmr = null;
       if (s) s.addEventListener("input", function () {
@@ -4187,11 +4454,9 @@
       const pools = specPools(area);
       const res = {};
       Object.keys(pools).forEach(function (t) { res[t] = { tema: t, pool: pools[t], answered: 0, correct: 0 }; });
-      const marks = getMarks();
+      const amap = answerMap(); // Simulacro + Flash
       const idx = qIndex();
-      Object.keys(marks).forEach(function (k) {
-        const m = marks[k];
-        if (!m || !m.picked) return;
+      Object.keys(amap).forEach(function (k) {
         const cut = k.lastIndexOf(":");
         const e = k.slice(0, cut);
         if (!AREAS[area].match(e)) return;
@@ -4200,7 +4465,7 @@
         const t = topicOf(e, q);
         if (!res[t]) return;
         res[t].answered++;
-        if (m.picked === q.ans.letra) res[t].correct++;
+        if (amap[k]) res[t].correct++;
       });
       Object.keys(res).forEach(function (t) {
         const r = res[t];
@@ -4345,14 +4610,14 @@
       const def = OFFICIAL_AREAS[area];
       const res = {};
       def.areas.forEach(function (a) { res[a.area] = { pool: 0, answered: 0, correct: 0 }; });
-      const marks = getMarks();
+      const amap = answerMap(); // Simulacro + Flash
       examsOfArea(area).forEach(function (e) {
         (EXAMES[e] || []).forEach(function (q) {
           const ar = (q.meta || {}).area;
           if (!res[ar]) return;
           res[ar].pool++;
-          const m = marks[e + ":" + q.n];
-          if (m && m.picked) { res[ar].answered++; if (m.picked === q.ans.letra) res[ar].correct++; }
+          const k = e + ":" + q.n;
+          if (k in amap) { res[ar].answered++; if (amap[k]) res[ar].correct++; }
         });
       });
       return res;
