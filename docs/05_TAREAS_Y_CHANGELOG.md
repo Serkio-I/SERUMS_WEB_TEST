@@ -225,6 +225,11 @@
 - [x] Examen `ENAM-BANCO-SELECTO` = "Banco Selecto (Qx Medic)", `meta.origen = qxmedic`, `status = clave_academia`. Etiquetado con el temario oficial (2 lotes, 0 inválidas). Banco: **3389**.
 - [x] Publicado en la app pública por decisión de la usuaria; ocultarlo o moverlo de hosting queda para la etapa de seguridad.
 
+### T-26 · "Adéntrate con la IA" en el resultado del Flash — **✅ HECHO 2026-12-01**
+- [x] Cada pregunta del resultado (falladas, acertadas y sin responder) tiene su botón de IA; en la fallada envía lo que marcó y la correcta (`deepUrl(q, picked)`).
+- [x] Fix: la línea "Tu respuesta · Clave" estaba oculta por la regla general `.ans`; ahora se ve, en rojo o verde.
+- [x] `_tmp/pruebas/e2e_flash_ia.js` 5/5; resto de suites en verde.
+
 ### T-22 · 25 preguntas generadas de anemia (NTS 213) — **✅ HECHO 2026-12-01**
 - [x] `tools/_gen_anemia.json` → examen `GEN-ANEMIA` ("Práctica · Anemia NTS 213 · no oficiales"), cifras verificadas contra `normas/RM-251-2024-anemia.txt`. Banco: **3045**.
 - [x] 2024-II · Medicina II: revisado con `parse_examprazol.py` → sus 100 preguntas son las mismas de Medicina I con opciones reordenadas. **No se importa** (SERUMS oficial 2024+ queda completo en 500).

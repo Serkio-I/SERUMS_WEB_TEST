@@ -614,6 +614,12 @@
     .fav-pill { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 10px; padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--sc) 30%, white); border-radius: var(--r-pill); background: rgba(255,255,255,.75); font-size: .8rem; color: var(--ink); cursor: pointer; text-align: left; }
     .fav-pill b { color: var(--sc); }
     header .brand-dot .spec-ic svg { width: 62%; height: 62%; }
+    .flash-list-item .flash-ia { margin-top: 10px; padding: 11px 12px; font-size: .84rem; }
+    /* "Tu respuesta · Clave" estaba oculta (regla .ans general): en el resultado del Flash se muestra */
+    .flash-list-item .ans { display: block; padding: 10px 12px; border-radius: var(--r-sm); font-size: .86rem; line-height: 1.45; }
+    .flash-list-item.bad .ans { background: var(--bad-soft); }
+    .flash-list-item.ok .ans { background: var(--ok-soft); }
+    .flash-list-item .ans b { color: var(--ink); }
     /* Flash: temas de opción múltiple */
     .flash-hint-inline { font-weight: 500; color: var(--ink-2); font-size: .78rem; }
     .chip-check { margin-left: 2px; font-weight: 800; }
@@ -2365,8 +2371,16 @@
           const acTxt = it.q.ans.letra + ". " + it.q.ans.texto;
           const ansDiv = document.createElement("div");
           ansDiv.className = "ans";
-          ansDiv.innerHTML = "<b>Tu respuesta:</b> " + tuTxt + " &nbsp;·&nbsp; <b>Clave:</b> " + acTxt;
+          ansDiv.innerHTML = "<b>Tu respuesta:</b> " + escapeHtml(tuTxt) + " &nbsp;·&nbsp; <b>Clave:</b> " + escapeHtml(acTxt);
           row.appendChild(ansDiv);
+          // Adéntrate con la IA también en el resultado del Flash (acertadas, falladas y sin responder)
+          const ia = document.createElement("a");
+          ia.className = "ia-btn deep-btn flash-ia";
+          ia.href = deepUrl(it.q, tu || null);
+          ia.target = "_blank";
+          ia.rel = "noopener";
+          ia.textContent = "Adéntrate en esta pregunta con la IA";
+          row.appendChild(ia);
           itemsHtml.push(row);
         });
         const bads = itemsHtml.filter(function (r) { return r.classList.contains("bad"); });
