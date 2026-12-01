@@ -724,6 +724,51 @@
     html[data-theme="dark"] .area-btn.active, html[data-theme="dark"] .mode-btn.active, html[data-theme="dark"] .trato-switch button.active { background: var(--surface); color: var(--primary); }
     html[data-theme="dark"] .toast { background: #2e2a40; }
     html[data-theme="dark"] .ia-btn { color: #fff; }
+    /* T-33: Cuaderno de errores */
+    .notebook-btn { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); text-align: left; cursor: pointer; box-shadow: var(--sh-1); color: var(--ink); }
+    .notebook-btn .nbb-ic { font-size: 1.6rem; }
+    .notebook-btn b { display: block; font-size: .95rem; }
+    .notebook-btn small { display: block; font-size: .74rem; color: var(--ink-2); }
+    .notebook-btn .arrow { margin-left: auto; color: var(--primary); }
+    .notebook { position: fixed; inset: 0; z-index: 240; overflow-y: auto; background: var(--bg); padding: 12px 16px 40px; }
+    .notebook[hidden] { display: none; }
+    body.nb-open { overflow: hidden; }
+    .nb-bar { position: sticky; top: -12px; z-index: 2; display: flex; gap: 8px; align-items: center; justify-content: space-between; margin: -12px -16px 10px; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .nb-bar .btn-primary { width: auto; padding: 10px 14px; font-size: .86rem; }
+    .nb-sets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .nb-sets .chip { min-height: 34px; padding: 5px 12px; font-size: .8rem; }
+    header.nb-head { display: block; text-align: left; padding: 0; }
+    .nb-head h2 { font-size: 1.3rem; margin: 6px 0 2px; color: var(--ink); }
+    .nb-head p { font-size: .8rem; color: var(--ink-2); margin: 0 0 8px; }
+    .nb-area { margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--primary); font-size: 1.02rem; color: var(--primary); }
+    .nb-tema { display: flex; align-items: center; gap: 6px; margin: 12px 0 6px; font-size: .9rem; color: var(--ink); }
+    .nb-item { margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); break-inside: avoid; page-break-inside: avoid; }
+    .nb-meta { font-size: .72rem; color: var(--ink-2); }
+    .nb-tag { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--surface-2); font-weight: 700; }
+    .nb-bad { background: var(--bad-soft); color: var(--bad); } .nb-doubt { background: var(--warn-soft); color: var(--warn); }
+    .nb-star { background: var(--gold-soft); color: var(--gold); } .nb-note { color: var(--primary); } .nb-ok { background: var(--ok-soft); color: var(--ok); }
+    .nb-stem { margin: 6px 0 6px; font-size: calc(.92rem * var(--fs-scale)); line-height: 1.5; color: var(--ink); }
+    .nb-opts { list-style: none; margin: 0; padding: 0; font-size: calc(.86rem * var(--fs-scale)); }
+    .nb-opts li { padding: 3px 8px; border-radius: 6px; color: var(--ink); }
+    .nb-opts li.ok { background: var(--ok-soft); color: var(--ok); font-weight: 700; }
+    .nb-opts li.mine { background: var(--bad-soft); color: var(--bad); text-decoration: line-through; }
+    p.nb-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--primary-soft); color: var(--ink); font-size: .84rem; white-space: pre-wrap; }
+    .nb-empty { padding: 30px 10px; text-align: center; color: var(--ink-2); }
+    .nb-foot { margin-top: 20px; font-size: .7rem; color: var(--ink-2); text-align: center; }
+    @media print {
+      @page { margin: 14mm 12mm; }
+      body.nb-open > *:not(#notebook) { display: none !important; }
+      body.nb-open::before { display: none !important; }
+      body.nb-open { overflow: visible; background: #fff; }
+      #notebook { position: static; overflow: visible; padding: 0; background: #fff; }
+      #notebook .no-print { display: none !important; }
+      #notebook, #notebook * { color: #111 !important; box-shadow: none !important; }
+      .nb-item { border-color: #bbb; background: #fff; }
+      .nb-opts li.ok { background: #e6f4ea !important; } .nb-opts li.mine { background: #fde8e6 !important; }
+      .nb-area { border-color: #333; }
+      .spec-ic { background: #eee !important; }
+      html[data-theme="dark"] body { background: #fff; }
+    }
     /* T-32: Modo escucha */
     .flash-listen { margin: 0 6px 0 auto; padding: 4px 10px; }
     .flash-listen.on { background: var(--teal-soft); border-color: #bfe3d8; color: var(--teal); }
@@ -1096,6 +1141,7 @@
         <div class="avatar" id="companionAvatar">🩺</div>
         <p id="companionText">Crea tu plan y te ayudo a cumplirlo día a día.</p>
       </div>
+      <button type="button" class="notebook-btn" id="notebookBtn"><span class="nbb-ic">📓</span><span><b>Mi cuaderno de errores</b><small>Falladas, dudadas, guardadas y tus notas · para imprimir o PDF</small></span><span class="arrow">→</span></button>
       <button type="button" class="study-recap" id="studyRecapBtn"><span class="sr-k">✨ Mi Recap</span><span class="sr-t">Tu resumen de estudio en historias para compartir</span><span class="arrow">→</span></button>
       <div class="card">
         <h2>Tu progreso</h2>
@@ -1224,6 +1270,25 @@
         <button class="btn-primary" id="certYes" type="button">Sí, quiero la medalla</button>
       </div>
     </div>
+  </div>
+
+  <div class="notebook" id="notebook" hidden role="dialog" aria-modal="true" aria-label="Mi cuaderno de errores">
+    <div class="nb-bar no-print">
+      <button type="button" class="q-tool" id="nbClose">← Volver</button>
+      <button type="button" class="btn-primary" id="nbPrint">🖨️ Imprimir o guardar PDF</button>
+    </div>
+    <div class="nb-sets no-print" id="nbSets">
+      <button type="button" class="chip" data-set="bad">❌ Falladas</button>
+      <button type="button" class="chip" data-set="doubt">🤔 Dudadas</button>
+      <button type="button" class="chip" data-set="star">⭐ Guardadas</button>
+      <button type="button" class="chip" data-set="note">📝 Con nota</button>
+    </div>
+    <header class="nb-head">
+      <h2>📓 Mi cuaderno de errores</h2>
+      <p id="nbSummary"></p>
+    </header>
+    <div class="nb-list" id="nbList"></div>
+    <p class="nb-foot">Pacha Med · banco SERUMS y ENAM · la clave ENAM es elaborada (no oficial).</p>
   </div>
 
   <div class="recap-modal" id="recapModal" hidden role="dialog" aria-modal="true" aria-label="Recap para compartir">
@@ -4939,6 +5004,86 @@
       renderTodayStrip();
     }
 
+    // ===================== T-33: Cuaderno de errores (imprimible / PDF con la impresión del propio celular) =====================
+    let NB = { sets: { bad: true, doubt: true, star: true, note: true } };
+    function notebookItems() {
+      const amap = answerMap(), marks = getMarks(), rv = loadReview(), idx = qIndex();
+      const keys = {};
+      Object.keys(amap).forEach(function (k) { if (amap[k] === 0) keys[k] = 1; });
+      Object.keys(rv).forEach(function (k) { keys[k] = 1; });
+      const items = [];
+      Object.keys(keys).forEach(function (k) {
+        const q = idx[k]; if (!q) return;
+        const e = examOfKey(k);
+        if (!AREAS[activeArea].match(e)) return;
+        const r = rv[k] || {}, m = marks[k];
+        const bad = amap[k] === 0, why = [];
+        if (bad && NB.sets.bad) why.push("bad");
+        if (r.doubt && NB.sets.doubt) why.push("doubt");
+        if (r.star && NB.sets.star) why.push("star");
+        if (r.note && NB.sets.note) why.push("note");
+        if (!why.length) return;
+        items.push({ k: k, e: e, q: q, why: why, picked: m && m.picked, note: r.note, area: (q.meta || {}).area || "Otras", tema: topicOf(e, q), mastered: !!(r.mastered && !r.box) });
+      });
+      items.sort(function (a, b) { return a.area.localeCompare(b.area, "es") || a.tema.localeCompare(b.tema, "es") || a.k.localeCompare(b.k); });
+      return items;
+    }
+    function renderNotebook() {
+      const host = document.getElementById("nbList");
+      if (!host) return;
+      const items = notebookItems();
+      const temas = {}; items.forEach(function (it) { temas[it.tema] = 1; });
+      setText("nbSummary", items.length + (items.length === 1 ? " pregunta" : " preguntas") + " · " + Object.keys(temas).length + " temas · " + (activeArea === "enam" ? "ENAM" : "Salud Ocupacional") + " · " + new Date().toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric" }));
+      document.querySelectorAll("#nbSets [data-set]").forEach(function (b) { b.classList.toggle("active", !!NB.sets[b.dataset.set]); });
+      if (!items.length) {
+        host.innerHTML = '<p class="nb-empty">Tu cuaderno está vacío con estos filtros. Cuando falles, dudes, guardes ⭐ o escribas una nota 📝, la pregunta aparecerá aquí.</p>';
+        return;
+      }
+      const WHY = { bad: "❌ Fallada", doubt: "🤔 Dudada", star: "⭐ Guardada", note: "📝 Con nota" };
+      let html = "", lastArea = "", lastTema = "";
+      items.forEach(function (it, i) {
+        if (it.area !== lastArea) { html += '<h3 class="nb-area">' + escapeHtml(it.area) + "</h3>"; lastArea = it.area; lastTema = ""; }
+        if (it.tema !== lastTema) { html += '<h4 class="nb-tema">' + specArt(it.tema, "sm") + " " + escapeHtml(it.tema) + "</h4>"; lastTema = it.tema; }
+        html += '<article class="nb-item">' +
+          '<div class="nb-meta"><b>' + (i + 1) + ".</b> " + escapeHtml((EXAM_LABELS[it.e] && EXAM_LABELS[it.e].label) || it.e) + " · P. " + it.q.n +
+          it.why.map(function (w) { return ' <span class="nb-tag nb-' + w + '">' + WHY[w] + "</span>"; }).join("") + (it.mastered ? ' <span class="nb-tag nb-ok">✅ Ya dominada</span>' : "") + "</div>" +
+          '<p class="nb-stem">' + escapeHtml(it.q.stem) + "</p><ul class=\"nb-opts\">" +
+          it.q.opts.map(function (o) {
+            const l = o.charAt(0), ok = l === it.q.ans.letra, mine = l === it.picked && !ok;
+            return '<li class="' + (ok ? "ok" : mine ? "mine" : "") + '"><b>' + l + ".</b> " + escapeHtml(o.slice(2).trim()) + (ok ? " ✓" : mine ? " ✗ (tu respuesta)" : "") + "</li>";
+          }).join("") + "</ul>" +
+          (it.note ? '<p class="nb-note">📝 ' + escapeHtml(it.note) + "</p>" : "") +
+          "</article>";
+      });
+      host.innerHTML = html;
+    }
+    function openNotebook() {
+      const m = document.getElementById("notebook");
+      if (!m) return;
+      m.hidden = false; document.body.classList.add("nb-open");
+      renderNotebook();
+      m.scrollTop = 0;
+    }
+    function closeNotebook() { const m = document.getElementById("notebook"); if (m) m.hidden = true; document.body.classList.remove("nb-open"); }
+    function bindNotebook() {
+      const ob = document.getElementById("notebookBtn");
+      if (ob) ob.addEventListener("click", openNotebook);
+      const cl = document.getElementById("nbClose");
+      if (cl) cl.addEventListener("click", closeNotebook);
+      const ps = document.getElementById("nbPrint");
+      if (ps) ps.addEventListener("click", function () {
+        if (!notebookItems().length) { showToast("Tu cuaderno está vacío con estos filtros.", "bad"); return; }
+        window.print(); // imprime o "Guardar como PDF" desde el menú del propio celular
+      });
+      const st = document.getElementById("nbSets");
+      if (st) st.addEventListener("click", function (ev) {
+        const b = ev.target.closest("[data-set]"); if (!b) return;
+        NB.sets[b.dataset.set] = !NB.sets[b.dataset.set];
+        renderNotebook();
+      });
+      document.addEventListener("keydown", function (ev) { const m = document.getElementById("notebook"); if (ev.key === "Escape" && m && !m.hidden) closeNotebook(); });
+    }
+
     // ===================== T-32: Modo escucha =====================
     // Usa la voz del propio dispositivo (speechSynthesis del navegador). SIN IA y SIN internet:
     // solo voces con localService = true (instaladas en el celular). No se usa reconocimiento de voz (enviaría audio a servidores).
@@ -5569,6 +5714,7 @@
 
     function initApp() {
       applyAppearance();
+      bindNotebook();
       bindTts();
       bindRecap();
       bindAppearance();
