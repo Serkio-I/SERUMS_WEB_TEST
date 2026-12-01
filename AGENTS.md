@@ -46,7 +46,7 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 2. Cada pregunta: **4 opciones** con prefijo `"X. "` y `ans.letra` válida.
 3. Después de `registro.py import` → **siempre** `python tools/sync_index.py`.
 4. La app debe abrir con **doble clic** (sin servidor) y en GitHub Pages.
-5. No romper `localStorage['serums_marks']` (marcas), `['serums_progress']` (plan/progreso) ni `['serums_topics']` (etiquetas manuales).
+5. No romper `localStorage['serums_marks']` (marcas), `['serums_progress']` (plan/progreso), `['serums_topics']` (etiquetas manuales) ni `['serums_profile']` (especialidad soñada y forma de los títulos).
 6. Mobile-first (~360–480 px). **Sin frameworks, sin CDN, sin build.**
 7. Textos en **español, tuteo neutro peruano**. Sin voseo.
 8. No persistir datos personales ni credenciales.
@@ -111,6 +111,7 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-12-01 | **Material ENAM completo**: los 14 exámenes oficiales ASPEFAM 2020–2026 (2520 preguntas) cargados enteros en Simulacros. Clave **no oficial** (ASPEFAM no publica clave), dicho en la app | `serums_banco_data.js`, RN-36, T-18 |
 | 2026-12-01 | **Etiquetado por pregunta**: botón `🏷 Tema ✎` no invasivo, el usuario/apoyo escribe el tema, se guarda y re-etiqueta la pregunta; exportar/importar JSON | `index.html`, RN-34, `docs/06_ETIQUETADO.md`, T-16 |
 | 2026-12-01 | **Rediseño v2** ("sin miedo a ser disruptivos"): UI/UX pensada para médicas ~25 años que las motive en cada pantalla, conservando la esencia (Pacha, secciones, modos, plan, medallas). Paleta "Pacha lila" sin rosado, nav inferior, feedback ✓/✕, confeti, Desmarcar con deshacer. En Flash **no** se revela la clave hasta el final | `index.html`, T-19, `_tmp/pruebas/e2e_v2.js` |
+| 2026-12-01 | **Personalización por especialidad** sin infantilizar: íconos SVG de línea por área médica, "Mi consultorio" con niveles, especialidad soñada y medallas "Médica / Médico / Especialista". Preferencias en `serums_profile` (no se borra con Reiniciar progreso) | `index.html`, T-20 |
 | 2026-12-01 | Las repetidas **entre exámenes** se conservan (cada examen completo); el anti-duplicado solo aplica dentro del mismo examen | `tools/registro.py`, RN-03, invariante 10 |
 
 ## 9. Cómo actualizar este arnés

@@ -555,6 +555,64 @@
     .q-card.fx-in, .badge.earned { will-change: transform, opacity; }
     @media (min-width: 520px) { .container { padding-top: 20px; } }
 
+    /* ===================== Personalización · especialidades (T-20) ===================== */
+    .spec-ic { --sc: #64748b; display: inline-grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 13px; color: var(--sc); background: color-mix(in srgb, var(--sc) 12%, white); }
+    .spec-ic svg { width: 60%; height: 60%; display: block; }
+    .spec-ic.sm { width: 20px; height: 20px; border-radius: 7px; }
+    .spec-ic.sm svg { width: 72%; height: 72%; }
+    .spec-ic.lg { width: 46px; height: 46px; border-radius: 15px; }
+    .spec-ic.xl { width: 72px; height: 72px; border-radius: 24px; box-shadow: 0 10px 24px -10px var(--sc); }
+    .spec-ic.badge { width: 38px; height: 38px; border-radius: 12px; }
+    .spec-ic.on-dark { width: 100%; height: 100%; background: transparent; color: #fff; }
+    .badge .ic .spec-ic { display: grid; margin: 0 auto; }
+    .q-topic { gap: 5px; padding: 3px 9px 3px 4px; }
+    .q-topic-ic { display: inline-flex; }
+    .topic-chip { display: inline-flex; align-items: center; gap: 6px; padding-left: 6px; }
+    .topic-chip small { opacity: .6; font-weight: 600; }
+    .topic-chip.selected .spec-ic { background: rgba(255,255,255,.92); }
+    .task-cert.got { display: inline-flex; align-items: center; gap: 4px; }
+    .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 8px; }
+    .spec-tile {
+      --sc: #64748b; position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px 10px;
+      border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); cursor: pointer; text-align: center;
+      transition: transform .15s var(--ease-out), box-shadow .2s, border-color .2s; animation: fxCardIn .4s var(--ease-out) both; animation-delay: calc(var(--fx-i, 0) * 35ms);
+    }
+    .spec-tile:active { transform: scale(.96); }
+    .spec-tile:hover { border-color: color-mix(in srgb, var(--sc) 45%, white); }
+    .spec-ring { position: relative; width: 54px; height: 54px; display: grid; place-items: center; }
+    .spec-ring > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .spec-ring .r-bg { fill: none; stroke: color-mix(in srgb, var(--sc) 12%, white); stroke-width: 3.5; }
+    .spec-ring .r-fg { fill: none; stroke: var(--sc); stroke-width: 3.5; stroke-linecap: round; transition: stroke-dashoffset 1s var(--ease-out); }
+    .spec-ring .spec-ic { width: 38px; height: 38px; border-radius: 50%; }
+    .spec-name { font-size: .72rem; font-weight: 700; color: var(--ink); line-height: 1.2; min-height: 2.4em; display: flex; align-items: center; }
+    .spec-lv { font-size: .62rem; font-weight: 700; color: var(--ink-2); }
+    .spec-tile.lv-0 { background: transparent; border-style: dashed; }
+    .spec-tile.lv-0 .spec-ic { filter: saturate(.35); opacity: .75; }
+    .spec-tile.lv-3 .spec-lv, .spec-tile.lv-4 .spec-lv { color: var(--sc); }
+    .spec-tile.lv-4 { background: color-mix(in srgb, var(--sc) 7%, white); border-color: color-mix(in srgb, var(--sc) 40%, white); }
+    .spec-tile.certed { box-shadow: 0 0 0 2px #f1c40f inset; }
+    .spec-tile.certed .spec-lv { color: var(--gold); }
+    .spec-tile.fav { border-style: solid; border-color: color-mix(in srgb, var(--sc) 45%, white); background: color-mix(in srgb, var(--sc) 6%, white); }
+    .spec-tile.fav .spec-ic { filter: none; opacity: 1; }
+    .spec-star { position: absolute; top: 5px; right: 8px; color: #e0a800; font-size: .85rem; }
+    .spec-hint { font-size: .74rem; }
+    .fav-line { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-md); background: linear-gradient(120deg, var(--primary-soft), var(--teal-soft)); margin-top: 10px; }
+    .fav-line b { display: block; font-size: .92rem; color: var(--ink); }
+    .fav-line span { font-size: .78rem; color: var(--ink-2); }
+    .fav-line[hidden] { display: none; }
+    .spec-prefs { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+    .spec-prefs summary { cursor: pointer; font-weight: 700; color: var(--primary); font-size: .88rem; }
+    .spec-prefs-body { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; }
+    .spec-prefs-body label { font-size: .74rem; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; margin-top: 6px; }
+    .spec-prefs-body select { min-height: 44px; border: 1.5px solid var(--line); border-radius: var(--r-sm); padding: 0 10px; background: var(--surface); }
+    .trato-switch { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: var(--r-pill); }
+    .trato-switch button { flex: 1; border: 0; background: transparent; padding: 8px 4px; border-radius: var(--r-pill); font-weight: 700; font-size: .84rem; color: var(--ink-2); cursor: pointer; }
+    .trato-switch button.active { background: var(--surface); color: var(--primary); box-shadow: var(--sh-1); }
+    .fav-pill { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 10px; padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--sc) 30%, white); border-radius: var(--r-pill); background: rgba(255,255,255,.75); font-size: .8rem; color: var(--ink); cursor: pointer; text-align: left; }
+    .fav-pill b { color: var(--sc); }
+    header .brand-dot .spec-ic svg { width: 62%; height: 62%; }
+    .cert-box .cert-ic { display: flex; justify-content: center; margin-bottom: 4px; }
+
     /* ===================== Rediseño v2 · animaciones (todo transform/opacity) ===================== */
     .chip, .mode-btn, .app-nav-btn, .area-btn, .btn-ghost, .btn-danger, .flash-exit, .exam-row button, .q-topic, .task-row .chk {
       transition: transform .12s var(--ease-out), background-color .2s, border-color .2s, color .2s, box-shadow .2s;
@@ -843,6 +901,26 @@
           <div class="stat"><div class="k">Simulacros</div><div class="v" id="statSim">0</div></div>
         </div>
       </div>
+      <div class="card spec-card">
+        <h2>Mi consultorio</h2>
+        <p class="muted" id="specCount">Tus especialidades</p>
+        <div class="fav-line" id="favLine" hidden></div>
+        <div class="spec-grid" id="specGrid"></div>
+        <p class="muted spec-hint">Toca una especialidad para practicar 10 preguntas de ese tema. El anillo se llena con tus aciertos.</p>
+        <details class="spec-prefs">
+          <summary>✨ Personaliza tu consultorio</summary>
+          <div class="spec-prefs-body">
+            <label for="favSelect">Tu especialidad soñada</label>
+            <select id="favSelect"></select>
+            <label>¿Cómo quieres que digan tus medallas?</label>
+            <div class="trato-switch" id="tratoSwitch" role="radiogroup">
+              <button type="button" data-trato="medica">Médica</button>
+              <button type="button" data-trato="medico">Médico</button>
+              <button type="button" data-trato="neutral">Especialista</button>
+            </div>
+          </div>
+        </details>
+      </div>
       <div class="card">
         <h2>Medallas</h2>
         <p class="muted" id="badgeCount">0 de 0 desbloqueadas</p>
@@ -1012,6 +1090,7 @@
       TOPIC_CACHE = obj || {};
       try { localStorage.setItem(TOPIC_KEY, JSON.stringify(TOPIC_CACHE)); } catch (e) {}
       CERT_POOL_CACHE = null;
+      SPEC_POOL_CACHE = {};
     }
     function topicOverride(exam, n) { return loadTopicOverrides()[exam + ":" + n] || null; }
     function cleanTopic(t) {
@@ -1109,8 +1188,10 @@
       tbtn.dataset.topicFor = e + ":" + q.n;
       tbtn.title = "Cambiar el tema de esta pregunta";
       const tic = document.createElement("span");
-      tic.textContent = "🏷";
+      tic.innerHTML = specArt(tema, "sm");
+      tic.className = "q-topic-ic";
       const ttxt = document.createElement("span");
+      ttxt.className = "q-topic-txt";
       ttxt.textContent = tema;
       const tpen = document.createElement("span");
       tpen.className = "pencil";
@@ -1451,8 +1532,10 @@
       const manual = !!topicOverride(exam, q.n);
       const tema = topicOf(exam, q);
       chip.classList.toggle("manual", manual);
-      const spans = chip.querySelectorAll("span");
-      if (spans.length > 1) spans[1].textContent = tema;
+      const ic = chip.querySelector(".q-topic-ic");
+      if (ic) ic.innerHTML = specArt(tema, "sm");
+      const txt = chip.querySelector(".q-topic-txt");
+      if (txt) txt.textContent = tema;
       chip.title = manual ? ("Tema puesto a mano: " + tema) : "Cambiar el tema de esta pregunta";
     }
 
@@ -1652,9 +1735,19 @@
       ansEl.style.display = "block";
       link.href = deepUrl(q, cardEl._picked);
       link.style.display = "block";
+      const temaQ = topicOf(cardEl._exam, q);
+      const lvBefore = (temaQ !== "General") ? specLevelOf(activeArea, temaQ) : 0;
       marks[markKey(cardEl._exam, q.n)] = { picked: cardEl._picked };
       saveMarks(marks);
       trackAnswer(cardEl._exam, q.n, ok);
+      if (temaQ !== "General") {
+        const lvAfter = specLevelOf(activeArea, temaQ);
+        if (lvAfter > lvBefore && lvAfter >= 2) {
+          const ti = certInfo(temaQ);
+          showToast((ti ? ti.icon + " " : "") + temaQ + ": subiste a «" + SPEC_LEVELS[lvAfter].name + "». ¡Se nota el estudio!", "gold");
+          if (lvAfter >= 3) fxCelebrate();
+        }
+      }
       fxAnswer(cardEl, optEl, ok, q.ans.letra);
       fxPacha(ok);
       fxSession(ok);
@@ -1741,9 +1834,13 @@
       }
       return "General";
     }
+    const AUTO_TOPIC_MEMO = {};
     function topicOf(exam, q) {
       const manual = topicOverride(exam, q && q.n);
-      return manual || autoTopicOf(exam, q);
+      if (manual) return manual;
+      const k = exam + ":" + (q && q.n);
+      if (!(k in AUTO_TOPIC_MEMO)) AUTO_TOPIC_MEMO[k] = autoTopicOf(exam, q);
+      return AUTO_TOPIC_MEMO[k];
     }
 
     // ===== Certificación por tema (RN-30, RN-31) =====
@@ -1788,12 +1885,12 @@
       if (!info || !modal) return;
       const n = certSize(tema);
       certPending = tema;
-      setText("certIcon", info.icon);
+      const ci = document.getElementById("certIcon"); if (ci) ci.innerHTML = specArt(tema, "xl");
       setText("certTitle", "¿Certificas " + tema + "?");
       const txt = document.getElementById("certText");
       if (txt) txt.innerHTML = "El banco tiene preguntas de <b>" + escapeHtml(tema) + "</b>. Rinde un miniquiz de <b>" + n +
         " preguntas</b> (72 s c/u) y, si aciertas al menos <b>" + certPassMark(n) + " de " + n + "</b>, ganas la medalla <b>" +
-        escapeHtml(info.cert) + "</b> " + info.icon + ".";
+        escapeHtml(certName(info)) + "</b>.";
       modal.hidden = false;
       const yes = document.getElementById("certYes");
       if (yes) yes.focus();
@@ -1932,7 +2029,8 @@
         b.type = "button";
         const active = flash.topic === t;
         b.className = "chip" + (active ? " selected" : "");
-        b.textContent = t + " (" + temas[t] + ")";
+        b.innerHTML = specArt(t, "sm") + "<span>" + escapeHtml(t) + " <small>" + temas[t] + "</small></span>";
+        b.classList.add("topic-chip");
         b.dataset.topic = t;
         b.addEventListener("click", function () {
           flash.topic = active ? null : t;
@@ -2201,7 +2299,7 @@
           const passed = recordCertAttempt(tema, okP, nP);
           if (passed) {
             if (!hadIt) setTimeout(fxCelebrate, 350);
-            topicEl.textContent = "Certificación " + tema + ": " + okP + "/" + nP + ". " + (hadIt ? "Ya tenías la medalla " : "¡Ganaste la medalla ") + (info ? info.cert + " " + info.icon : "") + (hadIt ? ". Sigues en forma." : "! 🎉");
+            topicEl.textContent = "Certificación " + tema + ": " + okP + "/" + nP + ". " + (hadIt ? "Ya tenías la medalla " : "¡Ganaste la medalla ") + (info ? certName(info) + " " + info.icon : "") + (hadIt ? ". Sigues en forma." : "! 🎉");
           } else {
             topicEl.textContent = "Certificación " + tema + ": " + okP + "/" + nP + ". Necesitas " + pass + " de " + nP + " para la medalla. El intento cuenta como avance: repasa y vuelve a intentarlo.";
           }
@@ -2601,7 +2699,8 @@
         return {
           id: "cert-" + k.tema.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-"),
           icon: k.icon,
-          name: k.cert,
+          art: specArt(k.tema, "badge"),
+          name: certName(k),
           desc: "Certifica " + k.tema + ": acierta " + certPassMark(n) + " de " + n + " en el miniquiz del tema.",
           test: function (c) { return !!(c.certs[k.tema] && c.certs[k.tema].earnedAt); }
         };
@@ -2849,7 +2948,7 @@
         const got = certEarned(loadProgress(), certTema);
         const info = certInfo(certTema);
         certBtn = got
-          ? '<span class="task-cert got" title="' + escapeHtml(info.cert) + '">' + info.icon + ' Certificado</span>'
+          ? '<span class="task-cert got" title="' + escapeHtml(certName(info)) + '">' + specArt(certTema, "sm") + " " + certifiedWord() + '</span>'
           : '<button type="button" class="task-cert" data-cert="' + escapeHtml(certTema) + '">🏅 Certificar</button>';
       }
       return '<div class="task-row' + doneCls + '" data-task="' + t.id + '">' +
@@ -3248,6 +3347,13 @@
       if (ts.length) left += '<span style="margin-left:8px">Metas: <b>' + tdone + '/' + ts.length + '</b></span>';
       if (!left) left = '<span>' + (p.plan ? "Hoy descansas" : "Sin plan todavía") + '</span>';
       const pctVal = (pct === null) ? 0 : Math.round(pct * 100);
+      const fav = loadProfile().fav;
+      let favPill = "";
+      if (fav) {
+        const fs = specStats(activeArea)[fav];
+        favPill = '<button type="button" class="fav-pill" id="favPill" style="--sc:' + (SPEC_ART[fav] || SPEC_ART.General).c + '">' + specArt(fav, "sm") +
+          '<span>Camino a ' + escapeHtml(fav) + (fs ? ' · <b>' + SPEC_LEVELS[fs.level].name + '</b>' : '') + '</span></button>';
+      }
       const ctaTxt = (day && day.target > 0 && q < day.target) ? "Hacer mis " + (day.target - q) + " de hoy" : (q > 0 ? "Seguir donde quedé" : "Empezar a practicar");
       host.innerHTML = '<div class="hero-row">' + mascotHTML(p) +
         '<div class="hero-body">' +
@@ -3258,11 +3364,13 @@
             '<span class="streak" title="Días seguidos estudiando">🔥 ' + a + '</span>' +
             '<span class="session-chip" id="sessionChip"' + (sessionStreak < 2 ? " hidden" : "") + '>🔥 ' + sessionStreak + ' seguidas</span>' +
           '</div>' +
-        '</div></div>' +
+        '</div></div>' + favPill +
         '<button type="button" class="hero-cta" id="heroCta">' + escapeHtml(ctaTxt) + ' <span class="arrow">→</span></button>';
       fxRingRun(host);
       const cta = document.getElementById("heroCta");
       if (cta) cta.addEventListener("click", goToNextPending);
+      const fp = document.getElementById("favPill");
+      if (fp) fp.addEventListener("click", function () { startTopicFlash(fav); });
     }
 
     function renderProgress() {
@@ -3273,6 +3381,7 @@
       if (comp) comp.textContent = companionMessage(p);
       const av = document.getElementById("companionAvatar");
       if (av) av.innerHTML = mascotHTML(p);
+      renderSpecialties();
       fxCountUp(document.getElementById("statQuestions"), t.q);
       if (t.q) fxCountUp(document.getElementById("statAccuracy"), Math.round(t.ok / t.q * 100), "%");
       else setText("statAccuracy", "—");
@@ -3293,7 +3402,7 @@
           el.className = "badge " + cls;
           el.title = b.desc;
           if (cls === "earned") el.style.setProperty("--fx-i", i);
-          el.innerHTML = '<span class="ic">' + b.icon + '</span><span class="nm">' + escapeHtml(b.name) + '</span>' +
+          el.innerHTML = '<span class="ic">' + (b.art || b.icon) + '</span><span class="nm">' + escapeHtml(b.name) + '</span>' +
             (cls !== "earned" ? '<span class="bd">' + escapeHtml(b.desc || "") + '</span>' : "");
           return el;
         };
@@ -3440,6 +3549,219 @@
       });
     }
 
+    // ===================== Personalización · especialidades (T-20) =====================
+    // Íconos de línea propios (24×24, trazo redondeado), un color por especialidad. Sin rosado.
+    const SPEC_ART = {
+      "Pediatría y Neonatología": { c: "#b7791f", d: '<path d="M9 8h6v11a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/><path d="M10 8V6.5a2 2 0 0 1 4 0V8"/><path d="M9 12h2M9 15h2"/>' },
+      "Ginecología": { c: "#6d5ae6", d: '<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>' },
+      "Cardiología": { c: "#c53030", d: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 11.5h2.2l1.1-2 1.8 4 1.1-2h2.8"/>' },
+      "Neumología": { c: "#2f6fd6", d: '<path d="M12 4v7M12 9.5c-1 .9-2 1.3-3 1.3M12 9.5c1 .9 2 1.3 3 1.3"/><path d="M9.5 7.5C6.5 8 4.5 13 4.5 17c0 2 1 3 2.8 3 1.8 0 2.7-1.4 2.7-3V9"/><path d="M14.5 7.5c3 .5 5 5.5 5 9.5 0 2-1 3-2.8 3-1.8 0-2.7-1.4-2.7-3V9"/>' },
+      "Gastroenterología": { c: "#b45309", d: '<path d="M9 3v4c0 2-3 3-3 7a6 6 0 0 0 6 6c4 0 7-2 7-5 0-2-1.5-3-3-3-1.5 0-2 1-3.5 1S11 10 11 8V3"/>' },
+      "Nefrología": { c: "#0f8a7e", d: '<path d="M15 4c-3 0-5 2.5-5 6 0 1.2.7 1.6.7 2s-.7.8-.7 2c0 3.5 2 6 5 6s5-3 5-8-2-8-5-8z"/><path d="M10.7 12H7.5c-1.5 0-2.5 1.2-2.5 3v5"/>' },
+      "Endocrinología": { c: "#4a3fb8", d: '<path d="M12 6v12"/><path d="M12 9c-2-3-7-3-7 2 0 4 3 6 5 5 1.2-.6 2-2 2-3"/><path d="M12 9c2-3 7-3 7 2 0 4-3 6-5 5-1.2-.6-2-2-2-3"/>' },
+      "Hematología": { c: "#b91c1c", d: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5A2.5 2.5 0 0 0 12 17"/>' },
+      "Inmunología": { c: "#2f855a", d: '<path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M12 9v6M9 12h6"/>' },
+      "Reumatología": { c: "#0e7490", d: '<path d="M8 3c0 2 1 3.5 2.5 4.5V10M16 3c0 2-1 3.5-2.5 4.5V10"/><path d="M10 10.5a2 2 0 0 0 4 0M10 13.5a2 2 0 0 1 4 0"/><path d="M10.5 14v2.5C9 17.5 8 19 8 21M13.5 14v2.5c1.5 1 2.5 2.5 2.5 4.5"/>' },
+      "Neurología": { c: "#7c3aed", d: '<path d="M12 5c-1-1.5-4-1.6-5 .5-2 .2-3 2.5-2 4.3-1.4 1.4-1 4 .8 4.8 0 2.3 2.4 3.9 4.6 3.2.6.8 1 1.2 1.6 1.2z"/><path d="M12 5c1-1.5 4-1.6 5 .5 2 .2 3 2.5 2 4.3 1.4 1.4 1 4-.8 4.8 0 2.3-2.4 3.9-4.6 3.2-.6.8-1 1.2-1.6 1.2"/><path d="M8.5 10.5h1.5M14 13.5h1.5"/>' },
+      "Salud Mental": { c: "#0d9488", d: '<path d="M14 20v-3h2a2 2 0 0 0 2-2v-2l1.5-.6L18 10a6 6 0 1 0-9 5.2V20"/><path d="M10 11.5c0-2 1.5-3.5 3.5-3.5 0 2-1.5 3.5-3.5 3.5z"/>' },
+      "Dermatología": { c: "#a16207", d: '<path d="M4 8c2.5-2 5.5-2 8 0s5.5 2 8 0M4 13c2.5-2 5.5-2 8 0s5.5 2 8 0M4 18c2.5-2 5.5-2 8 0s5.5 2 8 0"/>' },
+      "Cirugía": { c: "#475569", d: '<path d="M4 20l9-9"/><path d="M13 11l6-6c1.2 1.2 1 3-.8 4.8L15 13z"/><path d="M4 20l3-.8"/>' },
+      "Traumatología": { c: "#4a5a8a", d: '<path d="M7.5 4.5a2 2 0 0 0-2.8 2.8 2 2 0 0 0 1.4 3.4L13.3 18a2 2 0 0 0 3.4 1.4 2 2 0 0 0 2.8-2.8 2 2 0 0 0-1.4-3.4L10.9 6a2 2 0 0 0-3.4-1.5z"/>' },
+      "Urología": { c: "#1d4ed8", d: '<path d="M12 4s5 5 5 9a5 5 0 0 1-10 0c0-4 5-9 5-9z"/><path d="M12 11v4M10 13h4"/>' },
+      "Oftalmología": { c: "#0e7490", d: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>' },
+      "Otorrinolaringología": { c: "#a16207", d: '<path d="M7.5 9a4.5 4.5 0 0 1 9 0c0 3-3 3.5-3 6.5a3 3 0 0 1-5.5 1.7"/><path d="M10.5 9.5a1.5 1.5 0 0 1 3 0c0 1.2-1.5 1.5-1.5 3"/>' },
+      "Oncología": { c: "#6d28d9", d: '<path d="M12 4a3 3 0 0 0-3 3c0 2 1.5 3.5 3 5.5 1.5-2 3-3.5 3-5.5a3 3 0 0 0-3-3z"/><path d="M10.5 10.5L6 20l3-1 1.5 2.5 3-7M13.5 10.5L18 20l-3-1-1.5 2.5"/>' },
+      "Emergencias": { c: "#c2410c", d: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>' },
+      "Epidemiología": { c: "#15803d", d: '<circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>' },
+      "Bioestadística": { c: "#3730a3", d: '<path d="M4 20h16M7 20v-6M11 20V8M15 20v-9M19 20V5"/>' },
+      "Ética y Legal": { c: "#57534e", d: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z"/>' },
+      "Gestión": { c: "#0f766e", d: '<path d="M9 3.5h6v3H9z"/><path d="M7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1"/><path d="M9 12l2 2 4-4M9 17h6"/>' },
+      "Medicina Interna": { c: "#5b46d6", d: '<path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>' },
+      "General": { c: "#64748b", d: '<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>' }
+    };
+    function specArt(tema, cls) {
+      const a = SPEC_ART[tema] || SPEC_ART["General"];
+      return '<span class="spec-ic' + (cls ? " " + cls : "") + '" style="--sc:' + a.c + '" aria-hidden="true">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + a.d + '</svg></span>';
+    }
+    // Preferencias propias (no son datos personales): forma de los títulos y especialidad soñada.
+    // Van en su propia clave para que "Reiniciar progreso" no las borre.
+    const PROFILE_KEY = "serums_profile";
+    function loadProfile() {
+      try { const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}"); return (p && typeof p === "object") ? p : {}; } catch (e) { return {}; }
+    }
+    function saveProfile(p) { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p || {})); } catch (e) {} }
+    function femTitle(word) {
+      if (/otorrino$/i.test(word)) return word;
+      if (/or$/.test(word)) return word + "a";
+      if (/o$/.test(word)) return word.slice(0, -1) + "a";
+      return word;
+    }
+    // "Médico Cardiólogo" → según preferencia: "Médica Cardióloga" · "Médico Cardiólogo" · "Especialista en Cardiología"
+    function certName(info) {
+      if (!info) return "";
+      const trato = loadProfile().trato || "neutral";
+      const spec = String(info.cert || "").replace(/^Médico\s+/, "");
+      if (trato === "medica") return "Médica " + femTitle(spec);
+      if (trato === "medico") return info.cert;
+      return "Especialista en " + info.tema;
+    }
+    function certifiedWord() {
+      const t = loadProfile().trato;
+      return t === "medica" ? "Certificada" : t === "medico" ? "Certificado" : "Certificación";
+    }
+    const SPEC_LEVELS = [
+      { min: 0, name: "Por explorar" },
+      { min: 0.0001, name: "Explorando" },
+      { min: 0.2, name: "En práctica" },
+      { min: 0.5, name: "Dominando" },
+      { min: 0.8, name: "Maestría" }
+    ];
+    let SPEC_POOL_CACHE = {};
+    function specPools(area) {
+      if (!SPEC_POOL_CACHE[area]) {
+        const pools = {};
+        examsOfArea(area).forEach(function (e) {
+          (EXAMES[e] || []).forEach(function (q) { const t = topicOf(e, q); pools[t] = (pools[t] || 0) + 1; });
+        });
+        SPEC_POOL_CACHE[area] = pools;
+      }
+      return SPEC_POOL_CACHE[area];
+    }
+    function specStats(area) {
+      const pools = specPools(area);
+      const res = {};
+      Object.keys(pools).forEach(function (t) { res[t] = { tema: t, pool: pools[t], answered: 0, correct: 0 }; });
+      const marks = getMarks();
+      const idx = qIndex();
+      Object.keys(marks).forEach(function (k) {
+        const m = marks[k];
+        if (!m || !m.picked) return;
+        const cut = k.lastIndexOf(":");
+        const e = k.slice(0, cut);
+        if (!AREAS[area].match(e)) return;
+        const q = idx[k];
+        if (!q) return;
+        const t = topicOf(e, q);
+        if (!res[t]) return;
+        res[t].answered++;
+        if (m.picked === q.ans.letra) res[t].correct++;
+      });
+      Object.keys(res).forEach(function (t) {
+        const r = res[t];
+        r.mastery = r.pool ? r.correct / r.pool : 0;
+        let lv = 0;
+        SPEC_LEVELS.forEach(function (L, i) { if ((i === 0 || r.answered > 0) && r.mastery >= L.min) lv = i; });
+        if (r.answered > 0 && lv === 0) lv = 1;
+        r.level = lv;
+      });
+      return res;
+    }
+    function specLevelOf(area, tema) { const s = specStats(area)[tema]; return s ? s.level : 0; }
+    function startTopicFlash(tema) {
+      const pool = specPools(activeArea)[tema] || 0;
+      if (!pool) { showToast("No hay preguntas de " + tema + " en esta sección."); return; }
+      if (flash.phase === "exam" && !flash.finished && !confirm("Hay un Flash en curso. ¿Salir y practicar " + tema + "?")) return;
+      switchView("practicar");
+      const btn = document.querySelector('.mode-btn[data-mode="flash"]');
+      if (btn) btn.click();
+      flash.exams = [];
+      flash.topic = tema;
+      flash.n = Math.min(10, pool);
+      flash.cert = null;
+      flashSetPhase("config");
+      flashRenderExamChips();
+      flashRenderTopics();
+      flashRenderConfig();
+      flashStart();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function renderSpecialties() {
+      const host = document.getElementById("specGrid");
+      if (!host) return;
+      const prof = loadProfile();
+      const p = loadProgress();
+      const stats = specStats(activeArea);
+      const list = Object.keys(stats).filter(function (t) { return t !== "General" && stats[t].pool >= 3; }).map(function (t) { return stats[t]; });
+      list.sort(function (a, b) {
+        if (a.tema === prof.fav) return -1;
+        if (b.tema === prof.fav) return 1;
+        if (b.level !== a.level) return b.level - a.level;
+        return b.pool - a.pool;
+      });
+      const explored = list.filter(function (s) { return s.answered > 0; }).length;
+      setText("specCount", explored + " de " + list.length + " especialidades exploradas");
+      host.innerHTML = "";
+      const C = 2 * Math.PI * 21;
+      list.forEach(function (s, i) {
+        const art = SPEC_ART[s.tema] || SPEC_ART["General"];
+        const certed = certEarned(p, s.tema);
+        const pct = Math.round(s.mastery * 100);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "spec-tile lv-" + s.level + (s.tema === prof.fav ? " fav" : "") + (certed ? " certed" : "");
+        b.style.setProperty("--sc", art.c);
+        b.style.setProperty("--fx-i", Math.min(i, 12));
+        b.dataset.tema = s.tema;
+        b.title = "Practicar " + s.tema + " (" + Math.min(10, s.pool) + " preguntas)";
+        b.innerHTML =
+          '<span class="spec-ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="r-bg" cx="24" cy="24" r="21"/>' +
+          '<circle class="r-fg" cx="24" cy="24" r="21" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - Math.min(1, s.mastery))).toFixed(1) + '"/></svg>' +
+          specArt(s.tema) + '</span>' +
+          '<span class="spec-name">' + escapeHtml(s.tema) + '</span>' +
+          '<span class="spec-lv">' + (certed ? "🏅 " + certifiedWord() : SPEC_LEVELS[s.level].name) + (s.answered ? " · " + pct + "%" : "") + '</span>' +
+          (s.tema === prof.fav ? '<span class="spec-star" aria-label="Tu especialidad soñada">★</span>' : "");
+        host.appendChild(b);
+      });
+      // Controles de preferencia
+      const trato = prof.trato || "neutral";
+      document.querySelectorAll("#tratoSwitch [data-trato]").forEach(function (x) { x.classList.toggle("active", x.dataset.trato === trato); });
+      const sel = document.getElementById("favSelect");
+      if (sel) {
+        sel.innerHTML = '<option value="">Elige tu especialidad soñada…</option>' + TOPIC_KEYWORDS.map(function (k) {
+          return '<option value="' + escapeHtml(k.tema) + '"' + (k.tema === prof.fav ? " selected" : "") + '>' + escapeHtml(k.tema) + '</option>';
+        }).join("");
+      }
+      const favLine = document.getElementById("favLine");
+      if (favLine) {
+        if (prof.fav) {
+          const info = certInfo(prof.fav);
+          favLine.innerHTML = specArt(prof.fav, "lg") + '<div><b>Camino a ' + escapeHtml(info ? certName(info) : prof.fav) + '</b><span>' +
+            (stats[prof.fav] ? SPEC_LEVELS[stats[prof.fav].level].name + " · " + Math.round(stats[prof.fav].mastery * 100) + "% dominado" : "Aún sin preguntas en esta sección") + '</span></div>';
+          favLine.hidden = false;
+        } else favLine.hidden = true;
+      }
+    }
+    function bindSpecialties() {
+      const grid = document.getElementById("specGrid");
+      if (grid) grid.addEventListener("click", function (ev) {
+        const t = ev.target.closest(".spec-tile");
+        if (t) startTopicFlash(t.dataset.tema);
+      });
+      const ts = document.getElementById("tratoSwitch");
+      if (ts) ts.addEventListener("click", function (ev) {
+        const b = ev.target.closest("[data-trato]");
+        if (!b) return;
+        const prof = loadProfile(); prof.trato = b.dataset.trato; saveProfile(prof);
+        renderSpecialties(); renderProgress(); renderBrand();
+        showToast("Listo. Tus medallas ahora dicen: " + certName(certInfo("Cardiología")) + ".", "ok");
+      });
+      const sel = document.getElementById("favSelect");
+      if (sel) sel.addEventListener("change", function () {
+        const prof = loadProfile(); prof.fav = sel.value || null; saveProfile(prof);
+        renderSpecialties(); renderBrand(); renderTodayStrip();
+        if (prof.fav) { showToast("★ " + prof.fav + " es tu especialidad soñada. ¡Vamos por ella!", "gold"); fxCelebrate(); }
+      });
+    }
+    // El ícono del encabezado muestra tu especialidad soñada
+    function renderBrand() {
+      const dot = document.querySelector("header .brand-dot");
+      if (!dot) return;
+      const fav = loadProfile().fav;
+      dot.innerHTML = fav ? specArt(fav, "on-dark") : "🩺";
+      dot.title = fav ? "Camino a " + fav : "";
+    }
+
     // ===================== Rediseño v2 · FX y motivación =====================
     function fxReduced() { try { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
     function fxHaptic(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
@@ -3582,6 +3904,8 @@
     }
 
     function initApp() {
+      bindSpecialties();
+      renderBrand();
       bindAreaSwitch();
       bindLabelTools();
       applyArea(activeArea, { keepFlash: true });

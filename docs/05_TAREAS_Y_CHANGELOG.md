@@ -186,9 +186,24 @@
 - [x] "Sin clave" filtra por sección activa.
 - [x] `_tmp/pruebas/e2e_v2.js`: 28/28 OK, 0 errores de consola, 390 px sin overflow. (`e2e.js` viejo tiene 3 checks desactualizados desde T-17: 500 tarjetas, "7 de 9", `#btnReset`.)
 
+### T-20 · Personalización por especialidades ("Mi consultorio") — **✅ HECHO 2026-12-01**
+**Qué:** la usuaria pidió más personalización con íconos/dibujos pequeños por área médica, sin infantilizar, para que dé gusto ver el progreso.
+**Aceptación:**
+- [x] 25 íconos de línea propios en SVG (`SPEC_ART`, `specArt()`), un color por especialidad, sin rosado. Reemplazan al 🏷 en la etiqueta de tema, los chips de temas del Flash, el modal y las medallas de certificación.
+- [x] Progreso › **Mi consultorio**: una tarjeta por especialidad de la sección activa (≥ 3 preguntas, sin "General") con anillo de dominio (aciertos / preguntas del tema) y nivel: Por explorar → Explorando → En práctica (20 %) → Dominando (50 %) → Maestría (80 %); 🏅 si está certificada. Tocarla abre un Flash de 10 del tema.
+- [x] Aviso "subiste a «nivel»" al responder en Simulacro (confeti desde Dominando).
+- [x] **Especialidad soñada**: va primero con ★, "Camino a …" en Progreso y en la tira de Pacha (toca → Flash del tema), y su ícono reemplaza al 🩺 del encabezado.
+- [x] **Cómo dicen tus medallas**: Médica / Médico / Especialista (por defecto). `certName()` → "Médica Cardióloga", "Médica Cirujana", "Especialista en Cardiología". Ids de medallas sin cambios.
+- [x] Preferencias en `localStorage['serums_profile']` = `{ fav, trato }` (preferencias, no datos personales). "Reiniciar progreso" no las borra.
+- [x] `topicOf` memoriza el tema automático (rendimiento).
+- [x] `_tmp/pruebas/e2e_esp.js` 15/15 y `e2e_v2.js` 28/28, 0 errores de consola.
+
 ---
 
 ## Changelog
+
+### v0.12 — 2026-12-01
+- **Mi consultorio (T-20)**: íconos SVG por especialidad, niveles de dominio con anillo, especialidad soñada, títulos Médica/Médico/Especialista, aviso de subida de nivel. Nueva clave `serums_profile`.
 
 ### v0.11 — 2026-12-01
 - **Rediseño v2 (T-19)**: nueva identidad visual, nav inferior, feedback correcto/incorrecto en opciones, modo concentración en Flash, resultados con anillo, celebraciones, Desmarcar con deshacer, CTA "Seguir donde quedé", racha de sesión, medallas reordenadas. Sin cambios de datos ni de claves de `localStorage`. 72 s/pregunta intacto.
