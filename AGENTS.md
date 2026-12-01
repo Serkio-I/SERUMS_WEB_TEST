@@ -127,6 +127,7 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-12-01 | **La app NO muestra explicaciones** aunque los datos traigan `meta.explicacion` (2591): la explicación se pide con "Adéntrate en esta pregunta con la IA", que da detalle según la necesidad y es gratis. No "arreglarlo" | `index.html` (`deepUrl`), RN-13 |
 | 2026-12-01 | **Banco Selecto (Qx Medic)** importado en la app pública por decisión de la usuaria (344, `ENAM-BANCO-SELECTO`, clave de la academia leída del solucionario en verde). Ocultarlo/mover a otro hosting se evaluará después (seguridad) | `tools/parse_qxmedic.py`, T-25 |
 | 2026-12-01 | "Llevarla al siguiente nivel": repaso espaciado, dudé/⭐/notas, filtros y buscador, respaldo, simulacro oficial por tabla, nota proyectada, historial, modo oscuro, letra, pregunta del día, comodín, teclado | `index.html`, T-27…T-29, RN-39…RN-41 |
+| 2026-12-01 | La imagen para compartir debe tener **vibra de resumen anual tipo Spotify** (sin copiar su marca): formato historia, paletas a elegir y "Mi Recap" en historias | `index.html` (Recap), T-30 |
 | 2026-12-01 | Las repetidas **entre exámenes** se conservan (cada examen completo); el anti-duplicado solo aplica dentro del mismo examen | `tools/registro.py`, RN-03, invariante 10 |
 
 ## 9. Cómo actualizar este arnés

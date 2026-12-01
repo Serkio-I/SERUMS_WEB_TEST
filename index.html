@@ -724,6 +724,35 @@
     html[data-theme="dark"] .area-btn.active, html[data-theme="dark"] .mode-btn.active, html[data-theme="dark"] .trato-switch button.active { background: var(--surface); color: var(--primary); }
     html[data-theme="dark"] .toast { background: #2e2a40; }
     html[data-theme="dark"] .ia-btn { color: #fff; }
+    /* Recap (T-30) */
+    .recap-cta, #flashSaveImg.recap-cta { background: linear-gradient(120deg, #2a0f5c, #5b46d6 55%, #c7f464 160%); color: #fff; border: 0; box-shadow: 0 10px 24px -10px rgba(91,70,214,.7); }
+    .study-recap { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; position: relative; width: 100%; margin: 0 0 14px; padding: 18px 18px; border: 0; border-radius: var(--r-lg); cursor: pointer; text-align: left; color: #fff; overflow: hidden;
+      background: radial-gradient(circle at 92% 10%, #c7f464 0 18%, transparent 19%), radial-gradient(circle at 8% 120%, #4cc9f0 0 30%, transparent 31%), linear-gradient(135deg, #2a0f5c, #4a1d96); box-shadow: var(--sh-2); transition: transform .12s var(--ease-out); }
+    .study-recap:active { transform: scale(.98); }
+    .study-recap .sr-k { font-size: 1.35rem; font-weight: 900; letter-spacing: -.02em; }
+    .study-recap .sr-t { font-size: .82rem; opacity: .9; }
+    .study-recap .arrow { position: absolute; right: 18px; bottom: 16px; font-size: 1.2rem; }
+    .recap-modal { position: fixed; inset: 0; z-index: 250; background: rgba(8,6,16,.86); display: flex; align-items: center; justify-content: center; padding: 14px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .recap-modal[hidden] { display: none; }
+    body.recap-open { overflow: hidden; }
+    .recap-box { position: relative; width: min(420px, 100%); display: flex; flex-direction: column; gap: 12px; animation: fxModalIn .34s var(--ease-spring) both; }
+    .recap-bars { display: flex; gap: 4px; }
+    .recap-bars[hidden] { display: none; }
+    .recap-bars span { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.25); }
+    .recap-bars span.done, .recap-bars span.cur { background: #fff; }
+    .recap-stage { position: relative; display: flex; justify-content: center; }
+    .recap-stage img { display: block; height: min(66vh, 740px); width: auto; max-width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 20px; box-shadow: 0 20px 60px -20px rgba(0,0,0,.8); }
+    .recap-prev, .recap-next { position: absolute; top: 0; bottom: 0; width: 38%; border: 0; background: transparent; cursor: pointer; }
+    .recap-prev { left: 0; } .recap-next { right: 0; }
+    .recap-prev[hidden], .recap-next[hidden] { display: none; }
+    .recap-themes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+    .recap-themes button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: var(--r-pill); border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; font-size: .78rem; font-weight: 700; cursor: pointer; }
+    .recap-themes button.active { background: #fff; color: #1d1236; }
+    .recap-themes i { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
+    .recap-actions { display: flex; gap: 8px; }
+    .recap-actions button { flex: 1; }
+    .recap-actions .btn-ghost { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.25); }
+    .recap-close { position: absolute; top: -6px; right: -6px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; color: #1d1236; font-weight: 900; cursor: pointer; z-index: 2; }
     /* Flash: temas de opción múltiple */
     .flash-hint-inline { font-weight: 500; color: var(--ink-2); font-size: .78rem; }
     .chip-check { margin-left: 2px; font-weight: 800; }
@@ -915,7 +944,7 @@
           <div id="flashScore">0 / 20 · 0%</div>
           <p class="flash-note" id="flashTopicNote" style="display:none"></p>
           <div id="flashDoneList"></div>
-          <button type="button" id="flashSaveImg" class="flash-start">📸 Guardar y compartir mi resultado</button>
+          <button type="button" id="flashSaveImg" class="flash-start recap-cta">✨ Compartir mi resultado (Recap)</button>
           <div class="flash-actions">
             <button type="button" id="flashAgain" class="flash-start">⚡ Hacer otro Flash</button>
             <button type="button" id="flashToSimulacro" class="btn-ghost">Volver a Simulacro</button>
@@ -1038,6 +1067,7 @@
         <div class="avatar" id="companionAvatar">🩺</div>
         <p id="companionText">Crea tu plan y te ayudo a cumplirlo día a día.</p>
       </div>
+      <button type="button" class="study-recap" id="studyRecapBtn"><span class="sr-k">✨ Mi Recap</span><span class="sr-t">Tu resumen de estudio en historias para compartir</span><span class="arrow">→</span></button>
       <div class="card">
         <h2>Tu progreso</h2>
         <div class="stat-grid">
@@ -1146,6 +1176,23 @@
         <button class="btn-ghost" id="certNo" type="button">Ahora no</button>
         <button class="btn-primary" id="certYes" type="button">Sí, quiero la medalla</button>
       </div>
+    </div>
+  </div>
+
+  <div class="recap-modal" id="recapModal" hidden role="dialog" aria-modal="true" aria-label="Recap para compartir">
+    <div class="recap-box">
+      <div class="recap-bars" id="recapBars"></div>
+      <div class="recap-stage">
+        <img id="recapImg" alt="Tu Recap para compartir">
+        <button type="button" class="recap-prev" id="recapPrev" aria-label="Anterior"></button>
+        <button type="button" class="recap-next" id="recapNext" aria-label="Siguiente"></button>
+      </div>
+      <div class="recap-themes" id="recapThemes" role="radiogroup" aria-label="Paleta de colores"></div>
+      <div class="recap-actions">
+        <button type="button" class="btn-primary" id="recapShare">📤 Compartir</button>
+        <button type="button" class="btn-ghost" id="recapSave">⬇️ Guardar</button>
+      </div>
+      <button type="button" class="recap-close" id="recapClose" aria-label="Cerrar">✕</button>
     </div>
   </div>
 
@@ -2724,40 +2771,8 @@
       document.getElementById("viewSimulacro").hidden = false;
       render();
     });
-    document.getElementById("flashSaveImg").addEventListener("click", function () {
-      try {
-        const scoreTxt = document.getElementById("flashScore").textContent;
-        const examsTxt = (flash.exams && flash.exams.length) ? flash.exams.slice().sort().join(", ") : "Todas";
-        const lines = [
-          "Banco SERUMS Medicina Humana",
-          "Resultado Flash",
-          "Examen: " + examsTxt,
-          "Preguntas: " + (flash.n || 0),
-          "Score: " + scoreTxt,
-          "Fecha: " + new Date().toLocaleString("es-PE"),
-        ];
-        const c = document.createElement("canvas");
-        c.width = 1080; c.height = 1350;
-        const ctx = c.getContext("2d");
-        ctx.fillStyle = "#fdf6ec";
-        ctx.fillRect(0, 0, 1080, 1350);
-        ctx.fillStyle = "#c49c63";
-        ctx.font = "bold 64px sans-serif";
-        ctx.fillText("Banco SERUMS", 80, 160);
-        ctx.font = "48px sans-serif";
-        ctx.fillText("Resultado Flash", 80, 240);
-        ctx.font = "40px sans-serif";
-        ctx.fillText("Examen: " + examsTxt, 80, 340);
-        ctx.fillText("Preguntas: " + (flash.n || 0), 80, 400);
-        ctx.fillText("Score: " + scoreTxt, 80, 460);
-        ctx.font = "32px sans-serif";
-        ctx.fillText("Fecha: " + new Date().toLocaleString("es-PE"), 80, 520);
-        const a = document.createElement("a");
-        a.download = "serums-flash-" + new Date().toISOString().slice(0, 10) + ".png";
-        a.href = c.toDataURL("image/png");
-        a.click();
-      } catch (e) { /* sin canvas: ignorar */ }
-    });
+    // Recap (T-30): tarjeta para compartir con diseño propio, formato historia y paletas a elegir
+    document.getElementById("flashSaveImg").addEventListener("click", function () { openRecap("flash"); });
     document.getElementById("flashExamAll").addEventListener("click", function () { flash.exams = []; flashRenderExamChips(); flashRenderTopics(); flashRenderConfig(); });
     document.getElementById("flashCustomN").addEventListener("input", function () { flash.n = parseInt(String(this.value || 20), 10) || 20; flashRenderConfig(); });
     document.querySelectorAll("#flashPhaseConfig .q-chip").forEach(function (b) {
@@ -3968,7 +3983,7 @@
       return REVIEW_CACHE;
     }
     function saveReview(rv) { REVIEW_CACHE = rv; try { localStorage.setItem(REVIEW_KEY, JSON.stringify(rv)); } catch (e) {} }
-    function addDaysISO(n) { const d = new Date(); d.setDate(d.getDate() + n); return isoDate(d); }
+    function srsDueIn(n) { const d = new Date(); d.setDate(d.getDate() + n); return isoDate(d); } // (antes "addDaysISO": chocaba con la del plan)
     function rvGet(key) { return loadReview()[key] || null; }
     function rvKeep(r) { return !!(r && (r.box || r.star || r.note || r.doubt || r.mastered)); }
     function rvPatch(key, patch) {
@@ -3985,11 +4000,11 @@
       let r = Object.assign({}, rv[key] || {});
       if (r.last === t && r.snap) r = Object.assign(r, r.snap);
       const snap = { box: r.box || 0, due: r.due || null, lapses: r.lapses || 0, mastered: r.mastered || null };
-      if (!ok) { r.box = 1; r.due = addDaysISO(1); r.lapses = (r.lapses || 0) + 1; r.mastered = null; }
-      else if (doubt) { r.box = Math.max(1, Math.min(r.box || 1, 2)); r.due = addDaysISO(1); r.mastered = null; }
+      if (!ok) { r.box = 1; r.due = srsDueIn(1); r.lapses = (r.lapses || 0) + 1; r.mastered = null; }
+      else if (doubt) { r.box = Math.max(1, Math.min(r.box || 1, 2)); r.due = srsDueIn(1); r.mastered = null; }
       else if (r.box) {
         if (r.box >= SRS_DAYS.length) { r.box = 0; r.due = null; r.mastered = t; }
-        else { r.due = addDaysISO(SRS_DAYS[r.box]); r.box = r.box + 1; }
+        else { r.due = srsDueIn(SRS_DAYS[r.box]); r.box = r.box + 1; }
       }
       r.last = t; r.snap = snap;
       if (rvKeep(r)) rv[key] = r; else delete rv[key];
@@ -4445,6 +4460,244 @@
       if (!k) return;
       startKeysFlash([k], "🌟 Pregunta del día");
       flash.qod = true;
+    }
+
+    // ===================== Recap (T-30): tarjetas para compartir estilo "resumen del año", diseño propio =====================
+    // Formato historia 1080×1920. Colores intensos, números gigantes, formas grandes y Pacha. Sin rosado.
+    const RECAP_THEMES = {
+      electrico: { name: "Eléctrico", bg: "#2a0f5c", a: "#c7f464", b: "#4cc9f0", c: "#8b5cf6", ink: "#ffffff", sub: "#d9d2ff", band: "#c7f464", bandInk: "#2a0f5c", row: "rgba(0,0,0,.32)", rowLabel: "#d9d2ff" },
+      atardecer: { name: "Atardecer", bg: "#ff6a13", a: "#ffd23f", b: "#2b1d52", c: "#ff9f1c", ink: "#1d1236", sub: "#3d1a05", band: "#2b1d52", bandInk: "#ffd23f", row: "rgba(255,255,255,.42)", rowLabel: "#5a2a08" },
+      menta: { name: "Menta", bg: "#0b3b31", a: "#6ee7b7", b: "#fde047", c: "#14b8a6", ink: "#ffffff", sub: "#c8f2e2", band: "#fde047", bandInk: "#0b3b31", row: "rgba(0,0,0,.30)", rowLabel: "#c8f2e2" },
+      noche: { name: "Noche", bg: "#0f0f17", a: "#a99cff", b: "#2bb3a3", c: "#5b46d6", ink: "#ffffff", sub: "#bdb7d6", band: "#a99cff", bandInk: "#0f0f17", row: "rgba(255,255,255,.09)", rowLabel: "#bdb7d6" }
+    };
+    const RECAP_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+    function recapTheme() { const t = loadProfile().recapTheme; return RECAP_THEMES[t] ? t : "electrico"; }
+    function svgImage(svg) {
+      return new Promise(function (res) {
+        const img = new Image();
+        img.onload = function () { res(img); };
+        img.onerror = function () { res(null); };
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      });
+    }
+    function fitFont(ctx, text, weight, maxSize, maxW) {
+      let s = maxSize;
+      do { ctx.font = weight + " " + s + "px " + RECAP_FONT; s -= 4; } while (ctx.measureText(text).width > maxW && s > 20);
+      return s + 4;
+    }
+    function wrapLines(ctx, text, maxW) {
+      const words = String(text).split(" "), lines = [];
+      let cur = "";
+      words.forEach(function (w) { const t = cur ? cur + " " + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; });
+      if (cur) lines.push(cur);
+      return lines;
+    }
+    // slide = { kicker, big, bigSub, lines:[[label, value]], quote, mood, seed }
+    async function drawRecap(slide, themeId) {
+      const T = RECAP_THEMES[themeId] || RECAP_THEMES.electrico;
+      const W = 1080, H = 1920;
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const x = c.getContext("2d");
+      x.fillStyle = T.bg; x.fillRect(0, 0, W, H);
+      // Formas grandes (cambian por diapositiva)
+      const s = slide.seed || 0;
+      x.save();
+      x.globalAlpha = .95; x.fillStyle = T.c;
+      x.beginPath(); x.arc(s % 2 ? 980 : 120, 260 + (s % 3) * 60, 380, 0, Math.PI * 2); x.fill();
+      // círculo abajo a la derecha: queda detrás de Pacha (no tapa textos)
+      x.fillStyle = T.b; x.globalAlpha = .95;
+      x.beginPath(); x.arc(W - 150, H - 220 - (s % 2) * 30, 260, 0, Math.PI * 2); x.fill();
+      x.fillStyle = T.a; x.globalAlpha = 1;
+      x.translate(W / 2, 1460); x.rotate((s % 2 ? -1 : 1) * 0.08);
+      x.fillRect(-700, -22, 1400, 44);
+      x.restore();
+      // Banda con texto repetido (arriba)
+      x.save();
+      x.translate(0, 120); x.rotate(-0.06);
+      x.fillStyle = T.band; x.fillRect(-40, -50, W + 80, 100);
+      x.fillStyle = T.bandInk; x.font = "900 46px " + RECAP_FONT; x.textBaseline = "middle";
+      let bx = -20; const bt = "PACHA MED  ✦  RECAP  ✦  ";
+      while (bx < W + 40) { x.fillText(bt, bx, 2); bx += x.measureText(bt).width; }
+      x.restore();
+      // Textos
+      x.textBaseline = "alphabetic";
+      x.fillStyle = T.ink;
+      x.font = "800 50px " + RECAP_FONT;
+      let ky = 340;
+      if (slide.kicker) wrapLines(x, slide.kicker, W - 160).forEach(function (l, i) { x.fillText(l, 80, ky + i * 62); ky = 340 + i * 62; });
+      let yb = ky + 40;
+      if (slide.big) {
+        let fs = fitFont(x, slide.big, "900", 300, W - 160);
+        x.fillStyle = T.ink;
+        if (fs < 150 && slide.big.indexOf(" ") > 0) {
+          // palabra larga (p. ej. "Pediatría y Neonatología"): dos o tres líneas grandes en vez de una chica
+          fs = 140; x.font = "900 " + fs + "px " + RECAP_FONT;
+          const bl = wrapLines(x, slide.big, W - 160).slice(0, 3);
+          bl.forEach(function (l, i) { x.fillText(l, 76, ky + 30 + fs * .92 + i * fs * 1.02); });
+          yb = ky + 30 + fs * .92 + (bl.length - 1) * fs * 1.02;
+        } else {
+          yb = ky + 30 + fs * .92;
+          x.fillText(slide.big, 76, yb);
+        }
+        if (slide.bigSub) {
+          x.font = "800 62px " + RECAP_FONT; x.fillStyle = T.a;
+          wrapLines(x, slide.bigSub, W - 160).slice(0, 2).forEach(function (l, i) { x.fillText(l, 80, yb + 96 + i * 74); yb = yb + (i ? 74 : 0); });
+          yb += 96;
+        }
+      }
+      // Filas de datos (máx. 4) en tarjetas con contraste propio de cada paleta
+      let y = Math.max(yb + 150, 1000);
+      (slide.lines || []).slice(0, 4).forEach(function (ln) {
+        x.fillStyle = T.row;
+        roundRect(x, 70, y - 80, W - 140, 112, 28); x.fill();
+        x.font = "700 40px " + RECAP_FONT; x.fillStyle = T.rowLabel;
+        const lw = x.measureText(ln[0]).width;
+        x.fillText(ln[0], 104, y - 10);
+        const maxV = W - 140 - 68 - lw - 40;
+        fitFont(x, ln[1], "900", 46, maxV);
+        x.fillStyle = T.ink;
+        x.fillText(ln[1], W - 104 - Math.min(x.measureText(ln[1]).width, maxV), y - 10);
+        y += 132;
+      });
+      if (slide.quote) {
+        x.font = "800 48px " + RECAP_FONT; x.fillStyle = T.ink;
+        wrapLines(x, slide.quote, W - 480).slice(0, 4).forEach(function (l, i) { x.fillText(l, 80, H - 360 + i * 60); });
+      }
+      // Pacha abajo a la derecha, sobre su círculo
+      const img = await svgImage(mascotSVG(slide.mood || "super"));
+      if (img) x.drawImage(img, W - 400, H - 470, 360, 360);
+      x.font = "700 34px " + RECAP_FONT; x.fillStyle = T.sub;
+      x.fillText(new Date().toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric" }), 80, H - 80);
+      return c;
+    }
+    function roundRect(x, l, t, w, h, r) {
+      x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r);
+      x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath();
+    }
+    // Diapositiva del resultado de un Flash / simulacro
+    function flashRecapSlides() {
+      const total = flash.items.length;
+      let ok = 0; const per = {};
+      flash.items.forEach(function (it, i) {
+        const m = flash.marks[i], good = !!(m && m.answered && m.correct);
+        if (good) ok++;
+        const g = flash.real ? (((it.q.meta || {}).area) || "Otras") : it.tema;
+        const r = per[g] || (per[g] = { ok: 0, n: 0 }); r.n++; if (good) r.ok++;
+      });
+      const pc = total ? Math.round(ok / total * 100) : 0;
+      const rows = Object.keys(per).filter(function (k) { return per[k].n >= 2; }).sort(function (a, b) { return per[b].ok / per[b].n - per[a].ok / per[a].n; });
+      const mins = Math.max(1, Math.round(Math.max(0, (flash.totalMs || 0) - (flash.remainingMs || 0)) / 60000));
+      const kind = flash.real ? "Simulacro oficial " + (activeArea === "enam" ? "ENAM" : "SERUMS") : "Flash";
+      const lines = [["Correctas", ok + " de " + total]];
+      if (rows.length) lines.push(["Mi mejor tema", rows[0] + " " + per[rows[0]].ok + "/" + per[rows[0]].n]);
+      if (rows.length > 1) lines.push(["A reforzar", rows[rows.length - 1]]);
+      lines.push(["Racha", "🔥 " + activityStreak(loadProgress()) + (activityStreak(loadProgress()) === 1 ? " día" : " días")]);
+      const quote = pc >= 90 ? "Nivel examen real. Pacha no lo puede creer." : pc >= 75 ? "Aprobado y con estilo. Vamos por más." : pc >= 50 ? "Cada pregunta suma. La próxima es mía." : "Hoy encontré qué reforzar. Eso también es avanzar.";
+      return [{ kicker: "Mi " + kind + " de hoy · " + total + " preg. · " + mins + " min", big: pc + "%", bigSub: pc >= 75 ? "¡Aprobado! 🎉" : "y subiendo 📈", lines: lines.slice(0, 5), quote: quote, mood: pc >= 75 ? "super" : pc >= 50 ? "feliz" : "neutral", seed: 1 }];
+    }
+    // "Mi Recap": historias con el resumen de todo el estudio
+    function studyRecapSlides() {
+      const p = loadProgress();
+      const t = totalsFromDaily(p);
+      const days = Object.keys(p.daily || {}).filter(function (d) { return (p.daily[d].q || 0) > 0; }).sort();
+      const since = days.length ? new Date(days[0] + "T12:00:00").toLocaleDateString("es-PE", { day: "numeric", month: "long" }) : "hoy";
+      const prof = loadProfile();
+      const st = specStats(activeArea);
+      const top = Object.keys(st).filter(function (k) { return k !== "General" && st[k].answered >= 3; })
+        .sort(function (a, b) { return st[b].correct - st[a].correct; })[0];
+      const acc = t.q ? Math.round(t.ok / t.q * 100) : 0;
+      const hours = Math.floor((t.sec || 0) / 3600), mins = Math.round(((t.sec || 0) % 3600) / 60);
+      const earned = Object.keys(p.badges || {}).length;
+      const proj = projectedScore(activeArea);
+      const exName = activeArea === "enam" ? "ENAM" : "SERUMS";
+      const slides = [
+        { kicker: "Mi Recap de estudio", big: "Recap", bigSub: "desde el " + since, quote: "Todo lo que hice para llegar lista al " + exName + ".", mood: "super", seed: 0 },
+        { kicker: "Respondí", big: String(t.q), bigSub: t.q === 1 ? "pregunta" : "preguntas", lines: [["Acierto", acc + "%"], ["Exámenes " + exName + " completos", "≈ " + (t.q / (activeArea === "enam" ? 180 : 100)).toFixed(1)], ["Días estudiando", String(days.length)]], quote: "Una pregunta a la vez.", mood: "feliz", seed: 1 },
+        { kicker: "Le dediqué", big: hours ? hours + " h" : mins + " min", bigSub: hours ? "y " + mins + " min de estudio" : "de estudio", lines: [["Simulacros y Flash", String((p.sessions || []).length)], ["≈ episodios de serie", String(Math.max(0, Math.round((t.sec || 0) / 2700)))]], quote: "Tiempo invertido en mí.", mood: "neutral", seed: 2 },
+        top ? { kicker: "Mi especialidad top", big: top, bigSub: Math.round(st[top].correct / Math.max(1, st[top].answered) * 100) + "% de acierto", lines: [["Preguntas dominadas", st[top].correct + " de " + st[top].pool], ["Nivel", SPEC_LEVELS[st[top].level].name]], quote: "Mi zona fuerte. Ya la tengo.", mood: "feliz", seed: 3 } : null,
+        { kicker: "Mi racha más larga", big: "🔥 " + Math.max((p.best || {}).activity || 0, activityStreak(p)), bigSub: "días seguidos", lines: [["Medallas ganadas", String(earned)], ["Racha actual", activityStreak(p) + " días"]], quote: "La constancia le gana al talento.", mood: "super", seed: 4 },
+        proj.ready ? { kicker: "Si el " + exName + " fuera hoy", big: "≈" + Math.round(proj.pct * proj.total), bigSub: "de " + proj.total + " · " + Math.round(proj.pct * 100) + "% · ≈ " + (proj.pct * 20).toFixed(1) + "/20", lines: [["Basado en", proj.ans + " respuestas"]], quote: "Estimación, no nota oficial. Pero voy en camino.", mood: "feliz", seed: 5 } : null,
+        { kicker: prof.fav ? "Camino a" : "Lo que viene", big: prof.fav ? (prof.fav.length > 12 ? prof.fav.split(" ")[0] : prof.fav) : "El " + exName, bigSub: prof.fav ? (certInfo(prof.fav) ? certName(certInfo(prof.fav)) : prof.fav) : "y lo voy a lograr", quote: "Pacha y yo seguimos. ¿Te unes?", mood: "super", seed: 6 }
+      ];
+      return slides.filter(Boolean);
+    }
+    let RECAP = { slides: [], i: 0, canvas: null, kind: "flash" };
+    async function renderRecap() {
+      const img = document.getElementById("recapImg");
+      const bars = document.getElementById("recapBars");
+      if (bars) {
+        bars.innerHTML = RECAP.slides.map(function (_, i) { return '<span class="' + (i < RECAP.i ? "done" : i === RECAP.i ? "cur" : "") + '"></span>'; }).join("");
+        bars.hidden = RECAP.slides.length < 2;
+      }
+      document.querySelectorAll("#recapThemes [data-rt]").forEach(function (b) { b.classList.toggle("active", b.dataset.rt === recapTheme()); });
+      const c = await drawRecap(RECAP.slides[RECAP.i], recapTheme());
+      RECAP.canvas = c;
+      if (img) img.src = c.toDataURL("image/png");
+      const pv = document.getElementById("recapPrev"), nx = document.getElementById("recapNext");
+      if (pv) pv.hidden = RECAP.i === 0;
+      if (nx) nx.hidden = RECAP.i >= RECAP.slides.length - 1;
+    }
+    function openRecap(kind) {
+      const slides = kind === "estudio" ? studyRecapSlides() : flashRecapSlides();
+      if (!slides.length) return;
+      RECAP = { slides: slides, i: 0, canvas: null, kind: kind };
+      const m = document.getElementById("recapModal");
+      if (m) m.hidden = false;
+      document.body.classList.add("recap-open");
+      renderRecap();
+    }
+    function closeRecap() { const m = document.getElementById("recapModal"); if (m) m.hidden = true; document.body.classList.remove("recap-open"); }
+    function recapFileName() { return "pacha-med-recap-" + todayISO() + (RECAP.slides.length > 1 ? "-" + (RECAP.i + 1) : "") + ".png"; }
+    function recapBlob() { return new Promise(function (res) { RECAP.canvas.toBlob(function (b) { res(b); }, "image/png"); }); }
+    async function recapSave() {
+      if (!RECAP.canvas) return;
+      const a = document.createElement("a");
+      a.download = recapFileName(); a.href = RECAP.canvas.toDataURL("image/png");
+      document.body.appendChild(a); a.click(); a.remove();
+      showToast("⬇️ Imagen guardada. ¡Lista para tus estados!", "ok");
+    }
+    async function recapShare() {
+      if (!RECAP.canvas) return;
+      try {
+        const blob = await recapBlob();
+        const file = new File([blob], recapFileName(), { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: "Mi Recap · Pacha Med", text: "Así voy con mi preparación 💪" });
+          return;
+        }
+      } catch (e) { if (e && e.name === "AbortError") return; }
+      recapSave(); // sin "compartir" del sistema (p. ej. en PC): se descarga
+    }
+    function bindRecap() {
+      const m = document.getElementById("recapModal");
+      if (!m) return;
+      const th = document.getElementById("recapThemes");
+      if (th) {
+        th.innerHTML = Object.keys(RECAP_THEMES).map(function (k) {
+          const T = RECAP_THEMES[k];
+          return '<button type="button" data-rt="' + k + '" title="' + T.name + '"><i style="background:linear-gradient(135deg,' + T.bg + ' 50%,' + T.a + ' 50%)"></i>' + T.name + "</button>";
+        }).join("");
+        th.addEventListener("click", function (ev) {
+          const b = ev.target.closest("[data-rt]");
+          if (!b) return;
+          const pr = loadProfile(); pr.recapTheme = b.dataset.rt; saveProfile(pr);
+          renderRecap();
+        });
+      }
+      document.getElementById("recapClose").addEventListener("click", closeRecap);
+      m.addEventListener("click", function (ev) { if (ev.target === m) closeRecap(); });
+      document.getElementById("recapPrev").addEventListener("click", function () { if (RECAP.i > 0) { RECAP.i--; renderRecap(); } });
+      document.getElementById("recapNext").addEventListener("click", function () { if (RECAP.i < RECAP.slides.length - 1) { RECAP.i++; renderRecap(); } });
+      document.getElementById("recapShare").addEventListener("click", recapShare);
+      document.getElementById("recapSave").addEventListener("click", recapSave);
+      document.addEventListener("keydown", function (ev) {
+        if (m.hidden) return;
+        if (ev.key === "Escape") closeRecap();
+        if (ev.key === "ArrowRight") document.getElementById("recapNext").click();
+        if (ev.key === "ArrowLeft") document.getElementById("recapPrev").click();
+      });
+      const sr = document.getElementById("studyRecapBtn");
+      if (sr) sr.addEventListener("click", function () { openRecap("estudio"); });
     }
 
     function bindStudyTools() {
@@ -5002,6 +5255,7 @@
 
     function initApp() {
       applyAppearance();
+      bindRecap();
       bindAppearance();
       setupPWA();
       bindStudyTools();

@@ -32,6 +32,14 @@ python -c "h=open('index.html',encoding='utf-8').read(); print('script', h.count
 
 Esperado: `script 1 1 | style 1 1`. Cualquier otro valor = app rota (caso `b0409e9`).
 
+**Funciones con el mismo nombre** (la segunda reemplaza a la primera en silencio; pasó con `addDaysISO`):
+
+```powershell
+python -c "import re;from collections import Counter;s=open(r'_tmp\check.js',encoding='utf-8').read();c=Counter(re.findall(r'\n\s*(?:async\s+)?function (\w+)\s*\(',s));print([k for k,v in c.items() if v>1])"
+```
+
+Esperado: `[]`.
+
 ## 2. Datos
 
 ```powershell

@@ -251,6 +251,13 @@
 - [x] Atajos de teclado en el Flash: A–D / 1–4, Enter/→, ← (simulacro oficial).
 - [x] `e2e_b3.js` 16/16. Total de pruebas: 145/145.
 
+### T-30 · Recap para compartir (estilo "resumen del año", diseño propio) — **✅ HECHO 2026-12-01**
+- [x] "✨ Compartir mi resultado (Recap)" en el Flash: tarjeta 1080×1920 (formato historia) con % gigante, correctas, mejor tema, tema a reforzar, racha, frase y Pacha.
+- [x] 4 paletas (Eléctrico, Atardecer, Menta, Noche; sin rosado), se recuerda en `serums_profile.recapTheme`. Contraste revisado en cada una.
+- [x] Progreso › "✨ Mi Recap": 6–7 historias (preguntas, horas, especialidad top, racha, nota proyectada, especialidad soñada) que se pasan tocando; cada una se comparte.
+- [x] 📤 Compartir usa el menú del celular (WhatsApp/Instagram); en PC descarga el PNG. Inspirado en la vibra de los resúmenes anuales de apps de música, sin copiar marca ni diseño.
+- [x] Fix: `addDaysISO(n)` del repaso chocaba con `addDaysISO(s, n)` del plan (mismo nombre) → renombrada a `srsDueIn`. `e2e_recap.js` 9/9; total 154/154.
+
 ### T-22 · 25 preguntas generadas de anemia (NTS 213) — **✅ HECHO 2026-12-01**
 - [x] `tools/_gen_anemia.json` → examen `GEN-ANEMIA` ("Práctica · Anemia NTS 213 · no oficiales"), cifras verificadas contra `normas/RM-251-2024-anemia.txt`. Banco: **3045**.
 - [x] 2024-II · Medicina II: revisado con `parse_examprazol.py` → sus 100 preguntas son las mismas de Medicina I con opciones reordenadas. **No se importa** (SERUMS oficial 2024+ queda completo en 500).
