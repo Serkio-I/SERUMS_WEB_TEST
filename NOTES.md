@@ -7,6 +7,13 @@ Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`
 > **Arnés del proyecto:** `AGENTS.md` (auto-cargado) + skills/comandos en `.opencode/`. Manual: **`ARNES.md`**.
 > **Etiquetado de preguntas:** `docs/06_ETIQUETADO.md`.
 
+## Cierre del día (2026-12-01, noche) — T-23…T-38
+
+- Publicado y verificado: `ab93f2f`. Banco 3389 (incluye 344 Banco Selecto Qx Medic en ENAM). 222/222 pruebas.
+- Entrenadora personal: Mi sesión de hoy, Lo que más toman, cuenta regresiva, repaso espaciado, simulacro oficial con nota proyectada, cuaderno de errores, ritmo, recordatorio .ics.
+- Motivación: Recap para compartir, clóset de Pacha, música por rondas (Spotify), pregunta del día, comodín de racha, modo oscuro, modo escucha (voz local).
+- Regla: cero IA/servicios dentro de la página (invariante 11). Retoma y pendientes: bloque al inicio de `PLAN_MANANA.md`.
+
 ## Temario oficial + cierre de pendientes (2026-12-01, T-20…T-22)
 
 - **Mi consultorio**: íconos SVG por especialidad, niveles, especialidad soñada, medallas Médica/Médico/Especialista (`serums_profile`).

@@ -2,15 +2,17 @@
 
 Actualizado: **2026-12-01**. Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`.
 
-> ## ⏸️ PUNTO DE RETOMA (2026-12-01) — empezar directo acá
-> - **Hecho hoy (T-19…T-22):** rediseño v2, Mi consultorio, temario oficial con las 3020 etiquetadas (tema/área/subárea), 25 de anemia (banco **3045**), casos borde del Flash, PWA, pruebas al día. Detalle en `docs/05`.
-> - **2024-II · Medicina II ya NO es pendiente:** son las mismas 100 de Medicina I con opciones reordenadas.
-> - **Clave ENAM:** no existe oficial; las respuestas son elaboradas (ExamPrazol) y la app lo avisa. No cambiar ese aviso.
-> - **Siguiente, en orden:**
->   1. Cuando la usuaria entregue el PDF de **subtemas SERUMS de Medicina** (gob.pe, `5911827-medicina.PDF`): agregarlos a `tools/taxonomia_oficial.json` (`serums_bloques`) y asignar `meta.subarea` en SERUMS con `tools/etiquetar.py`.
->   2. OCR de la NTS 246-2026 (inmunizaciones) → generar más preguntas cotejadas (mismo flujo que `GEN-ANEMIA`).
->   3. Feedback de la usuaria sobre el rediseño (dijo que mandaría mejoras).
-> - **Pruebas:** `node tools/servidor_pruebas.js 8765` + `_tmp/pruebas/e2e.js`, `e2e_v2.js`, `e2e_esp.js`.
+> ## ⏸️ PUNTO DE RETOMA (cierre 2026-12-01, noche) — empezar directo acá
+> - **Estado:** todo commiteado y **publicado** (último `ab93f2f`, verificado en vivo). Nada a medias. Banco **3389** (3020 oficiales + 25 GEN-ANEMIA + 344 Banco Selecto Qx Medic). 222/222 pruebas.
+> - **Hecho hoy (T-19…T-38, detalle en `docs/05`):** rediseño v2, Mi consultorio, temario oficial ASPEFAM/MINSA con todo etiquetado, Banco Selecto, repaso espaciado + dudé/⭐/notas + filtros/buscador + respaldo, simulacro oficial con nota proyectada e historial, modo oscuro/letra/pregunta del día/comodín/teclado, Recap estilo resumen anual, Mi sesión de hoy + Lo que más toman + cuenta regresiva, modo escucha (voz local), cuaderno de errores PDF, ritmo por pregunta, recordatorio .ics, clóset de Pacha, música (Spotify) y selector de temas agrupado.
+> - **Reglas nuevas que NO se rompen:** invariante 11 de `AGENTS.md` (cero IA y cero servicios dentro de la página; la IA solo construye). La app no muestra explicaciones (van por "Adéntrate con la IA"). Subir (push) solo cuando la usuaria lo pide.
+> - **Primer paso de mañana:** preguntarle cómo le fue probando en el celular (sesión de hoy, música, clóset, temas) y aplicar su feedback.
+> - **Pendientes, en orden:**
+>   1. PDF de **subtemas SERUMS de Medicina** (gob.pe `5911827-medicina.PDF`; el agente no puede bajarlo, lo trae la usuaria a `normas/`) → `tools/taxonomia_oficial.json` (`serums_bloques`) + `meta.subarea` con `tools/etiquetar.py`.
+>   2. OCR de la NTS 246-2026 (inmunizaciones; requiere instalar tesseract) → preguntas cotejadas como `GEN-ANEMIA`.
+>   3. Seguridad/hosting (ella lo mencionó para después): Banco Selecto es material de academia y hoy está público; evaluar ocultarlo u otro hosting.
+>   4. Más Banco Selecto si trae otras especialidades (`tools/parse_qxmedic.py` lee la clave en verde del solucionario "(1)").
+> - **Pruebas:** `node tools/servidor_pruebas.js 8765` + los 16 scripts de `_tmp/pruebas/` (lista en la skill `serums-verificar`; esperado 222/222). En vivo: `_tmp/pruebas/live_v3.js`.
 > - **Si el usuario da feedback de Pacha** (nombre/colores): tocar `mascotSVG`/`MOODS`/CSS y correr `_tmp/pruebas/preview.js` + `e2e.js`.
 > - **Antes de cualquier commit:** 1 solo `<script>`, 1 solo `<style>`, `node --check`, `registro.py check` y Playwright.
 > - **Ojo con la caché:** si el usuario ve la versión vieja, `Ctrl+F5` (o abrir con `?v=fecha`).
