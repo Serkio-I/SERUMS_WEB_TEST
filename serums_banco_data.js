@@ -13,6 +13,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Estilo de vida"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -27,6 +35,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Uso irracional de medicamentos"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -41,6 +57,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Curso de vida"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -55,6 +79,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Clima organizacional"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -69,6 +101,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Revisión sistemática"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -83,6 +123,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "farmacovigilancia"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -97,6 +145,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Revisar literatura científica sobre el tema"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -111,6 +167,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "estrategias institucionales"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -125,6 +189,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "< 7%"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -139,6 +211,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Respetar su pedido"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -153,6 +233,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "infecciosas / crónicas."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -167,6 +255,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Llegas a un acuerdo en la terapia del niño, respetando sus creencias"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -181,6 +277,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "5"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -195,6 +299,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "2"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -209,6 +321,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "1"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -223,6 +343,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Mejorado"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -237,6 +365,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "consentimiento informado"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -251,6 +387,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Inferencial"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -265,6 +409,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Tasa de incidencia, 50%"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -279,6 +431,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Deontología"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -293,6 +453,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Leucemia"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -307,6 +475,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "basan en los sistemas de declaración de enfermedades transmisibles y morbilidad."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -321,6 +497,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Cartera de servicios"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -335,6 +519,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Observacional"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -349,6 +541,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "De manera inmediata"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -363,6 +563,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Zona de selección de residuos sólidos"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -377,6 +585,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Ética"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -391,6 +607,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Notificarlo al nivel inmediato superior"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -405,6 +629,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Prescribir estrógeno local vaginal"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -419,6 +651,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Esenciales"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -433,6 +673,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Fortalecer su equipo multidisciplinario"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -447,6 +695,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Quien la recibió por última vez"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -461,6 +717,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "El aumento en la incidencia de enfermedades"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -475,6 +739,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "velocidad / magnitud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -489,6 +761,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "No permitirá hallar asociación de variables"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -503,6 +783,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "DIGEMID"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -517,6 +805,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Colposcopía"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -531,6 +827,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "I-2"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -545,6 +849,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Acceso"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -559,6 +871,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Matriz de consistencia"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -573,6 +893,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "atenuar o eliminar"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -587,6 +915,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "instrumento de gestión"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -601,6 +937,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Probable con signos de alarma"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -615,6 +959,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Consentimiento informado"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -629,6 +981,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Vacunación desde la primera dosis"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -643,6 +1003,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "El abordaje territorial, espacios participativos y la familia como base"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -657,6 +1025,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Deben estar calibrados"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -671,6 +1047,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Respeto, probidad y eficiencia"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -685,6 +1069,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Fortalezas"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -699,6 +1091,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Adultos que son contactos de caso índice-TB pulmonar y pacientes con VIH"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -713,6 +1113,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Cultura organizacional"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -727,6 +1135,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Sospechoso"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -741,6 +1157,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Diuréticos tiazídicos"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -755,6 +1179,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "al amanecer y al atardecer"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -769,6 +1201,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Interculturalidad en salud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -783,6 +1223,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "generar conocimiento científico útil."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -797,6 +1245,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "De Pfeiffer"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -811,6 +1267,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "intervención"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -825,6 +1289,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Media"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -839,6 +1311,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Más de 5"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -853,6 +1333,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Exclusivo para dolor oncológico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -867,6 +1355,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Amenazas"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -881,6 +1377,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Sulfato de magnesio intravenoso"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -895,6 +1399,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Queja"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -909,6 +1421,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Teleorientación"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -923,6 +1443,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "120 mg y 800 ug"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -937,6 +1465,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Metodología"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -951,6 +1487,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "De caso"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -965,6 +1509,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Analítico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -979,6 +1531,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Título profesional, colegiatura"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -993,6 +1553,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Secuencia de fases por las que atraviesa"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1007,6 +1575,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Misión"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1021,6 +1597,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Visión"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1035,6 +1619,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Todo el personal de salud y autoridades locales"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1049,6 +1641,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Curva Peso/Talla es plana"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1063,6 +1663,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "participación ciudadana."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1077,6 +1685,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Autocuidado"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1091,6 +1707,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Episodio depresivo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1105,6 +1729,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "patogénico / secundario."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1119,6 +1751,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Seguimiento de contactos, búsqueda activa comunitaria e institucional, bloqueo vacunal"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1133,6 +1773,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Ro > 1"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1147,6 +1795,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Lavarse la herida con agua y tomar los antirretrovirales lo antes posible"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1161,6 +1817,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "necesaria pero no suficiente."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1175,6 +1839,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Equidad en salud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1189,6 +1861,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Cuantitativo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1203,6 +1883,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Falso negativo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1217,6 +1905,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Acceso equitativo a servicios de salud integrales y de calidad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1231,6 +1927,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Confirmar presunción diagnóstica con MAPA"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1245,6 +1949,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Acceso a servicios de salud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1259,6 +1971,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Durante los primeros seis meses de vida"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1273,6 +1993,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "No probabilístico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1287,6 +2015,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Orden, moral, deber y derecho"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1301,6 +2037,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Medidas de bioseguridad e identificar las casas de infectados"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1315,6 +2059,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "alianzas estratégicas."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1329,6 +2081,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "fabricante / operativo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1343,6 +2103,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Confidencialidad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1357,6 +2125,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Consejería para realizar ejercicio físico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1371,6 +2147,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Estructural"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1385,6 +2169,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Sífilis primaria"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     },
     {
@@ -1399,6 +2191,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Terciaria"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-I"
       }
     }
   ],
@@ -1415,6 +2215,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Congona"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1429,6 +2237,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "87"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1443,6 +2259,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Tasa de fertilidad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1457,6 +2281,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Tomar una muestra de esputo para prueba de sensibilidad rápida"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1471,6 +2303,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Referir a centro de mayor complejidad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1485,6 +2325,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "proteger / conservar"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1499,6 +2347,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Ferropénica"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1513,6 +2369,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Inmunizaciones para influenza y neumonía"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1527,6 +2391,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Desastres"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1541,6 +2413,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Devolver a farmacias con informe"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1555,6 +2435,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Estilos de vida"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1569,6 +2457,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Colonoscopía cada 5 años"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1583,6 +2479,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "el Comité Técnico de Categorización."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1597,6 +2501,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Medicar con antiparasitarios y sales de hierro polimaltosado"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1611,6 +2523,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Referir de inmediato a un establecimiento especializado"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1625,6 +2545,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Referir al paciente a un centro de mayor nivel"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1639,6 +2567,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Episodio depresivo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1653,6 +2589,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Diversidad cultural"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1667,6 +2611,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Ficha familiar"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1681,6 +2633,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "POI"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1695,6 +2655,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Sala de situación de salud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1709,6 +2677,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Investigación preliminar"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1723,6 +2699,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Semanales en un punto crítico con ovitrampas"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1737,6 +2721,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "5 días"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1751,6 +2743,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Programar con el equipo de salud una atención domiciliaria"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1765,6 +2765,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Revaloración del sistema de salud tradicional"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1779,6 +2787,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Cualitativo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1793,6 +2809,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Intersectorial"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1807,6 +2831,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "3"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1821,6 +2853,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Látex"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1835,6 +2875,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Charlas educativas sobre modo, condiciones, estilo de vida y trabajo con factores de riesgo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1849,6 +2897,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Categorización"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1863,6 +2919,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "93"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1877,6 +2941,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Equidad de género"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1891,6 +2963,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "parásito / huésped"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1905,6 +2985,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Matico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1919,6 +3007,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Viviendas saludables"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1933,6 +3029,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Identificar las causas de morbimortalidad de la población atendida y diagnosticar la situación de"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1947,6 +3051,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Primer nivel como puerta de entrada"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1961,6 +3073,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Autonomía"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1975,6 +3095,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "7 días"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -1989,6 +3117,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "I-3"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2003,6 +3139,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Prevención"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2017,6 +3161,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Respetar su decisión"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2031,6 +3183,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Ética médica"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2045,6 +3205,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Rescate de heridos"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2059,6 +3227,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Atención del parto vertical"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2073,6 +3249,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "P. falciparum"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2087,6 +3271,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Planeamiento"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2101,6 +3293,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Incisión de menos de 45 grados desde la línea media"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2115,6 +3315,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Placenta previa"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2129,6 +3337,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Plan estratégico institucional"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2143,6 +3359,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Plaza dentro del Cuadro de Asignación de Personal (CAP)"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2157,6 +3381,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "estructurado / calidad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2171,6 +3403,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Corioamnionitis"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2185,6 +3425,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Dictar normas y lineamientos técnicos para la adecuada ejecución y supervisión de las políticas"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2199,6 +3447,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Evaluación antropométrica, de agudeza visual e inmunizaciones y tamizaje de anemia, parásitos y"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2213,6 +3469,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Tiene carácter duradero"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2227,6 +3491,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "validez."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2241,6 +3513,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Telemonitoreo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2255,6 +3535,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Uso de EPP"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2269,6 +3557,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Permitir la toma de decisiones en desastres"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2283,6 +3579,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Bioseguridad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2297,6 +3601,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Humanitarismo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2311,6 +3623,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "La ERH requiere un producto farmacéutico por más de un año"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2325,6 +3645,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Identificar la presencia de vectores de leishmaniasis en los sitios probables de infección"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2339,6 +3667,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Conducta ética"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2353,6 +3689,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Probable dependencia alcohólica"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2367,6 +3711,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "prevención de la discriminación."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2381,6 +3733,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "el secreto profesional"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2395,6 +3755,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "No, porque no se ha descartado enfermedad tuberculosa activa ni inmunosupresión"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2409,6 +3777,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Tipo C2"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2423,6 +3799,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Clima organizacional"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2437,6 +3821,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Estructurales (según clase social)"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2451,6 +3843,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Se implementa continuamente, según las necesidades de una población determinada, organizada"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2465,6 +3865,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Aborto completo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2479,6 +3887,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "liderazgo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2493,6 +3909,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Discreción"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2507,6 +3931,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Eclampsia"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2521,6 +3953,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "VACAM corta"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2535,6 +3975,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Sí desea puede hacerla"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2549,6 +3997,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "I-2"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2563,6 +4019,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Notificar el caso"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2577,6 +4041,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Participación como movilización"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2591,6 +4063,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Justicia y equidad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2605,6 +4085,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "DPT 2 dosis, pentavalente 3 dosis"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2619,6 +4107,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Reorientar los servicios de salud con enfoque de promoción de la salud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2633,6 +4129,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Integralidad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2647,6 +4151,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Realizar un test de tolerancia a la glucosa"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2661,6 +4173,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Referir a centro hospitalario"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2675,6 +4195,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Resfriado común"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2689,6 +4217,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Iniciar terapia antirretroviral+ iniciar terapia de prevención de TB"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2703,6 +4239,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Intersectorialidad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2717,6 +4261,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Participación de la comunidad para ejercer vigilancia sobre la gestión"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2731,6 +4283,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Planeamiento estratégico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2745,6 +4305,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Plan de salud local"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2759,6 +4327,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "2da dosis de influenza."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2773,6 +4349,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Movilizar a la comunidad y pedir recursos"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2787,6 +4371,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Hepatitis A"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     },
     {
@@ -2801,6 +4393,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Parto vertical"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2025,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2025-II"
       }
     }
   ],
@@ -2817,6 +4417,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Centro de salud I-4"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2831,6 +4439,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Glicemia postprandial de 2 h <140 mg/dl"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2845,6 +4461,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Activa"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2859,6 +4483,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Aplicar kit completo de emergencia, previo consentimiento"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2873,6 +4505,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Expansión"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2887,6 +4527,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Rechazar porque es un acto en contra de la ética profesional"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2901,6 +4549,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "2 a 8"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2915,6 +4571,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Sistemático"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2929,6 +4593,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "selectiva."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2943,6 +4615,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Resistencia"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2957,6 +4637,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "incrementar el acceso a atención integral de salud."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2971,6 +4659,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "PRD (pruebas rápidas duales)"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2985,6 +4681,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Fortalecer el consumo de hierro intradomiciliario"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -2999,6 +4703,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "pública."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3013,6 +4725,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Influenza adulto y neumococo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3027,6 +4747,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Espiración"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3041,6 +4769,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "I - 4"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3055,6 +4791,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Interpretativo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3069,6 +4813,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Social"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3083,6 +4835,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Antiamarílica (AMA)"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3097,6 +4857,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Competencias"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3111,6 +4879,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Fiebre de duración mayor a 7 días sin causa conocida"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3125,6 +4901,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "≤7 días calendario"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3139,6 +4923,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "5"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3153,6 +4945,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "9 años y dosis única"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3167,6 +4967,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Sospecha de reacción adversa"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3181,6 +4989,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Aplicar IVAA a mujeres de 30 a 49 años"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3195,6 +5011,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Confirmar el diagnóstico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3209,6 +5033,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "obesidad."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3223,6 +5055,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Alta probabilidad de sufrir enfermedad mental"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3237,6 +5077,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Inmediata"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3251,6 +5099,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Presentación cefálica del feto"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3265,6 +5121,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Moderado a alto"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3279,6 +5143,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Cadena epidemiológica"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3293,6 +5165,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Educar e impulsar la participación comunitaria"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3307,6 +5187,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Recolección de datos"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3321,6 +5209,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Síndrome febril"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3335,6 +5231,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "salud pública / reacciones adversas."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3349,6 +5253,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Desarrollo positivo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3363,6 +5275,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Referencia"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3377,6 +5297,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Clínica"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3391,6 +5319,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Aplicar larvicidas y adulticidas"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3405,6 +5341,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Siete días"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3419,6 +5363,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Complementarias de vacunación"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3433,6 +5385,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Atender el parto"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3447,6 +5407,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Organización"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3461,6 +5429,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Epidemiología"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3475,6 +5451,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Comunicar a las autoridades, activar código violeta y referencia hospitalaria"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3489,6 +5473,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Ambientales"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3503,6 +5495,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Función esencial"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3517,6 +5517,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Control de crecimiento y desarrollo del niño y niña"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3531,6 +5539,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Telesalud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3545,6 +5561,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Moderada e inicia tratamiento farmacológico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3559,6 +5583,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Huanca test"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3573,6 +5605,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Vigilancia y valoración del estado de salud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3587,6 +5627,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Apertura de la HC y brindar la atención requerida"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3601,6 +5649,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Telemonitoreo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3615,6 +5671,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Integralidad de los servicios"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3629,6 +5693,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "brindar un trato digno y humanizado."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3643,6 +5715,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "servicios de salud con adecuación cultural."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3657,6 +5737,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Primaria"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3671,6 +5759,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Productividad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3685,6 +5781,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Sintomático respiratorio"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3699,6 +5803,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "plan de salud local"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3713,6 +5825,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Indígena y afroperuana"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3727,6 +5847,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "30 minutos"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3741,6 +5869,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Penicilina benzatínica 2 400 000 UI 1 ampolla IM c/semana por 3 semanas"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3755,6 +5891,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Documento Nacional de Identidad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3769,6 +5913,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "AUDIT C"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3783,6 +5935,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Intermedios"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3797,6 +5957,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Entrevista"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3811,6 +5979,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Brote"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3825,6 +6001,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "positivo."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3839,6 +6023,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Corta"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3853,6 +6045,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Entrevistas y cuestionarios"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3867,6 +6067,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Incidentes"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3881,6 +6089,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "A"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3895,6 +6111,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Delante o detrás"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3909,6 +6133,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Tasa de letalidad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3923,6 +6155,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Reforzar la interacción cultural"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3937,6 +6177,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Plan operativo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3951,6 +6199,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "¿Qué se está haciendo bien?"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3965,6 +6221,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Pasiva"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3979,6 +6243,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Dentro de las 24 horas"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -3993,6 +6265,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Derivación a centro hospitalario para confirmación"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4007,6 +6287,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Promoción de la salud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4021,6 +6309,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Pentavalente"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4035,6 +6331,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Misión"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4049,6 +6353,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Vigilancia epidemiológica"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4063,6 +6375,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Brindar confidencialidad, indicar hospital de derivación para recibir retrovirales"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4077,6 +6397,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Epizootia"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4091,6 +6419,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Análisis de Situación de Salud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4105,6 +6441,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Operativo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4119,6 +6463,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Gestionar políticas públicas que brinden recursos en la comunidad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4133,6 +6485,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Iniciar con suplementación preventiva a 2 mg/kg/día de hierro elemental"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4147,6 +6507,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "pediatría."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4161,6 +6529,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Oxiuriasis"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4175,6 +6551,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Asociación"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4189,6 +6573,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Brote"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     },
     {
@@ -4203,6 +6595,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Prueba rápida de VIH, sífilis y hepatitis B"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-I"
       }
     }
   ],
@@ -4219,6 +6619,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Psicosocial"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4233,6 +6641,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Prestación"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4247,6 +6663,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Unidad ejecutora"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4261,6 +6685,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Un mes"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4275,6 +6707,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "25"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4289,6 +6729,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Control larvario químico con pyriproxyfen al 100% de viviendas"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4303,6 +6751,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Tiempo, lugar y persona"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4317,6 +6773,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Biocontaminados - especiales - comunes"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4331,6 +6795,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Fraude científico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4345,6 +6817,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Odontología y laboratorio"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4359,6 +6839,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Toma de decisiones"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4373,6 +6861,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Críticas entre colegas"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4387,6 +6883,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "hechos vitales."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4401,6 +6905,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Leve"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4415,6 +6927,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Datos de identificación de la persona legalmente responsable que solicita el alta en caso que no"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4429,6 +6949,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "10'"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4443,6 +6971,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "alimentación saludable / salud ocular."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4457,6 +6993,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "En bola de nieve"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4471,6 +7015,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "fortalezas."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4485,6 +7037,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Influenza A (H1N1)"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4499,6 +7059,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Descriptivo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4513,6 +7081,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Virus respiratorio sincitial"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4527,6 +7103,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "0.01"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4541,6 +7125,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Referir a hospital"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4555,6 +7147,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Subclínico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4569,6 +7169,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "con goce de remuneraciones."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4583,6 +7191,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Consejería"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4597,6 +7213,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Objetivos estratégicos"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4611,6 +7235,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "étnica"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4625,6 +7257,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Ejercicio adecuado del cargo"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4639,6 +7279,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Vitamina A retinol"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4653,6 +7301,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Inmediatamente"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4667,6 +7323,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "relacionado con la vacuna."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4681,6 +7345,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Biológico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4695,6 +7367,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Resumen"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4709,6 +7389,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Comunitario de salud mental"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4723,6 +7411,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Medidas preventivas"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4737,6 +7433,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Inclusión social"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4751,6 +7455,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Aspectos y características de las viviendas de la población estudio"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4765,6 +7477,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Atención primaria de salud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4779,6 +7499,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Centinela"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4793,6 +7521,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Necesaria pero no suficiente"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4807,6 +7543,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "cáncer infantil."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4821,6 +7565,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "método científico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4835,6 +7587,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Accesibilidad y continuidad del cuidado"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4849,6 +7609,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "I-2, I-3 y I-4"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4863,6 +7631,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "intersectorial"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4877,6 +7653,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "La autoridad local de salud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4891,6 +7675,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Fuerza de la asociación"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4905,6 +7697,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "con vínculo laboral vigente."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4919,6 +7719,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "II"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4933,6 +7741,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "60 mg + 400 ug."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4947,6 +7763,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Profilaxis pre exposición (PrEP)"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4961,6 +7785,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Psicosocial"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4975,6 +7807,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "32"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -4989,6 +7829,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Método científico"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5003,6 +7851,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Solicitar la intervención del ministerio público"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5017,6 +7873,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Gestión de recursos humanos"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5031,6 +7895,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Prioridad III: urgencia que debe ser atendido en un tiempo no mayor a 30 minutos desde su"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5045,6 +7917,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "moda"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5059,6 +7939,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Panencefalitis esclerosante subaguda"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5073,6 +7961,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "clima organizacional"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5087,6 +7983,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Descriptiva"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5101,6 +8005,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "medicina tradicional y complementaria."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5115,6 +8027,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Dengue y sarampión"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5129,6 +8049,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Instrumento de recolección de datos"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5143,6 +8071,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "de TB pulmonar."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5157,6 +8093,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Promover y garantizar políticas públicas saludables"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5171,6 +8115,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Área usuaria"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5185,6 +8137,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Acceso a servicios de salud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5199,6 +8159,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "esenciales"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5213,6 +8181,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "saludables."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5227,6 +8203,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "familia."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5241,6 +8225,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "interculturalidad."
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5255,6 +8247,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Marco teórico y conceptual"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5269,6 +8269,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Sistema de notificaciones espontáneas"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5283,6 +8291,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Justicia"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5297,6 +8313,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "60 mg en jarabe o tableta de manera diaria por tres meses"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5311,6 +8335,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Tdap"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5325,6 +8357,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Referencia para mamografía"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5339,6 +8379,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "5"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5353,6 +8401,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Gestión de la calidad"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5367,6 +8423,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "3/4 partes"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5381,6 +8445,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Telesalud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5395,6 +8467,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "2.4 millones UI"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5409,6 +8489,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Una prohibición ética"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5423,6 +8511,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Discusión"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5437,6 +8533,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "alianzas estratégicas"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5451,6 +8555,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "fortalezas / oportunidades"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5465,6 +8577,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "150"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5479,6 +8599,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "24"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5493,6 +8621,14 @@ const EXAMES = {
       "ans": {
         "letra": "B",
         "texto": "Impacto de la investigación científica"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5507,6 +8643,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "presente"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5521,6 +8665,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "POI"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5535,6 +8687,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Reducir las barreras culturales"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5549,6 +8709,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Los establecimientos de salud"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5563,6 +8731,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "Activa"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5577,6 +8753,14 @@ const EXAMES = {
       "ans": {
         "letra": "C",
         "texto": "indicadores"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5591,6 +8775,14 @@ const EXAMES = {
       "ans": {
         "letra": "D",
         "texto": "Cuidado integral por curso de vida"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     },
     {
@@ -5605,6 +8797,14 @@ const EXAMES = {
       "ans": {
         "letra": "A",
         "texto": "Clima organizacional"
+      },
+      "meta": {
+        "origen": "oficial",
+        "status": "verificada",
+        "anio": 2026,
+        "verificado": "2026-12-01",
+        "added": "2026-12-01",
+        "fuente": "MINSA - SERUMS 2026-II"
       }
     }
   ],
