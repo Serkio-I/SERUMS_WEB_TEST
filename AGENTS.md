@@ -110,6 +110,7 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-12-01 | **Dos secciones**: todo lo SERUMS pasa a llamarse **Salud Ocupacional**; **ENAM** es sección nueva. Cada una con panel general y práctica (Simulacro/Flash) | `index.html`, RN-35, T-17 |
 | 2026-12-01 | **Material ENAM completo**: los 14 exámenes oficiales ASPEFAM 2020–2026 (2520 preguntas) cargados enteros en Simulacros. Clave **no oficial** (ASPEFAM no publica clave), dicho en la app | `serums_banco_data.js`, RN-36, T-18 |
 | 2026-12-01 | **Etiquetado por pregunta**: botón `🏷 Tema ✎` no invasivo, el usuario/apoyo escribe el tema, se guarda y re-etiqueta la pregunta; exportar/importar JSON | `index.html`, RN-34, `docs/06_ETIQUETADO.md`, T-16 |
+| 2026-12-01 | **Rediseño v2** ("sin miedo a ser disruptivos"): UI/UX pensada para médicas ~25 años que las motive en cada pantalla, conservando la esencia (Pacha, secciones, modos, plan, medallas). Paleta "Pacha lila" sin rosado, nav inferior, feedback ✓/✕, confeti, Desmarcar con deshacer. En Flash **no** se revela la clave hasta el final | `index.html`, T-19, `_tmp/pruebas/e2e_v2.js` |
 | 2026-12-01 | Las repetidas **entre exámenes** se conservan (cada examen completo); el anti-duplicado solo aplica dentro del mismo examen | `tools/registro.py`, RN-03, invariante 10 |
 
 ## 9. Cómo actualizar este arnés

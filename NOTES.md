@@ -7,6 +7,12 @@ Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`
 > **Arnés del proyecto:** `AGENTS.md` (auto-cargado) + skills/comandos en `.opencode/`. Manual: **`ARNES.md`**.
 > **Etiquetado de preguntas:** `docs/06_ETIQUETADO.md`.
 
+## Rediseño v2 (2026-12-01, T-19)
+
+- Nueva identidad "Pacha lila" (sin rosado), nav inferior, feedback ✓/✕ en opciones, modo concentración en Flash, resultados con anillo, confeti en logros, Desmarcar con deshacer, CTA "Seguir donde quedé", racha de sesión, medallas reordenadas.
+- Incluye el modo **Sin clave** (lo dejó otra IA sin commitear): ahora filtra por sección; vacío hasta que haya preguntas con `meta.status = "sin_clave"`.
+- Prueba: `_tmp/pruebas/e2e_v2.js` (28/28 OK). Respaldo previo: `_tmp/diseno/index_antes_rediseno.html`.
+
 ## Dos secciones + ENAM completo (2026-12-01)
 
 - **3020 preguntas** en dos secciones: **Salud Ocupacional** (500 SERUMS/ENCAPS) y **ENAM** (14 exámenes oficiales ASPEFAM 2020–2026, 2520 preguntas).

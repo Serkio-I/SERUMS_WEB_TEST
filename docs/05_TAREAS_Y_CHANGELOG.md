@@ -171,9 +171,27 @@
 - [x] `registro.py check`: 0 duplicados dentro del mismo examen; 152 repetidas entre exámenes (conservadas, es la versión preinternos 2025).
 - [x] Importado con `registro.py import` + `sync_index.py`.
 
+### T-19 · Rediseño v2: identidad visual, UX motivadora y animaciones — **✅ HECHO 2026-12-01**
+**Qué:** la usuaria pidió rehacer el UI/UX (público: médicas ~25 años) conservando la esencia (Pacha, secciones, modos, plan, medallas). Revisión con 3 agentes (identidad visual, UX/motivación, motion) e implementación incremental dentro del único `<style>`/`<script>`.
+**Aceptación:**
+- [x] Paleta "Pacha lila" (tinta/violeta/turquesa/lana, sin rosado, contraste AA) con alias para las variables antiguas; fuente del sistema heredada por botones e inputs.
+- [x] Encabezado compacto (ya no repite "Salud Ocupacional" 3 veces); aviso ENAM no oficial sigue visible (RN-36).
+- [x] Nav inferior fija con íconos; modos como control segmentado; chips de examen en carrusel.
+- [x] Opciones como botones: `.correct` verde ✓, `.wrong` rojo ✕ (también al recargar). Resultado en una sola caja con micro-copys de Pacha.
+- [x] Flash: "Siguiente" oculto hasta responder (fix `[hidden]`), pista "Elige una opción", feedback verde/rojo **sin revelar la clave** (spec §T-04), modo concentración (oculta lo que distrae), timer ámbar en el último minuto, resultados con anillo de %, revisión plegable (falladas primero), medallas en cola hasta el final.
+- [x] "Desmarcar" con confirmación + "Deshacer" 6 s; sigue sin tocar `serums_progress` (RN-16/RN-24).
+- [x] Tira de Pacha con anillo del día, botón "Hacer mis N de hoy / Seguir donde quedé" y racha de aciertos de la sesión (3/5/10/20, no se guarda).
+- [x] Celebraciones con confeti (medalla, meta del día, certificación, Flash ≥ 75 %); count-up en Progreso; medallas ganadas primero + "Las próximas" + resto plegado; avance por examen solo de la sección activa.
+- [x] Etiquetado movido a Progreso › Datos. Tildes corregidas ("Adéntrate", "día", "próxima"…). `prefers-reduced-motion` apaga todo.
+- [x] "Sin clave" filtra por sección activa.
+- [x] `_tmp/pruebas/e2e_v2.js`: 28/28 OK, 0 errores de consola, 390 px sin overflow. (`e2e.js` viejo tiene 3 checks desactualizados desde T-17: 500 tarjetas, "7 de 9", `#btnReset`.)
+
 ---
 
 ## Changelog
+
+### v0.11 — 2026-12-01
+- **Rediseño v2 (T-19)**: nueva identidad visual, nav inferior, feedback correcto/incorrecto en opciones, modo concentración en Flash, resultados con anillo, celebraciones, Desmarcar con deshacer, CTA "Seguir donde quedé", racha de sesión, medallas reordenadas. Sin cambios de datos ni de claves de `localStorage`. 72 s/pregunta intacto.
 
 ### v0.10 — 2026-12-01
 - **Dos secciones**: **Salud Ocupacional** (SERUMS/ENCAPS, 500) y **ENAM** (14 exámenes oficiales ASPEFAM, 2520). Panel general por sección con conteo y práctica (Simulacro | Flash). Total: **3020 preguntas**.
