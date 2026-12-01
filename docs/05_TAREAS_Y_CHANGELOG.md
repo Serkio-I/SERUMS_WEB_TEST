@@ -209,6 +209,11 @@
 - [x] Fix: el miniquiz de certificación medía su tamaño en todo el banco pero sacaba preguntas de la sección activa.
 - [x] Flash cuenta para "preguntas de hoy" y la meta (RN-23). Avisos de racha se reemplazan, no se apilan.
 
+### T-23 · Flash: temas de opción múltiple — **✅ HECHO 2026-12-01**
+- [x] El selector de temas del Flash permite marcar varios (`flash.topics`, ✓ en cada chip); tocar de nuevo lo quita; "Todos los temas" limpia. Muestra "N temas elegidos · M preguntas disponibles".
+- [x] Con 2+ temas, el resultado trae desglose por tema (el más flojo primero) y "Refuerza primero". Con 1 tema se mantiene el veredicto clásico y la certificación.
+- [x] Al cambiar exámenes se recalculan los temas. `_tmp/pruebas/e2e_multi.js` 9/9.
+
 ### T-22 · 25 preguntas generadas de anemia (NTS 213) — **✅ HECHO 2026-12-01**
 - [x] `tools/_gen_anemia.json` → examen `GEN-ANEMIA` ("Práctica · Anemia NTS 213 · no oficiales"), cifras verificadas contra `normas/RM-251-2024-anemia.txt`. Banco: **3045**.
 - [x] 2024-II · Medicina II: revisado con `parse_examprazol.py` → sus 100 preguntas son las mismas de Medicina I con opciones reordenadas. **No se importa** (SERUMS oficial 2024+ queda completo en 500).

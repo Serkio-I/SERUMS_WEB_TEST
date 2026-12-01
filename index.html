@@ -614,6 +614,14 @@
     .fav-pill { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 10px; padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--sc) 30%, white); border-radius: var(--r-pill); background: rgba(255,255,255,.75); font-size: .8rem; color: var(--ink); cursor: pointer; text-align: left; }
     .fav-pill b { color: var(--sc); }
     header .brand-dot .spec-ic svg { width: 62%; height: 62%; }
+    /* Flash: temas de opción múltiple */
+    .flash-hint-inline { font-weight: 500; color: var(--ink-2); font-size: .78rem; }
+    .chip-check { margin-left: 2px; font-weight: 800; }
+    .flash-pool { margin: 10px 0 0; font-size: .8rem; color: var(--ink-2); }
+    .flash-pool b { color: var(--ink); }
+    .warn-txt { color: var(--warn); font-weight: 700; }
+    #flashTopicNote .topic-res { display: inline-flex; align-items: center; gap: 4px; margin: 4px 8px 0 0; font-size: .82rem; }
+    #flashTopicNote .topic-tip { display: block; margin-top: 8px; font-size: .82rem; }
     /* Temario oficial (T-21) */
     .official-card[hidden] { display: none; }
     .official-prio { margin: 10px 0 4px; padding: 10px 12px; border-radius: var(--r-md); background: var(--warn-soft); color: var(--ink); font-size: .84rem; line-height: 1.4; }
@@ -756,9 +764,10 @@
           <button type="button" id="flashExamAll" class="chip">Todos</button>
         </div>
         <div class="flash-field">
-          <div class="flash-label">Temas (por examen)</div>
+          <div class="flash-label">Temas <span class="flash-hint-inline">· puedes elegir varios</span></div>
           <div id="flashTopicList" class="flash-exam-list"></div>
           <button type="button" id="flashTopicAll" class="chip">Todos los temas</button>
+          <p class="flash-pool" id="flashPoolInfo"></p>
         </div>
         <div class="flash-time">Tiempo total: <b id="flashTime">24:00</b> &nbsp;(<span id="flashTimeR">20 × 72 s = 24:00</span>)</div>
         <button type="button" id="flashStart" class="flash-start">¡Empezar ahora! →</button>
@@ -1505,7 +1514,7 @@
       if (!opts || !opts.keepFlash) {
         if (flash.phase === "done") flashExit();
         flash.exams = [];
-        flash.topic = null;
+        flash.topic = null; flash.topics = [];
         if (typeof flashRenderExamChips === "function") flashRenderExamChips();
         if (typeof flashRenderTopics === "function") flashRenderTopics();
       }
@@ -1982,13 +1991,14 @@
     function flashKeys() {
       const all = examsOfArea(activeArea);
       const keys = (flash.exams && flash.exams.length) ? flash.exams : all;
-      const examList = (flash.topic && flash.exams && flash.exams.length) ? flash.exams : keys;
+      const examList = keys;
+      const sel = flashSelectedTopics();
       const items = [];
       examList.forEach(function (k) {
         const qs = EXAMES[k] || [];
-        let pool = flash.topic ? qs.filter(function (q) { return topicOf(k, q) === flash.topic; }) : qs;
+        let pool = sel.length ? qs.filter(function (q) { return sel.indexOf(topicOf(k, q)) !== -1; }) : qs;
         if (flash.offArea) pool = pool.filter(function (q) { return ((q.meta || {}).area) === flash.offArea; });
-        for (let i = 0; i < pool.length; i++) items.push({ exam: k, q: pool[i], tema: flash.topic || topicOf(k, pool[i]) });
+        for (let i = 0; i < pool.length; i++) items.push({ exam: k, q: pool[i], tema: topicOf(k, pool[i]) });
       });
       return items;
     }
@@ -2042,6 +2052,7 @@
             if (i >= 0) flash.exams.splice(i, 1); else flash.exams.push(k);
           }
           flashRenderExamChips();
+          flashRenderTopics();
           flashRenderConfig();
         });
         list.appendChild(b);
@@ -2058,23 +2069,37 @@
       groupKeys.forEach(function (e) {
         (groups[e] || []).forEach(function (g) { temas[g.tema] = (temas[g.tema] || 0) + g.keys.length; });
       });
+      // Selección múltiple de temas (antes solo uno): flash.topics; flash.topic queda solo si hay exactamente uno
+      const sel = flashSelectedTopics();
       Object.keys(temas).sort(function (a, b) { return a.localeCompare(b, "es"); }).forEach(function (t) {
         const b = document.createElement("button");
         b.type = "button";
-        const active = flash.topic === t;
+        const active = sel.indexOf(t) !== -1;
         b.className = "chip" + (active ? " selected" : "");
-        b.innerHTML = specArt(t, "sm") + "<span>" + escapeHtml(t) + " <small>" + temas[t] + "</small></span>";
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+        b.innerHTML = specArt(t, "sm") + "<span>" + escapeHtml(t) + " <small>" + temas[t] + "</small></span>" + (active ? '<span class="chip-check" aria-hidden="true">✓</span>' : "");
         b.classList.add("topic-chip");
         b.dataset.topic = t;
         b.addEventListener("click", function () {
-          flash.topic = active ? null : t;
+          const cur = flashSelectedTopics().slice();
+          const i = cur.indexOf(t);
+          if (i >= 0) cur.splice(i, 1); else cur.push(t);
+          flash.topics = cur;
+          flash.topic = cur.length === 1 ? cur[0] : null;
           flashRenderTopics();
           flashRenderConfig();
         });
         list.appendChild(b);
       });
       const all = document.getElementById("flashTopicAll");
-      if (all) all.onclick = function () { flash.topic = null; flashRenderTopics(); flashRenderConfig(); };
+      if (all) {
+        all.classList.toggle("selected", sel.length === 0);
+        all.onclick = function () { flash.topic = null; flash.topics = []; flashRenderTopics(); flashRenderConfig(); };
+      }
+    }
+    function flashSelectedTopics() {
+      if (flash.topics && flash.topics.length) return flash.topics;
+      return flash.topic ? [flash.topic] : [];
     }
 
     function flashRenderConfig() {
@@ -2092,6 +2117,13 @@
       const tstr = (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
       if (timeEl) timeEl.textContent = tstr;
       if (timeREl) timeREl.textContent = (flash.n || 0) + " × 72 s = " + tstr;
+      const poolEl = document.getElementById("flashPoolInfo");
+      if (poolEl) {
+        const sel = flashSelectedTopics();
+        const avail = flashKeys().length;
+        poolEl.innerHTML = (sel.length ? "<b>" + sel.length + (sel.length === 1 ? " tema" : " temas") + "</b> elegidos · " : "Todos los temas · ") +
+          "<b>" + avail + "</b> preguntas disponibles" + (avail && flash.n > avail ? ' · <span class="warn-txt">tu Flash será de ' + avail + "</span>" : "");
+      }
     }
 
     function flashStart() {
@@ -2347,7 +2379,25 @@
             topicEl.textContent = "Certificación " + tema + ": " + okP + "/" + nP + ". Necesitas " + pass + " de " + nP + " para la medalla. El intento cuenta como avance: repasa y vuelve a intentarlo.";
           }
         }
-      } else if (topicEl) { topicEl.style.display = "none"; }
+      } else if (topicEl) {
+        // Varios temas: desglose por tema, el más flojo primero
+        const selT = flashSelectedTopics();
+        if (selT.length > 1) {
+          const per = {};
+          flash.items.forEach(function (it, i) {
+            const r = per[it.tema] || (per[it.tema] = { ok: 0, n: 0 });
+            r.n++;
+            const m = flash.marks[i];
+            if (m && m.answered && m.correct) r.ok++;
+          });
+          const rows = Object.keys(per).sort(function (a, b) { return per[a].ok / per[a].n - per[b].ok / per[b].n; });
+          topicEl.innerHTML = "<b>Por tema</b><br>" + rows.map(function (t) {
+            const r = per[t], pc = Math.round(r.ok / r.n * 100);
+            return '<span class="topic-res">' + specArt(t, "sm") + " " + escapeHtml(t) + ': <b class="pct ' + pctLevel(pc) + '">' + r.ok + "/" + r.n + "</b></span>";
+          }).join("") + (rows.length ? '<span class="topic-tip">Refuerza primero: <b>' + escapeHtml(rows[0]) + "</b></span>" : "");
+          topicEl.style.display = "block";
+        } else topicEl.style.display = "none";
+      }
       flashSetPhase("done");
       window.scrollTo({ top: 0, behavior: fxReduced() ? "auto" : "smooth" });
       flushToastQueue();
@@ -2360,7 +2410,7 @@
       flash.marks = {};
       flash.status = "running";
       flash.finished = false;
-      flash.topic = null;
+      flash.topic = null; flash.topics = [];
       flash.cert = null;
       flash.offArea = null;
       flashRenderConfig();
@@ -2372,7 +2422,7 @@
       flash.offArea = null;
       flash.n = 20;
       flash.exams = [];
-      flash.topic = null;
+      flash.topic = null; flash.topics = [];
       flash.cert = null;
       flash.items = [];
       flash.idx = 0;
@@ -3539,7 +3589,7 @@
       if (btn) btn.click();
       flash.n = Math.min(100, (EXAMES[exam] || []).length);
       flash.exams = [exam];
-      flash.topic = null;
+      flash.topic = null; flash.topics = [];
       flashSetPhase("config");
       flashRenderExamChips();
       flashRenderTopics();
@@ -3910,7 +3960,7 @@
       switchView("practicar");
       const btn = document.querySelector('.mode-btn[data-mode="flash"]');
       if (btn) btn.click();
-      flash.exams = []; flash.topic = null; flash.cert = null;
+      flash.exams = []; flash.topic = null; flash.topics = []; flash.cert = null;
       flash.offArea = offArea;
       flash.n = Math.min(10, pool);
       flashSetPhase("config"); flashRenderExamChips(); flashRenderTopics(); flashRenderConfig();

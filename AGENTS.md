@@ -120,6 +120,7 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-12-01 | **Personalización por especialidad** sin infantilizar: íconos SVG de línea por área médica, "Mi consultorio" con niveles, especialidad soñada y medallas "Médica / Médico / Especialista". Preferencias en `serums_profile` (no se borra con Reiniciar progreso) | `index.html`, T-20 |
 | 2026-12-01 | **Etiquetar guiándose por los temarios oficiales** (ENAM y SERUMS, "para internado de médicos"), especialmente ENAM, manteniendo el botón de edición | `tools/taxonomia_oficial.json`, `tools/etiquetar.py`, RN-37, T-21 |
 | 2026-12-01 | "Revisa todo lo que nos falta para culminar": casos borde Flash, PWA, pruebas, 25 de anemia, 2024-II-II (resultó duplicado) | T-08…T-10, T-22 |
+| 2026-12-01 | El selector de **temas del Flash debe ser de opción múltiple** | `index.html` (`flash.topics`), T-23 |
 | 2026-12-01 | Las repetidas **entre exámenes** se conservan (cada examen completo); el anti-duplicado solo aplica dentro del mismo examen | `tools/registro.py`, RN-03, invariante 10 |
 
 ## 9. Cómo actualizar este arnés
