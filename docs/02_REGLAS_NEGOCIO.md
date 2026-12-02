@@ -145,6 +145,16 @@ Las **barras** usan el color exacto; el **texto del %** usa un tono más oscuro 
 
 **RN-41 · Comodín de racha.** Un día sin estudiar cada 7 no corta la racha de estudio (no suma). ✅
 
+**RN-42 · La marca queda fija.** En todos los modos, una vez marcada una opción —correcta o incorrecta— no se cambia tocando otra (aviso 🔒).
+- **Práctica libre** (antes "Simulacro": el banco con todos los exámenes): se puede **↺ Desmarcar** por pregunta o "Desmarcar" de la pestaña (RN-16) para reintentar.
+- **Flash, sesión de hoy, certificación y simulacro oficial**: respuesta **definitiva**, sin Desmarcar: aciertas o fallas. Lo fallado alimenta el repaso y el cuaderno de errores. En el simulacro oficial no se revela la clave antes de entregar. ✅ (ajustado 2026-12-02)
+
+**RN-43 · Pensada como app de celular.** Banco "una pregunta por pantalla" por defecto (← →, deslizar, 🗺 Mapa) con opción "Ver como lista" (`serums_profile.bankLayout`); cabecera de una sola fila; en el Flash la acción principal siempre visible (CTA fija en la configuración, barra de acción en el examen en lugar de la nav); Progreso en pestañas Resumen · Temario · Logros · Ajustes; opcionales plegados. El aviso "clave no oficial" de ENAM sigue siempre visible (insignia bajo la cabecera). ✅
+
+**RN-44 · Consejos de primera vez.** 14 consejos cortos que aparecen una sola vez, nunca durante un Flash; se guardan en `serums_hints` (entra al respaldo). "No mostrar más consejos" los apaga y Progreso › Ajustes › "Volver a ver los consejos" los reactiva. ✅
+
+**RN-45 · Respaldo seguro.** Al restaurar, solo se aceptan claves `serums_*` con JSON válido; se neutralizan `<` y `>` en todos los textos y se descartan enlaces de playlist que no sean de Spotify. La página lleva una CSP que impide conectarse a terceros (refuerza la invariante 11). ✅
+
 ## Resumen de cambios a implementar (para trazabilidad)
 
 | ID | Cambio | Prioridad |

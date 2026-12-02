@@ -219,10 +219,10 @@
 - [x] Flash: bug corregido (al marcar un examen la lista mostraba solo los elegidos y no se podía sumar otro). Ahora se listan siempre todos, con ✓ y "Todos" resaltado cuando no hay selección.
 - [x] `_tmp/pruebas/e2e_examenes.js` 9/9; resto de suites en verde.
 
-### T-25 · Banco Selecto (Qx Medic) dentro de ENAM — **✅ HECHO 2026-12-01**
-- [x] Los PDF "Banco Selecto" estaban en `_tmp/Bancos` y nunca se importaron (la otra IA no encontró la clave). La clave está en los solucionarios "(1)" resaltada en verde: `tools/parse_qxmedic.py` la lee por color y la empareja con cada pregunta.
+### T-25 · Banco Selecto dentro de ENAM — **✅ HECHO 2026-12-01**
+- [x] Los PDF "Banco Selecto" estaban en `_tmp/Bancos` y nunca se importaron (la otra IA no encontró la clave). La clave está en los solucionarios "(1)" resaltada en verde: `tools/parse_banco_selecto.py` la lee por color y la empareja con cada pregunta.
 - [x] 344 preguntas (Anestesiología 8, Cardiología 72, Cirugía de tórax y CV 40, Cirugía general 88, Cirugía pediátrica 24, Cirugía plástica 16, Dermatología 40, Endocrinología 56), 0 con problemas; verificado a ojo contra el PDF (Cardiología 1–10, Dermatología 11–18). Copia duplicada de Cirugía general omitida.
-- [x] Examen `ENAM-BANCO-SELECTO` = "Banco Selecto (Qx Medic)", `meta.origen = qxmedic`, `status = clave_academia`. Etiquetado con el temario oficial (2 lotes, 0 inválidas). Banco: **3389**.
+- [x] Examen `ENAM-BANCO-SELECTO` = "Banco Selecto", `meta.origen = banco_selecto`, `status = clave_academia`. Etiquetado con el temario oficial (2 lotes, 0 inválidas). Banco: **3389**.
 - [x] Publicado en la app pública por decisión de la usuaria; ocultarlo o moverlo de hosting queda para la etapa de seguridad.
 
 ### T-26 · "Adéntrate con la IA" en el resultado del Flash — **✅ HECHO 2026-12-01**
@@ -294,9 +294,35 @@
 - [x] `tools/_gen_anemia.json` → examen `GEN-ANEMIA` ("Práctica · Anemia NTS 213 · no oficiales"), cifras verificadas contra `normas/RM-251-2024-anemia.txt`. Banco: **3045**.
 - [x] 2024-II · Medicina II: revisado con `parse_examprazol.py` → sus 100 preguntas son las mismas de Medicina I con opciones reordenadas. **No se importa** (SERUMS oficial 2024+ queda completo en 500).
 
+### T-39 · La marca queda fija hasta Desmarcar — **✅ HECHO 2026-12-02**
+- [x] Pedido: "en cualquier modo alguien marca incorrecta y ahí queda, pasa a la siguiente hasta que presione desmarcar". Simulacro y Flash (incluye sesión, certificación y simulacro oficial): tocar otra opción no cambia la respuesta (aviso 🔒 + vibración). Botones **↺ Desmarcar** y **Siguiente ↓** bajo el resultado; en el Flash, **↺ Desmarcar** en el feedback. RN-42. `e2e_bloqueo.js` 20/20.
+
+### T-40 · Menos scroll: la app como app de celular — **✅ HECHO 2026-12-02**
+- [x] Auditoría UX en `_tmp/ux/AUDITORIA_UX.md` (medido a 390 y 360 px). Antes → después (390 px): Practicar 20,2 → 1,5 pantallas · ENAM 25,8 → 1,7 · Flash config 4,4 → 1,5 (CTA visible) · Flash respondida 1,36 → 1,0 ("Siguiente" ya no queda bajo la nav) · Resultado 1,77 → 1,0 · Progreso 9,0 → 1,4 · Mi plan 2,3 → 1,2.
+- [x] Banco "una pregunta por pantalla" (`pagerShow`, `pagerStep`, `openBankMap`, hoja inferior `openSheet`), retoma la posición en la sesión; "Ver como lista" (`serums_profile.bankLayout`).
+- [x] Cabecera de una fila (logo · Salud | ENAM · tema) fija; ENAM: insignia "clave elaborada, no oficial ⓘ".
+- [x] Flash: exámenes en fila deslizable, temas y música plegados, CTA fija; en el examen la nav se cambia por una barra Salir | Siguiente.
+- [x] Progreso en pestañas (`setProgTab`), Mi plan con opcionales y metas plegadas y el recordatorio al final.
+- [x] Consejos de primera vez (`HINTS`, `hintCycle`, `showCoach`; `serums_hints`). RN-43, RN-44. `e2e_t40.js` 40/40.
+
+### T-41 · Seguridad inmediata (de `docs/07_SEGURIDAD_Y_ESCALADO.md`) — **✅ HECHO 2026-12-02**
+- [x] V-06: `sanitizeBackupValue()` al restaurar; escapes en vista previa del plan, filas del plan e historial; playlist validada al pintar. V-07: CSP por `<meta>`. RN-45. Probado con un respaldo malicioso en `e2e_t40.js`.
+- [ ] Lo demás del informe (la academia público, token del remote, hosting, cobro) espera decisiones de la usuaria: ver §8 de `docs/07`.
+
+### T-42 · Práctica libre vs. respuesta definitiva, sin marca de la academia, versión rastreable — **✅ HECHO 2026-12-02**
+- [x] "Simulacro" (banco libre) → **Práctica libre** (con Desmarcar). Flash y simulacro oficial: respuesta definitiva, sin Desmarcar (RN-42). Consejo nuevo `flashFinal`.
+- [x] Banco Selecto sin la marca de la academia: `meta.origen = "banco_selecto"`, fuente y etiqueta neutras, herramienta renombrada a `tools/parse_banco_selecto.py`. Etiquetas y temas intactos. ⏳ Permiso escrito antes de vender.
+- [x] `APP_VERSION` 0.15.0 visible en Ajustes y en el respaldo; caché de `sw.js` con la misma versión. Plan de despliegue: `docs/08_PLAN_DESPLIEGUE.md`. 285/285 pruebas.
+
 ---
 
 ## Changelog
+
+### v0.15.0 — 2026-12-02
+- Práctica libre / respuesta definitiva (T-42), Banco Selecto sin marca, versión rastreable, plan de despliegue 1k→10k (`docs/08`).
+
+### v0.14 — 2026-12-02
+- Marca fija hasta Desmarcar (T-39), app pensada para celular con mucho menos scroll y consejos de primera vez (T-40), respaldo saneado y CSP (T-41), comandos `/serums-retomar` y `/serums-cierre`. 282/282 pruebas.
 
 ### v0.13 — 2026-12-01
 - Temario oficial ASPEFAM/MINSA, 3020 preguntas etiquetadas (tema, área, subárea), tarjeta "Temario oficial" con prioridad, 4 temas nuevos, 25 de anemia generadas (3045), casos borde del Flash, PWA instalable, pruebas al día.

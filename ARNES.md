@@ -40,7 +40,10 @@ MOCKUP/
 │     ├─ serums-test.md
 │     ├─ serums-nueva-pregunta.md
 │     ├─ serums-deploy.md
-│     └─ serums-estado.md
+│     ├─ serums-estado.md
+│     ├─ serums-retomar.md      ← al empezar el día: dónde quedamos y por dónde seguir
+│     └─ serums-cierre.md       ← al terminar: deja escrito el punto de retoma
+├─ .claude/commands/            ← los mismos comandos para Claude Code
 └─ docs/                         ← documentación de fondo (no se toca en el día a día)
 ```
 
@@ -62,7 +65,7 @@ Cada skill tiene además un `README.md` corto dentro de su carpeta, con: qué ha
 ## 5. Cómo comprobar que está activo
 
 1. Abre OpenCode en `C:\Users\sambrosio_hnc\MOCKUP`.
-2. Escribe `/` → deben aparecer `serums-test`, `serums-nueva-pregunta`, `serums-deploy`, `serums-estado`.
+2. Escribe `/` → deben aparecer `serums-test`, `serums-nueva-pregunta`, `serums-deploy`, `serums-estado`, `serums-retomar`, `serums-cierre` (también en Claude Code, desde `.claude/commands/`).
 3. Pregunta: **"¿Qué skills del proyecto tienes?"** → deben salir `serums-app`, `serums-datos`, `serums-verificar`, `serums-deploy`, `serums-arnes`.
 4. Pide: **"carga la skill serums-app"** → debe cargarla sin error.
 

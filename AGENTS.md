@@ -10,9 +10,9 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 
 ## 2. Estado actual (2026-12-01)
 
-- **3389 preguntas** (3020 oficiales + 25 generadas de anemia + 344 Banco Selecto Qx Medic) en **dos secciones**:
+- **3389 preguntas** (3020 oficiales + 25 generadas de anemia + 344 Banco Selecto) en **dos secciones**:
   - **Salud Ocupacional** (ex-SERUMS/ENCAPS): **500** oficiales con clave MINSA — `2024-II-I`, `2025-I`, `2025-II`, `2026-I`, `2026-II` (100 cada uno) + `GEN-ANEMIA` (25 generadas, cotejadas con NTS 213, no oficiales). 2024-II · Medicina II = mismo examen que Medicina I (no se importa).
-  - **ENAM**: **2520** de **14 exámenes oficiales ASPEFAM** (2020–2026, 180 c/u), enunciados oficiales y **clave elaborada (no oficial)** + **Banco Selecto** (344, Qx Medic, 8 especialidades, clave de la academia).
+  - **ENAM**: **2520** de **14 exámenes oficiales ASPEFAM** (2020–2026, 180 c/u), enunciados oficiales y **clave elaborada (no oficial)** + **Banco Selecto** (344, la academia, 8 especialidades, clave de la academia).
 - **0 duplicados dentro del mismo examen**; 152 repetidas entre exámenes (versión preinternos 2025) conservadas para no mutilar exámenes, marcadas `meta.repetida_de`.
 - **Dos modos**: **Simulacro** (recorrer y corregir al instante) y **Flash** (N al azar, 72 s/pregunta).
 - **Etiquetado manual por pregunta** (RN-34): `🏷 Tema ✎` por tarjeta, editor no invasivo, `localStorage['serums_topics']`, exportar/importar JSON. Protocolo: `docs/06_ETIQUETADO.md`.
@@ -34,13 +34,15 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 | `tools/registro.py` | `build` / `stats` / `check` / `import` + anti-duplicado SHA-1 | Sí |
 | `tools/sync_index.py` | Re-embebe datos en `index.html` y regenera pestañas | Sí |
 | `tools/parse_examprazol.py` | Extrae exámenes oficiales de examprazol | Sí |
-| `tools/parse_qxmedic.py` | Extrae solucionarios Qx Medic (clave en verde) | Sí |
+| `tools/parse_banco_selecto.py` | Extrae solucionarios la academia (clave en verde) | Sí |
 | `tools/etiquetar.py` + `tools/taxonomia_oficial.json` | Etiquetado por temario oficial (export/apply/report) | Sí |
 | `tools/servidor_pruebas.js` | Servidor local para Playwright (reemplaza `python -m http.server`) | Sí |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | PWA instalable y sin internet | Sí, con cuidado |
 | `banco_registro.json` | Huellas SHA-1 por examen, anti-solape | No a mano |
 | `docs/` | Arquitectura, reglas (RN-xx), spec de modos, traspaso, tareas | Sí |
 | `docs/06_ETIQUETADO.md` | Protocolo y taxonomía para etiquetar preguntas con apoyo | Sí |
+| `docs/08_PLAN_DESPLIEGUE.md` | Estructura 1k→10k, pasos, costos y trazabilidad (versión, tags, auditoría) | Sí |
+| `docs/07_SEGURIDAD_Y_ESCALADO.md` | Vulnerabilidades, modelo de amenazas, plan para cobrar (Supabase/RLS, Yape, legal Perú) | Sí |
 | `PLAN_MANANA.md` | Plan operativo del día siguiente | Sí |
 | `NOTES.md` | Estado corto del proyecto | Sí |
 | `normas/` | PDFs oficiales + fichas coteadas | No |
@@ -53,7 +55,7 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 2. Cada pregunta: **4 opciones** con prefijo `"X. "` y `ans.letra` válida.
 3. Después de `registro.py import` → **siempre** `python tools/sync_index.py`.
 4. La app debe abrir con **doble clic** (sin servidor) y en GitHub Pages.
-5. No romper `localStorage['serums_marks']` (marcas), `['serums_progress']` (plan/progreso), `['serums_topics']` (etiquetas manuales), `['serums_profile']` (especialidad soñada, títulos, tema y letra) ni `['serums_review']` (repaso espaciado, ⭐, notas, dudas). El respaldo exporta todo lo `serums_*`.
+5. No romper `localStorage['serums_marks']` (marcas), `['serums_progress']` (plan/progreso), `['serums_topics']` (etiquetas manuales), `['serums_profile']` (especialidad soñada, títulos, tema, letra y `bankLayout`), `['serums_review']` (repaso espaciado, ⭐, notas, dudas) ni `['serums_hints']` (consejos vistos). El respaldo exporta todo lo `serums_*`.
 6. Mobile-first (~360–480 px). **Sin frameworks, sin CDN, sin build.**
 7. Textos en **español, tuteo neutro peruano**. Sin voseo.
 8. No persistir datos personales ni credenciales.
@@ -86,7 +88,7 @@ node --check <archivo.js>           # validar sintaxis del JS extraído
 | Publicar en GitHub Pages | `serums-deploy` |
 | Cambiar el arnés o registrar instrucciones | `serums-arnes` |
 
-Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `/serums-estado`.
+Comandos rápidos: `/serums-retomar` (al empezar), `/serums-cierre` (al terminar), `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `/serums-estado`. Están en `.opencode/commands/` y copiados en `.claude/commands/`.
 
 ## 7. Reglas de producto
 
@@ -126,7 +128,7 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-12-01 | El selector de **temas del Flash debe ser de opción múltiple** | `index.html` (`flash.topics`), T-23 |
 | 2026-12-01 | **Exámenes también de opción múltiple** (Simulacro y Flash) | `index.html` (`areaExamFilter` como lista), T-24 |
 | 2026-12-01 | **La app NO muestra explicaciones** aunque los datos traigan `meta.explicacion` (2591): la explicación se pide con "Adéntrate en esta pregunta con la IA", que da detalle según la necesidad y es gratis. No "arreglarlo" | `index.html` (`deepUrl`), RN-13 |
-| 2026-12-01 | **Banco Selecto (Qx Medic)** importado en la app pública por decisión de la usuaria (344, `ENAM-BANCO-SELECTO`, clave de la academia leída del solucionario en verde). Ocultarlo/mover a otro hosting se evaluará después (seguridad) | `tools/parse_qxmedic.py`, T-25 |
+| 2026-12-01 | **Banco Selecto** importado en la app pública por decisión de la usuaria (344, `ENAM-BANCO-SELECTO`, clave de la academia leída del solucionario en verde). Ocultarlo/mover a otro hosting se evaluará después (seguridad) | `tools/parse_banco_selecto.py`, T-25 |
 | 2026-12-01 | "Llevarla al siguiente nivel": repaso espaciado, dudé/⭐/notas, filtros y buscador, respaldo, simulacro oficial por tabla, nota proyectada, historial, modo oscuro, letra, pregunta del día, comodín, teclado | `index.html`, T-27…T-29, RN-39…RN-41 |
 | 2026-12-01 | La imagen para compartir debe tener **vibra de resumen anual tipo Spotify** (sin copiar su marca): formato historia, paletas a elegir y "Mi Recap" en historias | `index.html` (Recap), T-30 |
 | 2026-12-01 | App como **entrenadora personal**: "Mi sesión de hoy" de un toque y "Lo que más toman" con frecuencia real de los exámenes oficiales; cuenta regresiva al examen | `index.html`, T-31 |
@@ -135,6 +137,14 @@ Comandos rápidos: `/serums-test`, `/serums-nueva-pregunta`, `/serums-deploy`, `
 | 2026-12-01 | Flash con **música**: duración de la ronda en canciones (≈ 3.5 min) con niveles Sencillo/EP/Álbum/Concierto/Festival que motivan a hacer más preguntas; enlace a Spotify y playlists propias guardadas en local | `index.html`, T-37 |
 | 2026-12-01 | Cuaderno de errores imprimible, ritmo por pregunta, recordatorio .ics y accesorios de Pacha | T-33…T-36 |
 | 2026-12-01 | Las repetidas **entre exámenes** se conservan (cada examen completo); el anti-duplicado solo aplica dentro del mismo examen | `tools/registro.py`, RN-03, invariante 10 |
+| 2026-12-02 | Comando para **retomar como un empleado** (dónde quedamos, pendientes que dijo, aristas) y otro para dejar el traspaso al cerrar | `/serums-retomar`, `/serums-cierre` (`.opencode/commands/` + `.claude/commands/`) |
+| 2026-12-02 | **En cualquier modo la marca queda fija** (aunque sea incorrecta) y se pasa a la siguiente; solo cambia con Desmarcar | `index.html`, RN-42, T-39 |
+| 2026-12-02 | **Demasiado scroll**: pensarla como app de celular (revisión de diseñadores UI/UX móviles) | `index.html`, RN-43, T-40, `_tmp/ux/AUDITORIA_UX.md` |
+| 2026-12-02 | **Tooltips en puntos clave** que expliquen las funciones | `index.html` (`HINTS`), RN-44 |
+| 2026-12-02 | "Simulacro" del banco pasa a **Práctica libre** (con Desmarcar); **Flash y simulacro oficial sin Desmarcar**: aciertan o fallan, para usar repaso y cuaderno | `index.html`, RN-42, T-42 |
+| 2026-12-02 | **Quitar la marca de la academia**: queda solo "Banco Selecto" con sus etiquetas; pedir permiso escrito antes de vender | datos + `tools/parse_banco_selecto.py`, T-42 |
+| 2026-12-02 | Estructura para **1 000 → 10 000 usuarias**, fuera del repo público; todo **rastreable** y el código listo para pequeñas variaciones | `docs/08_PLAN_DESPLIEGUE.md`, `APP_VERSION` |
+| 2026-12-02 | Revisar **seguridad y escalado para cobrar** (suscripción o Yape con activación manual, login, Supabase, términos y reembolsos) | `docs/07_SEGURIDAD_Y_ESCALADO.md`; arreglos inmediatos T-41. Decisiones pendientes de la usuaria en su §8 |
 
 ## 9. Cómo actualizar este arnés
 

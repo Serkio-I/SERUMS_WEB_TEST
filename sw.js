@@ -1,7 +1,7 @@
 // Service worker (T-10): la app funciona sin internet después de la primera visita.
 // Estrategia: red primero para la página (así siempre llega la versión nueva publicada),
 // y si no hay conexión se usa la copia guardada. Los íconos y el manifiesto van desde caché.
-const CACHE = "pacha-med-v1";
+const CACHE = "pacha-med-v0.15.0"; // T-42: igual a APP_VERSION de index.html; súbela en cada publicación
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", function (ev) {

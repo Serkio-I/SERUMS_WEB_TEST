@@ -22,6 +22,8 @@ Cada carpeta tiene un `README.md` corto con: qué hace, cuándo se activa, qué 
 | `/serums-nueva-pregunta` | Importa un JSON de preguntas, sincroniza y verifica |
 | `/serums-deploy` | Commit + push a GitHub Pages y verificación |
 | `/serums-estado` | Resume el estado y propone la siguiente tarea |
+| `/serums-retomar` | Retoma como un empleado: dónde quedamos, pendientes que dijo la usuaria, aristas y primera pregunta |
+| `/serums-cierre` | Cierra el día: reescribe el PUNTO DE RETOMA, NOTES y §8; commit sin push |
 
 ## Reglas del arnés
 

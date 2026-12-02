@@ -7,9 +7,17 @@ Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`
 > **Arnés del proyecto:** `AGENTS.md` (auto-cargado) + skills/comandos en `.opencode/`. Manual: **`ARNES.md`**.
 > **Etiquetado de preguntas:** `docs/06_ETIQUETADO.md`.
 
+## Día 2026-12-02 — T-39…T-42 · v0.15.0 publicada
+
+- T-42: Práctica libre (con Desmarcar) vs. Flash/simulacro oficial definitivos; Banco Selecto sin marca; `APP_VERSION`; plan `docs/08_PLAN_DESPLIEGUE.md`.
+
+- Marca fija hasta Desmarcar en todos los modos; app pensada para celular (banco una por pantalla, cabecera de una fila, Flash con barras fijas, Progreso en pestañas, plan plegado) y 14 consejos de primera vez.
+- Seguridad: respaldo saneado + CSP. Informe para cobrar: `docs/07_SEGURIDAD_Y_ESCALADO.md` (recomienda freemium; Banco Selecto es riesgo legal).
+- Comandos nuevos: `/serums-retomar` y `/serums-cierre`. Pruebas 282/282.
+
 ## Cierre del día (2026-12-01, noche) — T-23…T-38
 
-- Publicado y verificado: `ab93f2f`. Banco 3389 (incluye 344 Banco Selecto Qx Medic en ENAM). 222/222 pruebas.
+- Publicado y verificado: `ab93f2f`. Banco 3389 (incluye 344 Banco Selecto en ENAM). 222/222 pruebas.
 - Entrenadora personal: Mi sesión de hoy, Lo que más toman, cuenta regresiva, repaso espaciado, simulacro oficial con nota proyectada, cuaderno de errores, ritmo, recordatorio .ics.
 - Motivación: Recap para compartir, clóset de Pacha, música por rondas (Spotify), pregunta del día, comodín de racha, modo oscuro, modo escucha (voz local).
 - Regla: cero IA/servicios dentro de la página (invariante 11). Retoma y pendientes: bloque al inicio de `PLAN_MANANA.md`.

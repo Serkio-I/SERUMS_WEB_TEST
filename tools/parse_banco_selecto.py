@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Lee los solucionarios "Banco Selecto" (Qx Medic, PDF con la respuesta correcta en VERDE)
+Lee los solucionarios "Banco Selecto" (academia, PDF con la respuesta correcta en VERDE)
 y arma un JSON de importación para tools/registro.py.
 
 Uso:
-    python tools/parse_qxmedic.py <carpeta_pdfs> <salida.json>
+    python tools/parse_banco_selecto.py <carpeta_pdfs> <salida.json>
 
 Cómo funciona:
 - Cada pregunta del solucionario termina con una marca amarilla "La opción no fue marcada".
@@ -121,8 +121,8 @@ def main():
             })
     payload = {
         "exam": "ENAM-BANCO-SELECTO",
-        "meta": {"origen": "qxmedic", "status": "clave_academia",
-                 "fuente": "Qx Medic · Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
+        "meta": {"origen": "banco_selecto", "status": "clave_academia",
+                 "fuente": "Banco Selecto (solucionario PDF) · clave de la academia, no oficial",
                  "anio": 2026, "verificado": "2026-12-01"},
         "preguntas": todas,
     }

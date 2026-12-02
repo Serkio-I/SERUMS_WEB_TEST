@@ -1,21 +1,28 @@
 # Plan de trabajo — siguiente tanda (banco Salud Ocupacional + ENAM)
 
-Actualizado: **2026-12-01**. Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`.
+Actualizado: **2026-12-02**. Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`.
 
-> ## ⏸️ PUNTO DE RETOMA (cierre 2026-12-01, noche) — empezar directo acá
-> - **Estado:** todo commiteado y **publicado** (último `ab93f2f`, verificado en vivo). Nada a medias. Banco **3389** (3020 oficiales + 25 GEN-ANEMIA + 344 Banco Selecto Qx Medic). 222/222 pruebas.
-> - **Hecho hoy (T-19…T-38, detalle en `docs/05`):** rediseño v2, Mi consultorio, temario oficial ASPEFAM/MINSA con todo etiquetado, Banco Selecto, repaso espaciado + dudé/⭐/notas + filtros/buscador + respaldo, simulacro oficial con nota proyectada e historial, modo oscuro/letra/pregunta del día/comodín/teclado, Recap estilo resumen anual, Mi sesión de hoy + Lo que más toman + cuenta regresiva, modo escucha (voz local), cuaderno de errores PDF, ritmo por pregunta, recordatorio .ics, clóset de Pacha, música (Spotify) y selector de temas agrupado.
-> - **Reglas nuevas que NO se rompen:** invariante 11 de `AGENTS.md` (cero IA y cero servicios dentro de la página; la IA solo construye). La app no muestra explicaciones (van por "Adéntrate con la IA"). Subir (push) solo cuando la usuaria lo pide.
-> - **Primer paso de mañana:** preguntarle cómo le fue probando en el celular (sesión de hoy, música, clóset, temas) y aplicar su feedback.
+> ## ⏸️ PUNTO DE RETOMA (cierre 2026-12-02) — empezar con `/serums-retomar`
+> - **Estado:** **v0.15.0 publicada** en GitHub Pages (pedido de la usuaria, 2026-12-02; tag `v0.15.0`). Pruebas **285/285** (18 scripts), 0 duplicados.
+> - **Segunda tanda del día (T-42):** "Simulacro" → **Práctica libre** (con Desmarcar); Flash y simulacro oficial con respuesta **definitiva**; Banco Selecto **sin la marca** de la academia (pedir permiso antes de vender); versión visible en Ajustes; plan 1k→10k en `docs/08_PLAN_DESPLIEGUE.md`.
+> - **Hecho hoy (T-39…T-41, detalle en `docs/05`):**
+>   - `/serums-retomar` y `/serums-cierre` (OpenCode + Claude Code).
+>   - **Marca fija** en cualquier modo hasta ↺ Desmarcar; "Siguiente ↓" tras responder (RN-42).
+>   - **Menos scroll** (auditoría `_tmp/ux/AUDITORIA_UX.md`): banco una pregunta por pantalla con ← → / deslizar / 🗺 Mapa, cabecera de una fila, Flash con CTA y barra de acción fijas, Progreso en pestañas, Mi plan plegado. Practicar 20 → 1,5 pantallas; Progreso 9 → 1,4 (RN-43).
+>   - **14 consejos de primera vez** (`serums_hints`, RN-44).
+>   - **Seguridad inmediata**: respaldo saneado (XSS), CSP (RN-45). Informe completo: `docs/07_SEGURIDAD_Y_ESCALADO.md`.
+> - **Primera pregunta de mañana:** ¿cómo se ve la v0.15.0 en tu celular (Práctica libre, Flash definitivo, una pregunta por pantalla, consejos)? ¿Arrancamos la Fase 1 de `docs/08` (repo privado + separar `index.html` en archivos + `config.js`)?
+> - **Decisiones que esperan a la usuaria (de `docs/07` §8):** A/B/C para cobrar (recomendado **B freemium**: app gratis estática + Premium en Supabase); reformular la invariante 11 si elige B/C; **Banco Selecto**: retirarlo o pedir licencia (riesgo legal, hoy público); repo privado + Cloudflare Pages; token fine-grained; CAPTCHA; deep-link IA en Premium; contador y abogado antes del primer cobro.
 > - **Pendientes, en orden:**
->   1. PDF de **subtemas SERUMS de Medicina** (gob.pe `5911827-medicina.PDF`; el agente no puede bajarlo, lo trae la usuaria a `normas/`) → `tools/taxonomia_oficial.json` (`serums_bloques`) + `meta.subarea` con `tools/etiquetar.py`.
->   2. OCR de la NTS 246-2026 (inmunizaciones; requiere instalar tesseract) → preguntas cotejadas como `GEN-ANEMIA`.
->   3. Seguridad/hosting (ella lo mencionó para después): Banco Selecto es material de academia y hoy está público; evaluar ocultarlo u otro hosting.
->   4. Más Banco Selecto si trae otras especialidades (`tools/parse_qxmedic.py` lee la clave en verde del solucionario "(1)").
-> - **Pruebas:** `node tools/servidor_pruebas.js 8765` + los 16 scripts de `_tmp/pruebas/` (lista en la skill `serums-verificar`; esperado 222/222). En vivo: `_tmp/pruebas/live_v3.js`.
-> - **Si el usuario da feedback de Pacha** (nombre/colores): tocar `mascotSVG`/`MOODS`/CSS y correr `_tmp/pruebas/preview.js` + `e2e.js`.
-> - **Antes de cualquier commit:** 1 solo `<script>`, 1 solo `<style>`, `node --check`, `registro.py check` y Playwright.
-> - **Ojo con la caché:** si el usuario ve la versión vieja, `Ctrl+F5` (o abrir con `?v=fecha`).
+>   1. Feedback del celular sobre v0.15.0 → ajustar.
+>   1b. Fase 1 de `docs/08`: repo privado nuevo (limpia el historial), separar `index.html` en `css/` + `js/` + `datos/`, `js/config.js`, Cloudflare Pages.
+>   2. Decidir la ruta de cobro y lo del Banco Selecto (bloquea el lanzamiento pagado).
+>   3. PDF de **subtemas SERUMS de Medicina** (gob.pe `5911827-medicina.PDF`, lo trae la usuaria a `normas/`) → `tools/taxonomia_oficial.json` + `tools/etiquetar.py`.
+>   4. OCR NTS 246-2026 (inmunizaciones; instalar tesseract) → preguntas cotejadas.
+>   5. UX que quedó de la auditoría: hoja inferior para nueva meta y certificar, carrusel de "Próximos días", máximo 1 toast a la vez.
+> - **Aristas:** (a) **lanzar** → fase 0/1 de `docs/07` (recomendada si quiere cobrar pronto); (b) **contenido** → subtemas SERUMS + inmunizaciones; (c) **pulido UX** → lo que quedó de la auditoría.
+> - **Pruebas:** `node tools/servidor_pruebas.js 8765` + los 18 scripts de `_tmp/pruebas/` (lista en la skill `serums-verificar`). Medir scroll: `node _tmp/ux/medir_t40.js 390 844 t40w390`.
+> - **Antes de cualquier commit:** 1 solo `<script>`, 1 solo `<style>`, `node --check`, `registro.py check` y Playwright. Push solo si la usuaria lo pide.
 
 ## Estado al cerrar hoy
 

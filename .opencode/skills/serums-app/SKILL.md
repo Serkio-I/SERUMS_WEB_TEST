@@ -18,7 +18,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 | Navegación | `#appNav` | `.app-nav-btn[data-view="practicar|plan|progreso"]` |
 | Practicar | `#viewPracticar` | Envuelve `#todayStrip` + `#modeSwitch` + Simulacro + Flash |
 | Selector de modo | `#modeSwitch` | Botones `.mode-btn[data-mode="simulacro|flash"]` |
-| Modo Simulacro (Libre) | `#viewSimulacro` | `#examFilter`, `#btnReset`, `#bankContent` |
+| Práctica libre (ex "Simulacro"; id interno `simulacro`) | `#viewSimulacro` | `#examFilter`, `#btnReset`, `#bankContent` |
 | Modo Flash | `#viewFlash` | `#flashPhaseConfig`, `#flashPhaseExam`, `#flashPhaseDone` |
 | Mi plan | `#viewPlan` | `#planEmpty` (formulario), `#planActive` (resumen/hoy/semana/próximos) |
 | Progreso | `#viewProgreso` | Stats, `#badgeGrid`, `#examProgress`, `#progressReset` |
@@ -85,6 +85,15 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - `addTask()` / `toggleTask(id)` / `deleteTask(id)` / `renderTasks()`.
 - `taskRowHTML(t)`, `typeLabel(type)`, `escapeHtml(s)`, `bindTaskCheckboxes(scope)`.
 - HTML: `#tasksCard`, `#taskTitle`, `#taskType`, `#taskDate`, `#taskAmount`, `#taskAdd`, `#taskList`, `#tasksSummary`, `#planExamCountdown`.
+
+### Celular primero (T-39…T-41, RN-42…RN-45)
+- **Marca fija**: el listener de `#bankContent` ignora opciones si `card._picked` (llama `lockedHint`); `.q-unmark` desmarca; `.q-next` → `goToNextCard`. En Flash: si `flash.marks[idx].answered` no cambia; `.flash-unmark` → `flashUnmark()`. Botones en `addResultActions(res)`.
+- **Pager del banco**: `bankLayout()` (`serums_profile.bankLayout`, "pager" por defecto), `setBankLayout`, `pagerShow(i)`, `pagerStep(±1)`, `bankFirstPending(from)`, `openBankMap()`; `appendChunk()` delega al pager. Posición en `sessionStorage['serums_bank_pos']`. Hoja inferior genérica: `openSheet(html, onClick)` / `closeSheet()`.
+- **Cabecera**: `#areaSwitch` vive dentro de `<header>` (sticky). `#areaPanel` solo se ve en ENAM (`.is-enam`, insignia `#noOficialBadge`).
+- **Flash**: `#flashExamAll` + `#flashExamList` en `.flash-exam-row`; temas en `<details id="flashTopicsFold">`; CTA en `.flash-cta-bar` (sticky); `#flashExit` + `#flashNext` en `.flash-actionbar` (fija con `body.in-exam`, que oculta `#appNav`).
+- **Progreso**: `#progTabs` + `[data-ptab-panel]` en cada tarjeta; `setProgTab(t)`. Si agregas una tarjeta, ponle `data-ptab-panel` o no se verá.
+- **Consejos**: `HINTS = [[id, selector, html, condición]]`, `hintCycle()`, `showCoach()`, `closeCoach(markSeen)`; `serums_hints = { id: 1, off }`. Nunca durante `in-exam`.
+- **Seguridad**: `sanitizeBackupValue()` en `restoreBackup`; CSP en `<meta>` (si algún día se agrega un recurso, revisa la CSP).
 
 ## Dónde tocar cada cosa
 

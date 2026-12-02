@@ -32,6 +32,8 @@ Espera 1–2 minutos y abre la URL con recarga forzada (Ctrl+F5).
 
 ## Antes de publicar
 
+- [ ] **Versión (desde 0.15.0):** sube `APP_VERSION` y `APP_BUILD` en `index.html` y `CACHE` en `sw.js` al mismo número; entrada en `docs/05`; después del push, `git tag vX.Y.Z` y `git push origin vX.Y.Z`.
+
 - [ ] `node --check` OK.
 - [ ] `registro.py stats` y `check` OK.
 - [ ] Checklist de navegador completo (skill `serums-verificar`).
@@ -40,7 +42,7 @@ Espera 1–2 minutos y abre la URL con recarga forzada (Ctrl+F5).
 
 ## Después de publicar
 
-- [ ] La URL carga y muestra el conteo correcto (hoy: 500).
+- [ ] La URL carga, Ajustes muestra la versión nueva y el conteo correcto (hoy: 3389).
 - [ ] Las pestañas y los dos modos funcionan.
 - [ ] Los enlaces a IA abren ChatGPT con el texto correcto.
 - [ ] En el celular: se ve bien y las marcas persisten.
