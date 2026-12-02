@@ -29,7 +29,7 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 
 | Ruta | Rol | ¿Editar? |
 |---|---|---|
-| `index.html` | **La app**: CSS + HTML + JS + datos embebidos | Sí, con cuidado (skill `serums-app`) |
+| `index.html` | **La app**: HTML + JS + datos embebidos (el CSS vive en `css/app.css` desde T-43) | Sí, con cuidado (skill `serums-app`) |
 | `serums_banco_data.js` | **Fuente única de datos** (`const EXAMES = {...}`) | Sí, solo vía `tools/` (skill `serums-datos`) |
 | `tools/registro.py` | `build` / `stats` / `check` / `import` + anti-duplicado SHA-1 | Sí |
 | `tools/sync_index.py` | Re-embebe datos en `index.html` y regenera pestañas | Sí |
@@ -144,6 +144,7 @@ Comandos rápidos: `/serums-retomar` (al empezar), `/serums-cierre` (al terminar
 | 2026-12-02 | "Simulacro" del banco pasa a **Práctica libre** (con Desmarcar); **Flash y simulacro oficial sin Desmarcar**: aciertan o fallan, para usar repaso y cuaderno | `index.html`, RN-42, T-42 |
 | 2026-12-02 | **Quitar la marca de la academia**: queda solo "Banco Selecto" con sus etiquetas; pedir permiso escrito antes de vender | datos + `tools/parse_banco_selecto.py`, T-42 |
 | 2026-12-02 | Estructura para **1 000 → 10 000 usuarias**, fuera del repo público; todo **rastreable** y el código listo para pequeñas variaciones | `docs/08_PLAN_DESPLIEGUE.md`, `APP_VERSION` |
+| 2026-12-02 | Avanzar en **cambios pequeños, sin romper nada**: primero el CSS a `css/app.css` (idéntico pixel a pixel) | `css/app.css`, `sw.js`, T-43 |
 | 2026-12-02 | Revisar **seguridad y escalado para cobrar** (suscripción o Yape con activación manual, login, Supabase, términos y reembolsos) | `docs/07_SEGURIDAD_Y_ESCALADO.md`; arreglos inmediatos T-41. Decisiones pendientes de la usuaria en su §8 |
 
 ## 9. Cómo actualizar este arnés

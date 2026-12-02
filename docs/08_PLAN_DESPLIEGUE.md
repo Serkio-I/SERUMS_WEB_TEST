@@ -96,6 +96,22 @@ Fecha: 2026-12-02 · Complementa `docs/07_SEGURIDAD_Y_ESCALADO.md` (vulnerabilid
 
 **Regla de publicación (desde 0.15.0):** sube `APP_VERSION`, `APP_BUILD` y la caché de `sw.js` → corre las pruebas → commit con T-xx → tag `vX.Y.Z` → push.
 
+## 4b. Cuentas: paso a paso (lo más barato que sigue siendo seguro)
+
+Las cuentas son **de la usuaria**: el agente no las crea ni recibe contraseñas o claves secretas.
+
+| # | Cuándo | Qué | Costo | Seguridad mínima |
+|---|---|---|---|---|
+| 0 | Ya | Correo dedicado al proyecto + gestor de contraseñas (Bitwarden) + app de 2FA (Google Authenticator o similar) | 0 | Contraseña única por cuenta; códigos de recuperación guardados en Bitwarden |
+| 1 | Ya | GitHub: activar 2FA en tu cuenta y crear un repo **privado** vacío (`pacha-med`) | 0 | 2FA; después reemplazamos el token actual por uno *fine-grained* de solo ese repo, con vencimiento |
+| 2 | Ya | Cloudflare (cuenta gratis) con el correo dedicado | 0 | 2FA |
+| 3 | Ya | Dominio en **Cloudflare Registrar** (precio de costo, privacidad WHOIS incluida). `.com` ≈ US$ 10–12/año; `.pe` es más caro y se compra en punto.pe | ≈ US$ 10–12/año | Bloqueo de transferencia activado |
+| 4 | Cuando empecemos el login | Supabase (plan gratis, región São Paulo): proyectos `staging` y `prod` | 0 | 2FA; la contraseña de la base de datos solo en Bitwarden; la clave secreta (`service_role` / `sb_secret_…`) **nunca** en el chat, el repo ni capturas |
+| 5 | Con el login | SMTP para los códigos por correo (Resend o Brevo, plan gratis) | 0 | Registros SPF y DKIM del dominio (te guío) |
+| 6 | Antes de cobrar | RUC y boletas (contador), Yape a nombre del negocio | variable | Número de operación registrado por pago |
+
+Qué se le pasa al agente: solo **nombres** (el del repo y el del dominio) y confirmaciones ("ya activé 2FA"). Las conexiones (Pages ↔ repo, claves en variables de entorno) las haces tú siguiendo las instrucciones que te da.
+
 ## 5. Lo que necesita a la usuaria
 
 1. Elegir el camino de cobro (`docs/07` §4; recomendado **B, freemium**) y, si es B o C, reformular la invariante 11 ("la zona Premium solo habla con el backend propio").

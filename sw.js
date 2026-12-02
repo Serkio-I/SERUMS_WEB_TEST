@@ -1,8 +1,8 @@
 // Service worker (T-10): la app funciona sin internet después de la primera visita.
 // Estrategia: red primero para la página (así siempre llega la versión nueva publicada),
 // y si no hay conexión se usa la copia guardada. Los íconos y el manifiesto van desde caché.
-const CACHE = "pacha-med-v0.15.0"; // T-42: igual a APP_VERSION de index.html; súbela en cada publicación
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
+const CACHE = "pacha-med-v0.15.1"; // T-42: igual a APP_VERSION de index.html; súbela en cada publicación
+const ASSETS = ["./", "./index.html", "./css/app.css?v=0.15.1", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", function (ev) {
   ev.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
@@ -27,6 +27,17 @@ self.addEventListener("fetch", function (ev) {
         caches.open(CACHE).then(function (c) { c.put("./index.html", copy); });
         return res;
       }).catch(function () { return caches.match("./index.html"); })
+    );
+    return;
+  }
+  // T-43: CSS y JS propios también "red primero", para que nunca se mezcle una página nueva con estilos viejos
+  if (/\.(css|js)$/.test(new URL(req.url).pathname)) {
+    ev.respondWith(
+      fetch(req).then(function (res) {
+        const copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        return res;
+      }).catch(function () { return caches.match(req, { ignoreSearch: true }); })
     );
     return;
   }

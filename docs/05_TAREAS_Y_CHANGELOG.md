@@ -314,9 +314,17 @@
 - [x] Banco Selecto sin la marca de la academia: `meta.origen = "banco_selecto"`, fuente y etiqueta neutras, herramienta renombrada a `tools/parse_banco_selecto.py`. Etiquetas y temas intactos. ⏳ Permiso escrito antes de vender.
 - [x] `APP_VERSION` 0.15.0 visible en Ajustes y en el respaldo; caché de `sw.js` con la misma versión. Plan de despliegue: `docs/08_PLAN_DESPLIEGUE.md`. 285/285 pruebas.
 
+### T-43 · Cambio pequeño 1: CSS fuera de `index.html` — **✅ HECHO 2026-12-02**
+- [x] Todo el `<style>` → `css/app.css` (1 095 líneas), enlazado con `?v=0.15.1`. `sw.js`: CSS/JS propios en "red primero" y precacheados, caché `pacha-med-v0.15.1`. Servidor de pruebas con tipo `text/css`.
+- [x] Sin cambios visibles: Practicar, Mi plan, Progreso, Flash y modo oscuro **idénticos pixel a pixel**. Abre con doble clic y sin internet. `e2e_css.js` 9/9; total **294/294**.
+- [ ] Siguiente cambio pequeño: JS → `js/app.js` (con CSP sin `'unsafe-inline'` para scripts), luego datos → `datos/`, luego `js/config.js`.
+
 ---
 
 ## Changelog
+
+### v0.15.1 — 2026-12-02
+- CSS separado en `css/app.css` (T-43), sin cambios visibles.
 
 ### v0.15.0 — 2026-12-02
 - Práctica libre / respuesta definitiva (T-42), Banco Selecto sin marca, versión rastreable, plan de despliegue 1k→10k (`docs/08`).

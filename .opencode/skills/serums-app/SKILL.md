@@ -13,7 +13,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 
 | Zona | Ancla | Contenido |
 |---|---|---|
-| Estilos | `<style>` … `</style>` | Variables CSS (`--primary`, etc.), clases `.q-card`, `.chip`, `.flash-*`, `.app-nav*`, `.card`, `.badge*` |
+| Estilos | **`css/app.css`** (desde T-43; enlazado con `?v=APP_VERSION`) | Variables CSS (`--primary`, etc.), clases `.q-card`, `.chip`, `.flash-*`, `.app-nav*`, `.card`, `.badge*` |
 | Cabecera | `<header>` | Título, subtítulo, `#sourceInfo` |
 | Navegación | `#appNav` | `.app-nav-btn[data-view="practicar|plan|progreso"]` |
 | Practicar | `#viewPracticar` | Envuelve `#todayStrip` + `#modeSwitch` + Simulacro + Flash |
@@ -103,7 +103,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 | Tiempo por pregunta | `FLASH_TIME_PER_Q_MS` (solo con confirmación: RN-08) |
 | Puntaje o pantalla final | `flashFinish()` |
 | Texto del deep-link a IA | `deepUrl()` (RN-13) |
-| Colores / tipografía | variables `:root` y clases en `<style>` |
+| Colores / tipografía | variables `:root` y clases en `css/app.css` |
 | Pestañas y etiquetas de examen | `tools/sync_index.py` (`LABELS`, `ORDER`) |
 | Preguntas | `serums_banco_data.js` + `tools/` (skill `serums-datos`) |
 | Comportamiento de "Desmarcar" | `desmarcarBank()` (RN-16/RN-24) |
@@ -140,7 +140,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - `#flashCustomN` define N personalizado; si lo cambias por JS, dispara `input` para actualizar el tiempo estimado.
 - El timer del Flash solo repinta en el primer tick (1 s): tras iniciar, el texto puede quedar un instante con el valor anterior.
 - `serums_progress` y `serums_marks` son **independientes**: no mezcles sus operaciones de borrado (RN-24). Las certificaciones van en `serums_progress.certs`.
-- **Un solo `<style>` y un solo `<script>`.** No pegues CSS ni otro `<script>` al final del archivo: así se rompió producción en `b0409e9` (CSS impreso como texto, “Unexpected token '<'”). El CSS nuevo va antes de `</style>`; el JS nuevo, dentro del único script, antes de `initApp()`.
+- **CSS solo en `css/app.css` (0 `<style>` en `index.html`) y un solo `<script>`.** El CSS nuevo va al final de `css/app.css`. No pegues CSS ni otro `<script>` al final del archivo: así se rompió producción en `b0409e9` (CSS impreso como texto, “Unexpected token '<'”). El CSS nuevo va antes de `</style>`; el JS nuevo, dentro del único script, antes de `initApp()`.
 - No “sobrescribas” funciones con `const orig = f; f = function…`: las funciones son declaraciones; edita la función original.
 - El botón del modo Flash llama `flashResetAll()`: si arrancas un Flash por código (simulacro de 100, certificación), configura `flash` **después** de hacer clic en el botón.
 - Al cambiar `TOPIC_KEYWORDS`, recuerda que cambian el quiz por tema, los temas certificables y el número de medallas.
@@ -163,5 +163,5 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - [ ] "Reiniciar progreso" borra progreso y **no** las marcas.
 - [ ] Certificación (RN-30/31): meta “Repasar Endocrinología” → modal → miniquiz solo del tema → aprobar da medalla; fallar suma intento.
 - [ ] Mascota y colores (RN-32/33) visibles en Practicar, Mi plan y Progreso.
-- [ ] `index.html` tiene exactamente 1 `<script>` y 1 `<style>`.
+- [ ] `index.html` tiene exactamente 1 `<script>`, 0 `<style>` y 1 `<link href="css/app.css?v=…">`.
 - [ ] Sin errores en consola.

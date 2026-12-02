@@ -32,7 +32,7 @@ Espera 1–2 minutos y abre la URL con recarga forzada (Ctrl+F5).
 
 ## Antes de publicar
 
-- [ ] **Versión (desde 0.15.0):** sube `APP_VERSION` y `APP_BUILD` en `index.html` y `CACHE` en `sw.js` al mismo número; entrada en `docs/05`; después del push, `git tag vX.Y.Z` y `git push origin vX.Y.Z`.
+- [ ] **Versión (desde 0.15.0):** sube `APP_VERSION` y `APP_BUILD` en `index.html`, el `?v=` del `<link>` a `css/app.css`, y `CACHE` + el `?v=` de `ASSETS` en `sw.js`, todos al mismo número; entrada en `docs/05`; después del push, `git tag vX.Y.Z` y `git push origin vX.Y.Z`.
 
 - [ ] `node --check` OK.
 - [ ] `registro.py stats` y `check` OK.
