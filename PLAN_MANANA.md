@@ -2,27 +2,23 @@
 
 Actualizado: **2026-12-02**. Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`.
 
-> ## ⏸️ PUNTO DE RETOMA (cierre 2026-12-02) — empezar con `/serums-retomar`
-> - **Estado:** **v0.15.0 publicada** en GitHub Pages (pedido de la usuaria, 2026-12-02; tag `v0.15.0`). Pruebas **285/285** (18 scripts), 0 duplicados.
-> - **Segunda tanda del día (T-42):** "Simulacro" → **Práctica libre** (con Desmarcar); Flash y simulacro oficial con respuesta **definitiva**; Banco Selecto **sin la marca** de la academia (pedir permiso antes de vender); versión visible en Ajustes; plan 1k→10k en `docs/08_PLAN_DESPLIEGUE.md`.
-> - **Hecho hoy (T-39…T-41, detalle en `docs/05`):**
->   - `/serums-retomar` y `/serums-cierre` (OpenCode + Claude Code).
->   - **Marca fija** en cualquier modo hasta ↺ Desmarcar; "Siguiente ↓" tras responder (RN-42).
->   - **Menos scroll** (auditoría `_tmp/ux/AUDITORIA_UX.md`): banco una pregunta por pantalla con ← → / deslizar / 🗺 Mapa, cabecera de una fila, Flash con CTA y barra de acción fijas, Progreso en pestañas, Mi plan plegado. Practicar 20 → 1,5 pantallas; Progreso 9 → 1,4 (RN-43).
->   - **14 consejos de primera vez** (`serums_hints`, RN-44).
->   - **Seguridad inmediata**: respaldo saneado (XSS), CSP (RN-45). Informe completo: `docs/07_SEGURIDAD_Y_ESCALADO.md`.
-> - **Primera pregunta de mañana:** ¿cómo se ve la v0.15.0 en tu celular (Práctica libre, Flash definitivo, una pregunta por pantalla, consejos)? ¿Arrancamos la Fase 1 de `docs/08` (repo privado; base de código ya modular: HTML, CSS, datos, config y lógica separados; versión con `tools/version.py`)?
-> - **Decisiones que esperan a la usuaria (de `docs/07` §8):** A/B/C para cobrar (recomendado **B freemium**: app gratis estática + Premium en Supabase); reformular la invariante 11 si elige B/C; **Banco Selecto**: retirarlo o pedir licencia (riesgo legal, hoy público); repo privado + Cloudflare Pages; token fine-grained; CAPTCHA; deep-link IA en Premium; contador y abogado antes del primer cobro.
+> ## ⏸️ PUNTO DE RETOMA (2026-12-02, tarde) — empezar con `/serums-retomar`
+> - **Publicado:** v0.15.1 → v0.17.0 en GitHub Pages (tags `v0.15.1` … `v0.17.0`). **v0.18.0 lista en local, sin publicar** (espera el OK de la usuaria y, si lo trae, el contacto para reportes).
+> - **Hecho hoy (detalle en `docs/05`):**
+>   - Cambios pequeños sin cambios visibles: CSS → `css/app.css` (T-43), JS → `js/app.js` + CSP estricta (T-44), datos → `datos/banco.js` con huella `BANK_VERSION` (T-45), `js/config.js` + `tools/version.py` (T-46).
+>   - **RN-08 = 50 s por pregunta** (180 en 2 h 30 min), "tiempo estimado" sin cálculo; Flash, música y ritmo ajustados (T-47).
+>   - **⚠️ Reportar pregunta** (T-48) + botón Enviar por correo/WhatsApp que aparece al poner un contacto del proyecto en `js/config.js → contacto` (T-48b).
+>   - **Repaso adaptativo** + 🧱 Me cuestan (T-49), **Tus preguntas del día** con la pregunta del día, fallas × peso e intercalado (T-50), **¿Qué tan lista estás?** (T-51).
+> - **Primera pregunta de mañana:** ¿publicamos la v0.18.0? ¿Ya tienes el correo/WhatsApp **del proyecto** (no personal) para los reportes?
+> - **Decisiones que esperan a la usuaria:** contacto para reportes; `docs/07` §8 (A/B/C para cobrar, recomendado B freemium; Banco Selecto; repo privado; token; CAPTCHA; deep-link en Premium; contador y abogado).
+> - **No aún (decisión de la usuaria):** "% de alumnas que acertó" (requiere login) y explicaciones (requiere apoyo pedagógico).
 > - **Pendientes, en orden:**
->   1. Feedback del celular sobre v0.15.0 → ajustar.
->   1b. Fase 1 de `docs/08`: repo privado nuevo (limpia el historial), separar `index.html` en `css/` + `js/` + `datos/`, `js/config.js`, Cloudflare Pages.
->   2. Decidir la ruta de cobro y lo del Banco Selecto (bloquea el lanzamiento pagado).
->   3. PDF de **subtemas SERUMS de Medicina** (gob.pe `5911827-medicina.PDF`, lo trae la usuaria a `normas/`) → `tools/taxonomia_oficial.json` + `tools/etiquetar.py`.
->   4. OCR NTS 246-2026 (inmunizaciones; instalar tesseract) → preguntas cotejadas.
->   5. UX que quedó de la auditoría: hoja inferior para nueva meta y certificar, carrusel de "Próximos días", máximo 1 toast a la vez.
-> - **Aristas:** (a) **lanzar** → fase 0/1 de `docs/07` (recomendada si quiere cobrar pronto); (b) **contenido** → subtemas SERUMS + inmunizaciones; (c) **pulido UX** → lo que quedó de la auditoría.
-> - **Pruebas:** `node tools/servidor_pruebas.js 8765` + los 18 scripts de `_tmp/pruebas/` (lista en la skill `serums-verificar`). Medir scroll: `node _tmp/ux/medir_t40.js 390 844 t40w390`.
-> - **Antes de cualquier commit:** 0 JS/CSS en línea (`css/app.css` + `datos/banco.js` + `js/config.js` + `js/app.js`), `node --check` de los JS, `node --check`, `registro.py check` y Playwright. Push solo si la usuaria lo pide.
+>   1. Publicar v0.18.0 y verla en el celular.
+>   2. Cuentas (correo del proyecto + Bitwarden + 2FA, GitHub privado `pacha-med`, Cloudflare) → `docs/08` §4b.
+>   3. PDF de subtemas SERUMS de Medicina (gob.pe) → taxonomía; OCR NTS 246 (inmunizaciones).
+>   4. UX de la auditoría: hoja inferior para nueva meta y certificar, carrusel "Próximos días", máximo 1 toast a la vez.
+> - **Pruebas:** `node tools/servidor_pruebas.js 8765` + los **21** scripts de `_tmp/pruebas/` (lista en la skill `serums-verificar`); esperado **350/350**.
+> - **Antes de cualquier commit:** 0 JS/CSS en línea (`css/app.css` + `datos/banco.js` + `js/config.js` + `js/app.js`), `node --check` de los JS, `python tools/version.py` OK, Playwright completo. Publicar: `python tools/version.py X.Y.Z` → commit → push → `git tag vX.Y.Z`.
 
 ## Estado al cerrar hoy
 

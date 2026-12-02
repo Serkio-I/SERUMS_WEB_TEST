@@ -347,9 +347,42 @@
 - [x] Corregido: filas duplicadas en `AGENTS.md` (la actualización de T-46 se aplicó dos veces).
 - [x] Pruebas actualizadas al nuevo valor (sin escribir el número: leen `APP_CONFIG`).
 
+### T-48 · Reportar pregunta — **✅ HECHO 2026-12-02** (envío: ver T-48b)
+- [x] `⚠️ Reportar` (antes 🚩, que ya era "marcar para revisar" en el simulacro) en las herramientas de cada tarjeta del banco y bandera `🚩` en la cabecera del Flash / simulacro oficial.
+- [x] Hoja inferior con 6 opciones rápidas (multi-selección): ❌ clave mal · ✏️ redacción/tipeo · 🧩 faltan datos/imagen · 🔀 opciones repetidas/cortadas · 📅 desactualizada · 💬 otra; nota opcional (300). Reabrir precarga y permite actualizar o quitar.
+- [x] Se guarda en `localStorage['serums_reports']` con fecha, `app` y `banco` (BANK_VERSION) → rastreable. Entra en el respaldo.
+- [x] Progreso › Ajustes › **Mis reportes**: lista, 📋 Copiar (texto con examen, P., tipos, nota y clave de la app), ⬇️ Descargar JSON, ✔ Ya los envié.
+- [x] Arreglo: con una hoja abierta, el teclado (A–D) ya no responde la pregunta del Flash.
+- [x] Cero servicios (invariante 11): 0 pedidos externos verificados. `e2e_reportar.js` 17/17; total **324/324**.
+- [x] Cómo le llega: T-48b.
+
+### T-48b · Enviar reportes a quien corrige — **🟡 LISTO, falta el contacto de la usuaria**
+- [x] `js/config.js → contacto.reportesCorreo / reportesWhatsApp`. Si hay contacto válido, Mis reportes muestra **✉️ Enviar por correo** (mailto con asunto y texto listos) y/o **💬 Enviar por WhatsApp** (wa.me con el texto). Si está vacío, no aparecen.
+- [ ] La usuaria crea un correo/WhatsApp **del proyecto** (no personal: el repo es público) y se pone en la config.
+
+### T-49 · Repaso adaptativo + Me cuestan — **✅ HECHO 2026-12-02**
+- [x] `srsAnswer` con estabilidad `s` y dificultad `d` por pregunta (RN-39); migra las cajas fijas. Config `reglas.repaso` (5 / 60 días / 3 fallos).
+- [x] "🧱 Me cuestan": filtro del banco, etiqueta en la tarjeta, consejo de Pacha (nunca dentro del Flash) y prioridad en el repaso del día (RN-39b).
+
+### T-50 · Tus preguntas del día + intercalado — **✅ HECHO 2026-12-02**
+- [x] La pregunta del día va primera dentro de "Tus preguntas del día" (y se marca hecha al terminar); la píldora suelta solo aparece cuando ya está hecha.
+- [x] Lo que fallas × lo que más toman (`failPriority`), nuevas con sorteo ponderado por peso y cobertura, todo intercalado (`interleaveBy`, RN-46). El Flash al azar también sale intercalado; el simulacro oficial no.
+
+### T-51 · ¿Qué tan lista estás? — **✅ HECHO 2026-12-02**
+- [x] Tarjeta en Progreso › Resumen: %, etiqueta, tendencia 7 días, 3 temas a reforzar (→ Flash), las que se resisten (→ Flash) (RN-47).
+- [x] Ajuste tras revisarla en pantalla: "practicado a fondo" = ≈ 2 exámenes del tema (mín. 10); 60 respondidas → 18 % (antes daba 43 %, demasiado optimista).
+- [x] Prueba `e2e_aprendizaje.js` 22/22; total **350/350**.
+
+### Pendiente por decisión de la usuaria
+- [ ] (5) "% de alumnas que acertó": requiere login/Supabase (fase 2).
+- [ ] (6) Explicaciones: requiere apoyo pedagógico.
+
 ---
 
 ## Changelog
+
+### v0.18.0 — 2026-12-02
+- ⚠️ Reportar pregunta (local + envío opcional a un contacto del proyecto), repaso adaptativo y "Me cuestan", "Tus preguntas del día" con la pregunta del día, fallas × peso e intercalado, y "¿Qué tan lista estás?" (T-48…T-51).
 
 ### v0.17.0 — 2026-12-02
 - **Tiempo por pregunta 50 s** (RN-08: 180 en 2 h 30 min); "tiempo estimado" sin cálculo; Flash, música, ritmo, certificación y simulacro oficial ajustados (T-47).

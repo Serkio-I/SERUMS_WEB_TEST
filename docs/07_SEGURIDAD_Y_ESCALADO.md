@@ -629,3 +629,4 @@ Esfuerzo: **S** = horas · **M** = 1–3 días · **L** = una semana o más.
 6. CAPTCHA en el login: ¿se acepta como excepción a la invariante 11 o no?
 7. Deep-link a ChatGPT en Premium: ¿con enunciado, solo con el tema o sin enlace?
 8. Contratar a un **contador** (RUC y régimen) y a un **abogado** (propiedad intelectual + T&C, privacidad y reembolsos) antes del primer cobro.
+9. **Reportes de preguntas (T-48): cómo te llegan solo a ti.** (a) Ahora: botón "Enviar" que abre WhatsApp o correo con el texto listo hacia un **contacto dedicado del proyecto** (no tu número personal: el repo es público), como excepción a la invariante 11; (b) Fase 2: tabla `reports` en Supabase con RLS (la alumna solo inserta, solo la cuenta admin lee) y panel para ti. Recomendación: (a) ya, (b) al lanzar el login. **Estado:** (a) programado (T-48b); falta que la usuaria cree el contacto del proyecto y se ponga en `js/config.js`.

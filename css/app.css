@@ -1094,3 +1094,43 @@ footer { display: none; }
 html[data-theme="dark"] .coach { color: #15131d; } html[data-theme="dark"] .coach b { color: #15131d; } html[data-theme="dark"] .coach-off { color: #15131d; }
 html[data-theme="dark"] .coach-ok { background: #15131d; color: var(--primary); }
 @media (prefers-reduced-motion: reduce) { .coach, .sheet { animation: none; } }
+
+/* ===== T-48: Reportar pregunta ===== */
+.q-report.on { background: var(--bad-soft, #fde8e8); border-color: #f3c2c2; color: var(--bad, #c62828); }
+.fl-report { margin-left: auto; padding: 3px 9px; font-size: .82rem; line-height: 1.2; }
+.rp-sub { margin: 2px 0 10px; font-weight: 700; color: var(--ink, var(--text)); }
+.rp-sub .muted { font-weight: 500; font-size: .85rem; }
+.rp-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.rp-chip { display: flex; align-items: center; gap: 8px; text-align: left; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-2, var(--text)); border-radius: 14px; padding: 10px; font-size: .8rem; font-weight: 700; line-height: 1.2; cursor: pointer; transition: transform .15s var(--ease-spring, ease), background .15s, border-color .15s; min-height: 52px; }
+.rp-chip .rp-ic { font-size: 1.2rem; flex: none; }
+.rp-chip:active { transform: scale(.96); }
+.rp-chip.on { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent); }
+.rp-note { width: 100%; box-sizing: border-box; border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 11px; font: inherit; font-size: .85rem; background: var(--surface); color: inherit; resize: vertical; margin-bottom: 10px; }
+.rp-send { width: 100%; border: 0; border-radius: 14px; padding: 13px; font-weight: 800; font-size: .95rem; color: #fff; background: var(--primary); cursor: pointer; }
+.rp-send:disabled { opacity: .45; cursor: default; }
+.rp-del { width: 100%; margin-top: 8px; }
+.rp-foot { font-size: .74rem; margin: 10px 0 0; text-align: center; }
+.rp-list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.rp-row { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.rp-ics { font-size: 1rem; flex: none; letter-spacing: 1px; }
+.rp-what { flex: 1; font-size: .82rem; font-weight: 700; min-width: 0; }
+.rp-what small { display: block; font-weight: 500; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 339px) { .rp-chips { grid-template-columns: 1fr; } }
+
+/* ===== T-48b: Enviar reportes ===== */
+.rp-send-btn { border-color: var(--primary); color: var(--primary); font-weight: 800; }
+/* ===== T-51: ¿Qué tan lista estás? ===== */
+.ready-top { display: flex; align-items: center; gap: 14px; margin: 4px 0 10px; }
+.ready-pct { font-size: 2.4rem; line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums; }
+.ready-lab b { display: block; font-size: 1rem; }
+.ready-lab small { color: var(--text-light); font-size: .78rem; }
+.ready-cov { margin: 10px 0 4px; font-size: .86rem; }
+.ready-k { margin: 12px 0 6px; font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-light); }
+.ready-gap, .ready-leech { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 14px; padding: 9px 12px; margin-bottom: 6px; cursor: pointer; font: inherit; }
+.ready-gap { border-left: 4px solid var(--sc, var(--primary)); }
+.ready-gap .rg-t { flex: 1; min-width: 0; font-size: .86rem; }
+.ready-gap small { display: block; color: var(--text-light); font-size: .74rem; }
+.ready-gap .arrow, .ready-leech .arrow { margin-left: auto; color: var(--primary); font-weight: 800; }
+.ready-leech { background: var(--warn-soft); border-color: #f0d9a8; font-size: .86rem; }
+.ready-note { font-size: .72rem; margin: 8px 0 0; }

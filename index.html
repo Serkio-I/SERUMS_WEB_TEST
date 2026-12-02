@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Pacha Med">
   <title>Banco de preguntas · Salud Ocupacional y ENAM · Medicina Humana Perú</title>
-  <link rel="stylesheet" href="css/app.css?v=0.17.0">
+  <link rel="stylesheet" href="css/app.css?v=0.18.0">
 </head>
 <body>
   <div class="container">
@@ -272,6 +272,10 @@
         <div class="avatar" id="companionAvatar">🩺</div>
         <p id="companionText">Crea tu plan y te ayudo a cumplirlo día a día.</p>
       </div>
+      <div class="card ready-card" id="readyCard" data-ptab-panel="resumen">
+        <h2>¿Qué tan lista estás?</h2>
+        <div id="readyBody"></div>
+      </div>
       <button type="button" class="notebook-btn" id="notebookBtn" data-ptab-panel="resumen"><span class="nbb-ic">📓</span><span><b>Mi cuaderno de errores</b><small>Falladas, dudadas, guardadas y tus notas · para imprimir o PDF</small></span><span class="arrow">→</span></button>
       <button type="button" class="study-recap" id="studyRecapBtn" data-ptab-panel="resumen"><span class="sr-k">✨ Mi Recap</span><span class="sr-t">Tu resumen de estudio en historias para compartir</span><span class="arrow">→</span></button>
       <div class="card" data-ptab-panel="resumen">
@@ -385,6 +389,18 @@
         <p class="muted">Los consejos aparecen una sola vez, la primera vez que ves cada función.</p>
         <button type="button" class="btn-ghost" id="hintsReset">💡 Volver a ver los consejos</button>
       </div>
+      <div class="card" data-ptab-panel="ajustes" id="reportsCard">
+        <h2>⚠️ Mis reportes</h2>
+        <p class="muted" id="reportsInfo"></p>
+        <div class="rp-list" id="reportsList"></div>
+        <div class="rp-actions" id="reportsActions" hidden>
+          <button type="button" class="btn-ghost rp-send-btn" id="reportsMail" hidden>✉️ Enviar por correo</button>
+          <button type="button" class="btn-ghost rp-send-btn" id="reportsWa" hidden>💬 Enviar por WhatsApp</button>
+          <button type="button" class="btn-ghost" id="reportsCopy">📋 Copiar</button>
+          <button type="button" class="btn-ghost" id="reportsDownload">⬇️ Descargar archivo</button>
+          <button type="button" class="btn-ghost" id="reportsClear">✔ Ya los envié</button>
+        </div>
+      </div>
       <div class="card" data-ptab-panel="ajustes">
         <h2>Respaldo y datos</h2>
         <p class="backup-info" id="backupInfo"></p>
@@ -466,8 +482,8 @@
     Banco de preguntas · Salud Ocupacional (SERUMS/ENCAPS) y ENAM · Fuentes: MINSA (gob.pe) y ASPEFAM · Actualizado 2026-12-01
   </footer>
 
-  <script src="datos/banco.js?v=0.17.0"></script>
-  <script src="js/config.js?v=0.17.0"></script>
-  <script src="js/app.js?v=0.17.0"></script>
+  <script src="datos/banco.js?v=0.18.0"></script>
+  <script src="js/config.js?v=0.18.0"></script>
+  <script src="js/app.js?v=0.18.0"></script>
 </body>
 </html>

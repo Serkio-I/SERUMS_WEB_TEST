@@ -801,6 +801,7 @@
       if (ev.target.closest(".pg-pos")) { openBankMap(); return; }
       if (cardEl && ev.target.closest(".q-next")) { goToNextCard(cardEl); return; }
       const unmarkB = ev.target.closest(".q-unmark");
+      if (cardEl && ev.target.closest(".q-report")) { openReportSheet(cardEl._exam, cardEl._q, function () { paintCardTools(cardEl); }); return; } // T-48
       if (cardEl && !cardEl._sinClave && handleCardTool(ev, cardEl)) return;
       if ((!optEl && !unmarkB) || !cardEl) return;
       const q = cardEl._q;
@@ -1269,7 +1270,12 @@
       if (!pool.length) { showToast("No hay preguntas con ese filtro. Prueba con otro examen o tema.", "bad"); return; }
       if (n > pool.length) showToast("Solo hay " + pool.length + " preguntas disponibles: tu Flash será de " + pool.length + ".", "bad");
       const count = Math.min(n, pool.length);
-      const chosen = flashShuffle(pool).slice(0, count);
+      let chosen;
+      if (flash.keysOverride && flash.keepOrder) chosen = pool.slice(0, count); // T-50: las preguntas del día ya vienen ordenadas
+      else {
+        chosen = flashShuffle(pool).slice(0, count);
+        if (!flash.real) chosen = interleaveBy(chosen, function (it) { return it.tema; }); // T-50 intercalado (RN-46)
+      }
       flash.n = count;
       flash.items = chosen;
       flash.idx = 0;
@@ -1308,6 +1314,10 @@
       tag.textContent = EXAM_LABELS[item.exam] ? EXAM_LABELS[item.exam].label : item.exam;
       head.appendChild(num);
       head.appendChild(tag);
+      const rep = document.createElement("button");
+      rep.type = "button"; rep.className = "q-tool q-report fl-report"; rep.title = "Reportar un error en esta pregunta"; rep.setAttribute("aria-label", "Reportar pregunta");
+      head.appendChild(rep);
+      paintReportBtn(rep, item.exam, q.n);
       card.appendChild(head);
       const qt = document.createElement("div");
       qt.className = "q-text";
@@ -1599,8 +1609,11 @@
       flushToastQueue();
       if (flash.session) {
         flash.session = false;
-        const ps = loadProfile(); ps.sessionDone = todayISO() + ":" + activeArea; saveProfile(ps);
-        showToast("🎯 ¡Sesión de hoy completa! " + okCount + " de " + total + ". Pacha está orgullosa.", "gold");
+        const ps = loadProfile(); ps.sessionDone = todayISO() + ":" + activeArea;
+        if (flash.sessionQod) ps.qod = todayISO() + ":" + activeArea; // la pregunta del día iba primera
+        flash.sessionQod = null;
+        saveProfile(ps);
+        showToast("🎯 ¡Preguntas del día completas! " + okCount + " de " + total + ". Pacha está orgullosa.", "gold");
         setTimeout(fxCelebrate, 500);
         renderTodayStrip();
       }
@@ -1623,7 +1636,7 @@
       flash.topic = null; flash.topics = [];
       flash.cert = null;
       flash.offArea = null;
-      flash.keysOverride = null;
+      flash.keysOverride = null; flash.keepOrder = false; flash.sessionQod = null;
       flash.real = false; flash.flags = {}; flash.qod = false; flash.session = false;
       flashRenderConfig();
       flashRenderTopics();
@@ -1632,7 +1645,7 @@
     function flashResetAll() {
       flash.phase = "config";
       flash.offArea = null;
-      flash.keysOverride = null;
+      flash.keysOverride = null; flash.keepOrder = false; flash.sessionQod = null;
       flash.real = false; flash.flags = {}; flash.qod = false; flash.session = false;
       flash.n = 20;
       flash.exams = [];
@@ -1672,6 +1685,8 @@
       b.addEventListener("click", function () { flash.n = parseInt(b.getAttribute("data-n"), 10) || 20; flashRenderConfig(); });
     });
     document.getElementById("flashCardHost").addEventListener("click", function (ev) {
+      const repB = ev.target.closest(".q-report");
+      if (repB) { const it = flash.items[flash.idx]; if (it) openReportSheet(it.exam, it.q, function () { paintReportBtn(repB, it.exam, it.q.n); }); return; } // T-48
       const optEl = ev.target.closest(".opt.flash-opt");
       if (!optEl) return;
       const host = document.getElementById("flashCardHost");
@@ -2665,13 +2680,13 @@
           '<span>Camino a ' + escapeHtml(fav) + (fs ? ' · <b>' + SPEC_LEVELS[fs.level].name + '</b>' : '') + '</span></button>';
       }
       const qodK = qodPick(activeArea);
-      const qodPill = !qodK ? "" : (qodDone()
+      let qodPill = !qodK ? "" : (qodDone()
         ? '<div class="qod-pill done">🌟 Pregunta del día: ¡hecha! Vuelve mañana.</div>'
         : '<button type="button" class="qod-pill" id="qodPill">🌟 <b>Pregunta del día</b> · 1 minuto <span class="arrow">→</span></button>');
       const dueN = reviewDueKeys(activeArea).length;
       const duePill = dueN ? '<button type="button" class="due-pill" id="duePill">🔁 <b>' + dueN + '</b> ' + (dueN === 1 ? "pregunta" : "preguntas") + ' para repasar hoy <span class="arrow">→</span></button>' : "";
       const ctaTxt = (day && day.target > 0 && q < day.target) ? "Hacer mis " + (day.target - q) + " de hoy" : (q > 0 ? "Seguir donde quedé" : "Empezar a practicar");
-      // T-31: cuenta regresiva + "Mi sesión de hoy" como acción principal
+      // T-31/T-50: cuenta regresiva + "Tus preguntas del día" como acción principal
       const exName = activeArea === "enam" ? "ENAM" : "SERUMS";
       const dLeft = daysLeft(activeArea);
       const countdown = dLeft === null
@@ -2682,13 +2697,16 @@
         const ss = todaySession();
         const pp = ss.parts;
         const bits = [];
-        if (pp.due) bits.push(pp.due + " de repaso");
-        if (pp.weak) bits.push(pp.weak + " de lo que más toman" + (pp.weakLabels.length ? " (" + pp.weakLabels.slice(0, 2).join(", ") + (pp.weakLabels.length > 2 ? "…" : "") + ")" : ""));
+        const qodIn = pp.qod && !qodDone();
+        if (qodIn) bits.push("🌟 la pregunta del día");
+        if (pp.due) bits.push(pp.due + " de repaso" + (pp.leech ? " (" + pp.leech + " que te cuestan)" : ""));
+        if (pp.weak) bits.push(pp.weak + " de lo que fallas y más toman" + (pp.weakLabels.length ? " (" + pp.weakLabels.slice(0, 2).join(", ") + (pp.weakLabels.length > 2 ? "…" : "") + ")" : ""));
         if (pp.fresh) bits.push(pp.fresh + " nuevas");
-        sessHTML = '<button type="button" class="session-cta" id="sessionCta"><span class="sc-k">🎯 Mi sesión de hoy · ' + ss.keys.length + ' preguntas</span><span class="sc-t">' + escapeHtml(bits.join(" · ")) + '</span><span class="arrow">→</span></button>' +
+        if (qodIn) qodPill = ""; // T-50: la pregunta del día va dentro de tus preguntas del día
+        sessHTML = '<button type="button" class="session-cta" id="sessionCta"><span class="sc-k">🎯 Tus preguntas del día · ' + ss.keys.length + '</span><span class="sc-t">' + escapeHtml(bits.join(" · ")) + '</span><span class="arrow">→</span></button>' +
           '<div class="session-alt"><button type="button" id="sessionSize">Cambiar a ' + nextSessionSize(ss.size) + '</button> · <button type="button" id="heroCta">o ' + escapeHtml(ctaTxt.toLowerCase()) + '</button></div>';
       } else {
-        sessHTML = '<div class="session-done">✅ Sesión de hoy completa. ¡Bien!</div>' +
+        sessHTML = '<div class="session-done">✅ Preguntas del día completas. ¡Bien!</div>' +
           '<button type="button" class="hero-cta" id="heroCta">' + escapeHtml(ctaTxt) + ' <span class="arrow">→</span></button>';
       }
       host.innerHTML = '<div class="hero-row">' + mascotHTML(p) +
@@ -2735,6 +2753,7 @@
       const edi = document.getElementById("examDateInput");
       if (edi) { edi.value = examDateOf(activeArea) || ""; setText("examDateLabel", "Fecha de tu " + (activeArea === "enam" ? "ENAM" : "SERUMS")); }
       renderProjection();
+      renderReadiness(); // T-51
       renderHistory();
       renderPace();
       renderCloset();
@@ -2911,9 +2930,19 @@
 
     // ===================== Estudio inteligente (T-27): repaso espaciado, dudas, guardadas, notas, filtros, respaldo =====================
     // serums_review = { "EXAM:N": { box, due, lapses, mastered, doubt, star, note, last, snap } }
-    // box 1..5 = cajas de repaso (vuelve a los 1, 3, 7, 21, 60 días); acertar en la caja 5 = dominada.
+    // box = nº de repasos seguidos (0 = fuera del repaso); s = días hasta el próximo; d = dificultad 1–10 (T-49, RN-39).
     const REVIEW_KEY = "serums_review";
-    const SRS_DAYS = APP_CONFIG.reglas.repasoDias; // RN-39
+    // T-49 (RN-39): repaso ADAPTATIVO. Cada pregunta guarda su estabilidad s (días) y su dificultad d (1–10).
+    // Fallar: s = 1 y d sube. Dudar: intervalo ×1,2 y d sube un poco. Acertar: el intervalo crece ×(1,4 … 3,0) según lo fácil que te resulte.
+    const SRS = APP_CONFIG.reglas.repaso;
+    const SRS_LEGACY_DAYS = [1, 3, 7, 21, 60]; // para migrar lo guardado con cajas fijas (≤ v0.17)
+    function srsClampD(d) { return Math.max(1, Math.min(10, Math.round(d * 10) / 10)); }
+    function srsInit(r) {
+      if (r.d == null) r.d = srsClampD(SRS.dificultadInicial + 1.5 * (r.lapses || 0));
+      if (r.s == null && r.box) r.s = SRS_LEGACY_DAYS[Math.min(r.box, SRS_LEGACY_DAYS.length) - 1];
+      return r;
+    }
+    function isLeech(r) { return !!(r && (r.lapses || 0) >= SRS.meCuesta && !(r.mastered && !r.box)); }
     let REVIEW_CACHE = null;
     function loadReview() {
       if (REVIEW_CACHE) return REVIEW_CACHE;
@@ -2937,16 +2966,28 @@
       const t = todayISO();
       let r = Object.assign({}, rv[key] || {});
       if (r.last === t && r.snap) r = Object.assign(r, r.snap);
-      const snap = { box: r.box || 0, due: r.due || null, lapses: r.lapses || 0, mastered: r.mastered || null };
-      if (!ok) { r.box = 1; r.due = srsDueIn(1); r.lapses = (r.lapses || 0) + 1; r.mastered = null; }
-      else if (doubt) { r.box = Math.max(1, Math.min(r.box || 1, 2)); r.due = srsDueIn(1); r.mastered = null; }
-      else if (r.box) {
-        if (r.box >= SRS_DAYS.length) { r.box = 0; r.due = null; r.mastered = t; }
-        else { r.due = srsDueIn(SRS_DAYS[r.box]); r.box = r.box + 1; }
+      srsInit(r);
+      const snap = { box: r.box || 0, due: r.due || null, lapses: r.lapses || 0, mastered: r.mastered || null, s: r.s == null ? null : r.s, d: r.d };
+      const wasLeech = isLeech(r);
+      if (!ok) { r.box = 1; r.s = 1; r.d = srsClampD(r.d + 1.5); r.due = srsDueIn(1); r.lapses = (r.lapses || 0) + 1; r.mastered = null; }
+      else if (doubt) {
+        const ns = Math.max(1, Math.round((r.s || 0) * 1.2));
+        r.box = Math.max(1, Math.min(r.box || 1, 2)); r.s = ns; r.d = srsClampD(r.d + 0.6); r.due = srsDueIn(ns); r.mastered = null;
+      } else if (r.box) {
+        r.d = srsClampD(r.d - 0.4);
+        const f = 1.4 + 1.6 * (10 - r.d) / 9;
+        const ns = Math.max((r.s || 1) + 1, Math.round((r.s || 1) * f));
+        r.s = ns;
+        if (ns >= SRS.dominadaDias) { r.box = 0; r.due = null; r.mastered = t; }
+        else { r.due = srsDueIn(ns); r.box = r.box + 1; }
       }
       r.last = t; r.snap = snap;
       if (rvKeep(r)) rv[key] = r; else delete rv[key];
       saveReview(rv);
+      // En el Flash no se revela nada hasta el final: el aviso solo sale fuera del examen.
+      if (!wasLeech && isLeech(r) && flash.phase !== "exam")
+        showToast("🧱 Esta ya se te resistió " + r.lapses + " veces. Escribe la clave con tus palabras en 📝 Nota: así se fija. La verás en «Me cuestan».", "info", { tag: "leech", force: true });
+      return r;
     }
     function srsUndo(key) {
       const rv = loadReview();
@@ -2973,6 +3014,7 @@
       { id: "pend", label: "Sin responder" },
       { id: "bad", label: "❌ Falladas" },
       { id: "doubt", label: "🤔 Dudadas" },
+      { id: "leech", label: "🧱 Me cuestan" },
       { id: "star", label: "⭐ Guardadas" },
       { id: "due", label: "🔁 Para repasar hoy" }
     ];
@@ -2983,6 +3025,7 @@
         if (f === "pend") return !(m && m.picked);
         if (f === "bad") return !!(m && m.picked && m.picked !== q.ans.letra);
         if (f === "doubt") return !!(r && r.doubt);
+        if (f === "leech") return isLeech(r);
         if (f === "star") return !!(r && r.star);
         if (f === "due") return !!(r && r.box && r.due && r.due <= t);
         return true;
@@ -3032,7 +3075,22 @@
       if (t) t.scrollIntoView({ behavior: fxReduced() ? "auto" : "smooth", block: "start" });
     }
     // Flash con una lista fija de preguntas (repaso)
-    function startKeysFlash(keys, label, nWanted) {
+    // T-50 (RN-46): intercalado. Ordena para que no salgan dos seguidas del mismo tema cuando se puede
+    // (mezclar temas obliga a reconocer qué te están preguntando, como en el examen real).
+    function interleaveBy(arr, keyFn) {
+      const groups = {}, order = [];
+      arr.forEach(function (x) { const g = keyFn(x) || "?"; if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(x); });
+      const out = [];
+      let last = null;
+      while (out.length < arr.length) {
+        let best = null;
+        order.forEach(function (g) { if (groups[g].length && g !== last && (best === null || groups[g].length > groups[best].length)) best = g; });
+        if (best === null) best = last;
+        out.push(groups[best].shift()); last = best;
+      }
+      return out;
+    }
+    function startKeysFlash(keys, label, nWanted, opts) {
       const idx = qIndex();
       const items = keys.filter(function (k) { return idx[k]; });
       if (!items.length) { showToast("No hay preguntas para repasar."); return; }
@@ -3041,6 +3099,7 @@
       const btn = document.querySelector('.mode-btn[data-mode="flash"]');
       if (btn) btn.click();
       flash.keysOverride = items;
+      flash.keepOrder = !!(opts && opts.keepOrder);
       flash.n = Math.min(items.length, nWanted || 30);
       flashSetPhase("config"); flashRenderConfig();
       flashStart();
@@ -3058,13 +3117,14 @@
       if (db) { db.classList.toggle("on", !!r.doubt); db.setAttribute("aria-pressed", r.doubt ? "true" : "false"); }
       const nb = card.querySelector(".q-note-btn");
       if (nb) nb.classList.toggle("on", !!r.note);
+      paintReportBtn(card.querySelector(".q-report"), card._exam, card._q.n);
       const box = card.querySelector(".q-note");
       if (box) { box.hidden = !r.note; box.textContent = r.note ? "📝 " + r.note : ""; }
       const lv = card.querySelector(".q-srs");
       if (lv) {
         let txt = "";
         if (r.mastered && !r.box) txt = "✅ Dominada";
-        else if (r.box) txt = "🔁 Repaso " + (r.due <= todayISO() ? "hoy" : "el " + fmtShortDate(r.due));
+        else if (r.box) txt = (isLeech(r) ? "🧱 Te cuesta · " : "") + "🔁 Repaso " + (r.due <= todayISO() ? "hoy" : "el " + fmtShortDate(r.due));
         lv.textContent = txt; lv.hidden = !txt;
       }
     }
@@ -3074,6 +3134,7 @@
       row.innerHTML = '<button type="button" class="q-tool q-listen" title="Escuchar la pregunta (voz del celular, sin internet)">🔊</button>' +
         '<button type="button" class="q-tool q-doubt" title="Marca si respondiste con duda: volverá en el repaso">🤔 La dudé</button>' +
         '<button type="button" class="q-tool q-note-btn" title="Escribe una nota tuya para esta pregunta">📝 Nota</button>' +
+        '<button type="button" class="q-tool q-report" title="¿Viste un error? Repórtalo en un toque">⚠️ Reportar</button>' +
         '<span class="q-srs" hidden></span>';
       card.appendChild(row);
       const note = document.createElement("div");
@@ -3128,6 +3189,210 @@
     function refreshBankViewCounts() {
       if (typeof RENDER_Q !== "undefined" && RENDER_Q.base) renderBankViews(RENDER_Q.base);
       renderTodayStrip();
+    }
+
+    // ===================== T-51: ¿Qué tan lista estás? (RN-47) =====================
+    // Por tema: acierto (con prior) × cuánto lo has practicado (lleno con ≈ 2 exámenes de ese tema, mín. 10), ponderado por cuánto sale en los oficiales.
+    function readiness(area) {
+      const F = officialFreq(area);
+      let num = 0, den = 0;
+      F.list.forEach(function (G) { if (!G.keys.length) return; num += G.perExam * G.ready; den += G.perExam; });
+      const top = F.list.filter(function (G) { return G.keys.length; }).sort(function (a, b) { return b.perExam - a.perExam; }).slice(0, 12);
+      const covTop = top.filter(function (G) { return G.answered >= G.target; }).length;
+      const gaps = F.list.filter(function (G) { return G.keys.length >= 3; })
+        .sort(function (a, b) { return b.perExam * (1 - b.ready) - a.perExam * (1 - a.ready); }).slice(0, 3);
+      return { pct: den ? num / den : 0, covTop: covTop, nTop: top.length, gaps: gaps };
+    }
+    function readyLabel(pc) { return pc >= 75 ? "Lista para el examen" : pc >= 60 ? "Casi lista" : pc >= 40 ? "En camino" : pc >= 15 ? "Calentando motores" : "Recién empezando"; }
+    function leechKeys(area) {
+      const rv = loadReview(), idx = qIndex();
+      return Object.keys(rv).filter(function (k) { return isLeech(rv[k]) && idx[k] && AREAS[area].match(examOfKey(k)); });
+    }
+    function renderReadiness() {
+      const host = document.getElementById("readyBody");
+      if (!host) return;
+      const R = readiness(activeArea);
+      const pc = Math.round(R.pct * 100);
+      const prof = loadProfile();
+      const H = prof.readyHist || (prof.readyHist = {});
+      const h = H[activeArea] || (H[activeArea] = {});
+      const t = todayISO();
+      if (h[t] !== pc) { h[t] = pc; const ks = Object.keys(h).sort(); while (ks.length > 120) delete h[ks.shift()]; saveProfile(prof); }
+      const past = Object.keys(h).sort().filter(function (d) { return d <= srsDueIn(-7); }).pop();
+      const delta = past ? pc - h[past] : null;
+      const lk = leechKeys(activeArea).length;
+      host.innerHTML =
+        '<div class="ready-top"><b class="ready-pct pct ' + pctLevel(pc) + '">' + pc + '%</b><span class="ready-lab"><b>' + readyLabel(pc) + "</b><small>" +
+        (delta === null ? "Tu tendencia aparece en una semana." : (delta >= 0 ? "▲ +" + delta : "▼ " + delta) + " puntos vs. hace 7 días") + "</small></span></div>" +
+        progressBarHTML(pc) +
+        '<p class="ready-cov">Has practicado a fondo <b>' + R.covTop + " de " + R.nTop + "</b> temas que más toman.</p>" +
+        (R.gaps.length ? '<p class="ready-k">Te falta reforzar</p>' + R.gaps.map(function (G) {
+          return '<button type="button" class="ready-gap" data-group="' + escapeHtml(G.group) + '" style="--sc:' + (SPEC_ART[G.tema] || SPEC_ART.General).c + '">' + specArt(G.tema, "sm") +
+            '<span class="rg-t"><b>' + escapeHtml(G.group) + "</b><small>Sale ≈ " + G.perExam.toFixed(1) + " por examen · " +
+            (G.answered ? "aciertas " + Math.round(G.correct / G.answered * 100) + "% de " + G.answered : "aún no la practicas") + '</small></span><span class="arrow">→</span></button>';
+        }).join("") : "") +
+        (lk ? '<button type="button" class="ready-leech" id="readyLeech">🧱 <b>' + lk + "</b> " + (lk === 1 ? "pregunta se te resiste" : "preguntas se te resisten") + ' · practícalas <span class="arrow">→</span></button>' : "") +
+        '<p class="muted ready-note">Combina cuánto aciertas y cuánto has practicado de cada tema con su peso real en los exámenes oficiales. Es una guía para estudiar, no una nota oficial.</p>';
+    }
+    function bindReadiness() {
+      const card = document.getElementById("readyCard");
+      if (!card) return;
+      card.addEventListener("click", function (ev) {
+        const g = ev.target.closest(".ready-gap");
+        if (g) { startGroupFlash(g.dataset.group); return; }
+        if (ev.target.closest("#readyLeech")) startKeysFlash(flashShuffle(leechKeys(activeArea)), "🧱 Me cuestan");
+      });
+    }
+
+    // ===================== T-48: Reportar pregunta (local: nada sale de la app) =====================
+    const REPORTS_KEY = "serums_reports";
+    const REPORT_TYPES = [
+      ["clave", "❌", "La clave está mal"],
+      ["redaccion", "✏️", "Error de redacción o tipeo"],
+      ["faltan", "🧩", "Faltan datos o una imagen"],
+      ["opciones", "🔀", "Opciones repetidas o cortadas"],
+      ["desactualizada", "📅", "Desactualizada (norma nueva)"],
+      ["otra", "💬", "Otra cosa"]
+    ];
+    function loadReports() {
+      try { const r = JSON.parse(localStorage.getItem(REPORTS_KEY) || "{}"); return r && typeof r === "object" && !Array.isArray(r) ? r : {}; } catch (e) { return {}; }
+    }
+    function saveReports(r) { try { localStorage.setItem(REPORTS_KEY, JSON.stringify(r)); } catch (e) {} }
+    function isReported(exam, n) { return !!loadReports()[exam + ":" + n]; }
+    function reportTypeInfo(id) { for (let i = 0; i < REPORT_TYPES.length; i++) if (REPORT_TYPES[i][0] === id) return REPORT_TYPES[i]; return null; }
+    function openReportSheet(exam, q, onDone) {
+      const key = exam + ":" + q.n;
+      const prev = loadReports()[key] || null;
+      const chosen = {};
+      ((prev && prev.tipos) || []).forEach(function (t) { chosen[t] = true; });
+      const lab = EXAM_LABELS[exam] ? EXAM_LABELS[exam].label : exam;
+      const html = '<div class="sheet-grab"></div><div class="sheet-head"><b>⚠️ Reportar pregunta</b><button type="button" class="q-tool" data-close>Cerrar ✕</button></div>' +
+        '<p class="rp-sub">' + escapeHtml(lab) + " · P. " + q.n + "<br><span class=\"muted\">¿Qué viste? Toca una o varias.</span></p>" +
+        '<div class="rp-chips">' + REPORT_TYPES.map(function (t) {
+          return '<button type="button" class="rp-chip' + (chosen[t[0]] ? " on" : "") + '" data-rt="' + t[0] + '" aria-pressed="' + (chosen[t[0]] ? "true" : "false") + '"><span class="rp-ic">' + t[1] + "</span>" + t[2] + "</button>";
+        }).join("") + "</div>" +
+        '<textarea class="rp-note" maxlength="300" rows="2" placeholder="Cuéntanos más (opcional). Ej: según la NTS 213 la correcta es la C"></textarea>' +
+        '<button type="button" class="rp-send"' + (prev ? "" : " disabled") + ">" + (prev ? "Actualizar reporte" : "Guardar reporte") + "</button>" +
+        (prev ? '<button type="button" class="btn-ghost rp-del">Quitar mi reporte</button>' : "") +
+        '<p class="muted rp-foot">🔒 Se guarda solo en tu celular. En <b>Progreso › Ajustes › Mis reportes</b> nos los pasas con un toque.</p>';
+      openSheet(html, function (ev, close) {
+        const sh = document.getElementById("sheet");
+        const chip = ev.target.closest(".rp-chip");
+        if (chip) {
+          const on = !chip.classList.contains("on");
+          chip.classList.toggle("on", on); chip.setAttribute("aria-pressed", on ? "true" : "false");
+          fxHaptic(6);
+          sh.querySelector(".rp-send").disabled = !sh.querySelector(".rp-chip.on");
+          return;
+        }
+        if (ev.target.closest(".rp-send")) {
+          const tipos = Array.from(sh.querySelectorAll(".rp-chip.on")).map(function (b) { return b.dataset.rt; });
+          if (!tipos.length) return;
+          const all = loadReports();
+          all[key] = { tipos: tipos, nota: String(sh.querySelector(".rp-note").value || "").trim().slice(0, 300), fecha: todayISO(), app: APP_VERSION, banco: (typeof BANK_VERSION === "string" ? BANK_VERSION : null) };
+          saveReports(all);
+          close(); fxHaptic(14);
+          showToast("🙌 ¡Gracias! Pacha lo anotó. Así el banco queda impecable para todas.", "ok", { tag: "report", force: true });
+          renderReports(); if (onDone) onDone();
+          return;
+        }
+        if (ev.target.closest(".rp-del")) {
+          const all = loadReports(); delete all[key]; saveReports(all);
+          close(); showToast("Reporte quitado.", "info", { tag: "report" });
+          renderReports(); if (onDone) onDone();
+        }
+      });
+      const ta = document.querySelector("#sheet .rp-note");
+      if (ta && prev && prev.nota) ta.value = prev.nota;
+    }
+    function reportsRows() {
+      const all = loadReports(), idx = qIndex();
+      return Object.keys(all).map(function (k) {
+        const r = all[k], exam = examOfKey(k), n = k.slice(k.lastIndexOf(":") + 1), q = idx[k];
+        return { key: k, exam: exam, n: n, r: r, q: q, lab: EXAM_LABELS[exam] ? EXAM_LABELS[exam].label : exam };
+      }).sort(function (a, b) { return String(b.r.fecha || "").localeCompare(String(a.r.fecha || "")); });
+    }
+    function reportsText() {
+      const rows = reportsRows();
+      let t = "⚠️ Reportes de preguntas · Pacha Med " + APP_VERSION + " · banco " + (typeof BANK_VERSION === "string" ? BANK_VERSION : "—") + " · " + todayISO() + "\n";
+      rows.forEach(function (x, i) {
+        const tipos = (x.r.tipos || []).map(function (id) { const ti = reportTypeInfo(id); return ti ? ti[2] : id; }).join(", ");
+        t += "\n" + (i + 1) + ". " + x.lab + " · P. " + x.n + " [" + x.key + "] — " + tipos + (x.r.nota ? "\n   Nota: " + x.r.nota : "") +
+          (x.q ? "\n   «" + String(x.q.stem).slice(0, 90) + (String(x.q.stem).length > 90 ? "…" : "") + "» · clave en la app: " + x.q.ans.letra : "") + "\n";
+      });
+      return t;
+    }
+    function renderReports() {
+      const info = document.getElementById("reportsInfo"), list = document.getElementById("reportsList"), acts = document.getElementById("reportsActions");
+      if (!info || !list) return;
+      const rows = reportsRows();
+      if (acts) acts.hidden = !rows.length;
+      const C = reportsContact();
+      const bm = document.getElementById("reportsMail"), bw = document.getElementById("reportsWa");
+      if (bm) bm.hidden = !C.mail;
+      if (bw) bw.hidden = !C.wa;
+      if (!rows.length) { info.innerHTML = "Aún no reportas ninguna pregunta. Si ves un error, toca <b>⚠️ Reportar</b> en la pregunta: eliges qué pasa en un toque."; list.innerHTML = ""; return; }
+      info.innerHTML = "Tienes <b>" + rows.length + (rows.length === 1 ? " reporte" : " reportes") + "</b>. " + ((C.mail || C.wa) ? "Tócale <b>Enviar</b> y nos llegan directo: así corregimos el banco." : "Cópialos o descarga el archivo y envíalo por WhatsApp o correo: así corregimos el banco.");
+      list.innerHTML = rows.slice(0, 30).map(function (x) {
+        const ics = (x.r.tipos || []).map(function (id) { const ti = reportTypeInfo(id); return ti ? '<span title="' + ti[2] + '">' + ti[1] + "</span>" : ""; }).join("");
+        return '<div class="rp-row"><span class="rp-ics">' + ics + '</span><span class="rp-what">' + escapeHtml(x.lab) + " · P. " + escapeHtml(x.n) +
+          (x.r.nota ? "<small>" + escapeHtml(x.r.nota) + "</small>" : "") + '</span><button type="button" class="q-tool rp-x" data-k="' + escapeHtml(x.key) + '" title="Quitar">✕</button></div>';
+      }).join("") + (rows.length > 30 ? '<p class="muted">… y ' + (rows.length - 30) + " más (van completos al copiar o descargar).</p>" : "");
+    }
+    // T-48b: a quién le llegan los reportes (js/config.js → contacto). Vacío = no hay botón "Enviar".
+    function reportsContact() {
+      const c = (APP_CONFIG.contacto || {});
+      const mail = /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(c.reportesCorreo || "") ? c.reportesCorreo : "";
+      const wa = /^\d{8,15}$/.test(c.reportesWhatsApp || "") ? c.reportesWhatsApp : "";
+      return { mail: mail, wa: wa };
+    }
+    function copyText(t) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return copyTextFallback(t); });
+      return Promise.resolve(copyTextFallback(t));
+    }
+    function copyTextFallback(t) {
+      const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); return ok;
+    }
+    function bindReports() {
+      const card = document.getElementById("reportsCard");
+      if (!card) return;
+      card.addEventListener("click", function (ev) {
+        const x = ev.target.closest(".rp-x");
+        if (x) { const all = loadReports(); delete all[x.dataset.k]; saveReports(all); renderReports(); return; }
+        if (ev.target.closest("#reportsCopy")) {
+          copyText(reportsText()).then(function (ok) { showToast(ok ? "📋 Copiado. Pégalo en WhatsApp o en un correo." : "No se pudo copiar: usa «Descargar archivo».", ok ? "ok" : "info", { tag: "report", force: true }); });
+        } else if (ev.target.closest("#reportsDownload")) {
+          const payload = { tipo: "pacha-med-reportes", app: APP_VERSION, banco: (typeof BANK_VERSION === "string" ? BANK_VERSION : null), fecha: todayISO(),
+            reportes: reportsRows().map(function (x) { return { examen: x.exam, n: parseInt(x.n, 10), tipos: x.r.tipos, nota: x.r.nota || "", fecha: x.r.fecha, app: x.r.app, banco: x.r.banco, clave_app: x.q ? x.q.ans.letra : null }; }) };
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" }));
+          a.download = "pacha-med-reportes-" + todayISO() + ".json";
+          document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        } else if (ev.target.closest("#reportsMail") || ev.target.closest("#reportsWa")) {
+          const C = reportsContact();
+          const full = reportsText();
+          const body = full.length > 1800 ? full.slice(0, 1800) + "\n… (lista completa: descarga el archivo y adjúntalo)" : full;
+          const url = ev.target.closest("#reportsMail")
+            ? "mailto:" + C.mail + "?subject=" + encodeURIComponent("Reporte de preguntas · Pacha Med " + APP_VERSION) + "&body=" + encodeURIComponent(body)
+            : "https://wa.me/" + C.wa + "?text=" + encodeURIComponent(body);
+          const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+          document.body.appendChild(a); a.click(); a.remove();
+        } else if (ev.target.closest("#reportsClear")) {
+          if (!confirm("¿Ya enviaste tus reportes? Se borran de esta lista (tus marcas y tu avance no se tocan).")) return;
+          saveReports({}); renderReports();
+          document.querySelectorAll(".q-report.on").forEach(function (b) { b.classList.remove("on"); b.textContent = b.classList.contains("fl-report") ? "⚠️" : "⚠️ Reportar"; });
+          showToast("Listo, lista limpia. ¡Gracias por ayudar!", "ok", { tag: "report" });
+        }
+      });
+      renderReports();
+    }
+    function paintReportBtn(btn, exam, n) {
+      if (!btn) return;
+      const on = isReported(exam, n);
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.textContent = btn.classList.contains("fl-report") ? "⚠️" : (on ? "⚠️ Reportada" : "⚠️ Reportar");
     }
 
     // ---- Respaldo de todo el avance (T-27) ----
@@ -3334,7 +3599,7 @@
         '<span class="proj-v"><b class="pct ' + pctLevel(pc) + '">≈ ' + Math.round(r.pct * r.total) + "/" + r.total + "</b> · " + pc + "% · ≈ " + (r.pct * 20).toFixed(1) + "/20</span>" +
         '<span class="proj-n">Estimación con tus ' + r.ans + " respuestas y el peso oficial de cada área. No es una nota oficial: mientras más practiques, más exacta.</span>";
     }
-    const SESSION_KIND = { sesion: "🎯 Sesión de hoy", flash: "⚡ Flash", oficial: "🎓 Simulacro oficial", repaso: "🔁 Repaso", cert: "🏅 Certificación", tema: "🎯 Por tema" };
+    const SESSION_KIND = { sesion: "🎯 Preguntas del día", flash: "⚡ Flash", oficial: "🎓 Simulacro oficial", repaso: "🔁 Repaso", cert: "🏅 Certificación", tema: "🎯 Por tema" };
     function renderHistory() {
       const host = document.getElementById("historyList");
       const chart = document.getElementById("historyChart");
@@ -3398,6 +3663,7 @@
       // Atajos de teclado en el Flash (laptop): A–D o 1–4 eligen, Enter/→ siguiente, ← anterior (simulacro oficial)
       document.addEventListener("keydown", function (ev) {
         if (flash.phase !== "exam" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        if (document.getElementById("sheet")) return; // T-48: con una hoja abierta (p. ej. Reportar) el teclado no responde la pregunta
         const tag = (ev.target && ev.target.tagName) || "";
         if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
         const k = ev.key.toLowerCase();
@@ -3673,7 +3939,7 @@
       if (sr) sr.addEventListener("click", function () { openRecap("estudio"); });
     }
 
-    // ===================== T-31: "Lo que más toman" (frecuencia real en exámenes oficiales) + "Mi sesión de hoy" =====================
+    // ===================== T-31: "Lo que más toman" (frecuencia real en exámenes oficiales) + "Tus preguntas del día" (T-50) =====================
     function examYear(e) { const m = String(e).match(/(20\d\d)/); return m ? parseInt(m[1], 10) : 0; }
     // Agrupa por subárea oficial (ENAM) o por tema (SERUMS): en cuántos exámenes sale, cuántas preguntas por examen y tu dominio.
     let FREQ_CACHE = {};
@@ -3709,6 +3975,13 @@
         G.keys.forEach(function (k) { if (k in amap) { ans++; if (amap[k]) ok++; } });
         G.answered = ans; G.correct = ok; G.mastery = G.keys.length ? ok / G.keys.length : 0;
         G.priority = G.perExam * (1 - G.mastery);
+        // T-50/T-51: acierto con prior (no castiga ni premia con 1–2 respuestas), cobertura y "lista" por tema
+        G.acc = (ok + 1) / (ans + 2);
+        G.cov = G.keys.length ? ans / G.keys.length : 0;
+        G.failPriority = G.perExam * (1 - G.acc);
+        // "practicado a fondo" = el equivalente a 2 exámenes de ese tema (mínimo 10, máximo lo que hay en el banco)
+        G.target = Math.min(G.keys.length, Math.max(10, Math.round(2 * G.perExam)));
+        G.ready = G.keys.length ? G.acc * Math.min(1, ans / G.target) : 0;
       });
       return out;
     }
@@ -3741,7 +4014,7 @@
       const keys = flashShuffle(G.keys).sort(function (a, b) { return (a in seen ? (seen[a] ? 2 : 1) : 0) - (b in seen ? (seen[b] ? 2 : 1) : 0); });
       startKeysFlash(keys.slice(0, 10), group);
     }
-    // ---- Mi sesión de hoy ----
+    // ---- Tus preguntas del día (antes "Mi sesión de hoy") ----
     function examDateOf(area) {
       const prof = loadProfile();
       const d = (prof.examDates || {})[area];
@@ -3760,36 +4033,63 @@
       const p = loadProgress(), day = planDay(p, todayISO());
       return day && day.target > 0 ? Math.min(40, day.target) : 20;
     }
+    // T-50: "Tus preguntas del día" = la pregunta del día + repaso (primero las que te cuestan) + lo que FALLAS × lo que más toman
+    // + nuevas con más peso en los temas que más toman y menos has visto. Todo intercalado por tema (RN-46).
     function buildTodaySession(area, size) {
-      const seen = answerMap();
+      const seen = answerMap(), rvAll = loadReview(), idx = qIndex();
       const used = {};
       const take = function (arr, n) { const o = []; for (let i = 0; i < arr.length && o.length < n; i++) { if (!used[arr[i]]) { used[arr[i]] = 1; o.push(arr[i]); } } return o; };
-      const due = take(flashShuffle(reviewDueKeys(area)), Math.round(size * 0.4));
+      const parts = { qod: 0, due: 0, leech: 0, weak: 0, fresh: 0, weakLabels: [] };
+      const lead = [];
+      const qk = qodDone() ? null : qodPick(area);
+      if (qk) { used[qk] = 1; lead.push(qk); parts.qod = 1; }
+      const dueAll = flashShuffle(reviewDueKeys(area)).sort(function (a, b) { return (isLeech(rvAll[b]) ? 1 : 0) - (isLeech(rvAll[a]) ? 1 : 0); });
+      const due = take(dueAll, Math.round(size * 0.4));
+      parts.due = due.length;
+      parts.leech = due.filter(function (k) { return isLeech(rvAll[k]); }).length;
       const F = officialFreq(area);
       const dl = daysLeft(area);
       const nWeak = Math.round(size * (dl !== null && dl <= 30 ? 0.5 : 0.4)) + Math.max(0, Math.round(size * 0.4) - due.length);
-      const weakG = F.list.filter(function (G) { return G.keys.length >= 3; }).sort(function (a, b) { return b.priority - a.priority; }).slice(0, 3);
-      const weakPool = [];
-      weakG.forEach(function (G) {
-        flashShuffle(G.keys).filter(function (k) { return !(k in seen) || seen[k] === 0; }).forEach(function (k) { weakPool.push(k); });
+      const weakG = F.list.filter(function (G) { return G.answered >= 3 && G.keys.length >= 3; })
+        .sort(function (a, b) { return b.failPriority - a.failPriority; }).slice(0, 3);
+      // de cada tema flojo: primero las que fallaste, luego las no vistas; repartidas en ronda entre los 3 temas
+      const lists = weakG.map(function (G) {
+        const ks = flashShuffle(G.keys).filter(function (k) { return !(k in seen) || seen[k] === 0; });
+        return ks.filter(function (k) { return k in seen; }).concat(ks.filter(function (k) { return !(k in seen); }));
       });
-      // intercala los 3 grupos para que no salgan todas del mismo
-      weakPool.sort(function () { return Math.random() - .5; });
+      const weakPool = [];
+      for (let i = 0; lists.some(function (l) { return i < l.length; }); i++) lists.forEach(function (l) { if (i < l.length) weakPool.push(l[i]); });
       const weak = take(weakPool, nWeak);
-      const allNew = [];
-      officialExamsOf(area).forEach(function (e) { (EXAMES[e] || []).forEach(function (q) { const k = e + ":" + q.n; if (!(k in seen) && !(q.meta || {}).repetida_de) allNew.push(k); }); });
-      const fresh = take(flashShuffle(allNew), size - due.length - weak.length);
-      return {
-        date: todayISO(), area: area, size: size,
-        keys: flashShuffle(due.concat(weak, fresh)),
-        parts: { due: due.length, weak: weak.length, fresh: fresh.length, weakLabels: weakG.map(function (G) { return G.group; }) }
-      };
+      parts.weak = weak.length; parts.weakLabels = weakG.map(function (G) { return G.group; });
+      // nuevas: sorteo con más peso donde más toman y menos has visto
+      const nFresh = Math.max(0, size - lead.length - due.length - weak.length);
+      const pools = F.list.map(function (G) {
+        return { w: G.perExam * (1 - G.cov) + 0.02, ks: flashShuffle(G.keys.filter(function (k) { return !(k in seen) && !used[k]; })) };
+      }).filter(function (x) { return x.ks.length; });
+      const fresh = [];
+      while (fresh.length < nFresh && pools.length) {
+        let tot = 0; pools.forEach(function (x) { tot += x.w; });
+        let r = Math.random() * tot, i = 0;
+        for (; i < pools.length - 1; i++) { r -= pools[i].w; if (r <= 0) break; }
+        const k = pools[i].ks.pop();
+        if (!used[k]) { used[k] = 1; fresh.push(k); }
+        if (!pools[i].ks.length) pools.splice(i, 1);
+      }
+      if (fresh.length < nFresh) {
+        const allNew = [];
+        officialExamsOf(area).forEach(function (e) { (EXAMES[e] || []).forEach(function (q) { const k = e + ":" + q.n; if (!(k in seen) && !(q.meta || {}).repetida_de) allNew.push(k); }); });
+        take(flashShuffle(allNew), nFresh - fresh.length).forEach(function (k) { fresh.push(k); });
+      }
+      parts.fresh = fresh.length;
+      const topicKey = function (k) { const q = idx[k]; return q ? topicOf(examOfKey(k), q) : k; };
+      const rest = interleaveBy(flashShuffle(due.concat(weak, fresh)), topicKey);
+      return { v: 2, date: todayISO(), area: area, size: size, keys: lead.concat(rest), parts: parts };
     }
     function todaySession() {
       const prof = loadProfile();
       const s = prof.session;
       const size = sessionSize();
-      if (s && s.date === todayISO() && s.area === activeArea && s.size === size && s.keys && s.keys.length) return s;
+      if (s && s.v === 2 && s.date === todayISO() && s.area === activeArea && s.size === size && s.keys && s.keys.length) return s;
       const ns = buildTodaySession(activeArea, size);
       prof.session = ns; saveProfile(prof);
       return ns;
@@ -3798,8 +4098,9 @@
     function startTodaySession() {
       const s = todaySession();
       if (!s.keys.length) { showToast("¡Respondiste todo el banco oficial! Prueba un simulacro oficial.", "ok"); return; }
-      startKeysFlash(s.keys, "🎯 Tu sesión de hoy", s.keys.length);
+      startKeysFlash(s.keys, "🎯 Tus preguntas del día", s.keys.length, { keepOrder: true });
       flash.session = true;
+      flash.sessionQod = s.parts && s.parts.qod ? s.keys[0] : null;
     }
     function nextSessionSize(cur) {
       const steps = APP_CONFIG.ajustes.sesionTamanos;
@@ -3945,7 +4246,7 @@
         "DURATION:PT" + (parseInt(mins, 10) || 30) + "M",
         "RRULE:FREQ=DAILY",
         "SUMMARY:" + icsEscape("📚 Estudiar con Pacha · " + exName),
-        "DESCRIPTION:" + icsEscape("Tu sesión de hoy te espera en Pacha Med. Una pregunta ya es avance. 💪"),
+        "DESCRIPTION:" + icsEscape("Tus preguntas del día te esperan en Pacha Med. Una pregunta ya es avance. 💪"),
         "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEscape("Hora de estudiar con Pacha"), "TRIGGER:-PT0M", "END:VALARM",
         "END:VEVENT", "END:VCALENDAR", ""
       ].join("\r\n");
@@ -4769,6 +5070,8 @@
     }
     function bindCompact() {
       document.querySelectorAll("[data-seg-q]").forEach(function (el) { el.textContent = String(SEG_Q); }); // T-47
+      bindReports(); // T-48
+      bindReadiness(); // T-51
       const av = document.getElementById("appVersion");
       if (av) av.textContent = "Versión " + APP_VERSION + " · " + APP_BUILD + " · banco de " + Object.keys(EXAMES).reduce(function (a, e) { return a + EXAMES[e].length; }, 0) + " preguntas · huella del banco " + (typeof BANK_VERSION === "string" ? BANK_VERSION : "—");
       let t0 = "resumen";
@@ -4833,12 +5136,12 @@
     const HINTS = [
       ["area", "#areaSwitch", "Aquí cambias de examen: <b>Salud Ocupacional</b> (SERUMS) o <b>ENAM</b>. Tu avance de cada uno se guarda por separado."],
       ["nooficial", "#noOficialBadge", "ASPEFAM no publica clave. Estas respuestas son <b>elaboradas, no oficiales</b>: úsalas para practicar y contrástalas si dudas. Tócame para leer más."],
-      ["sesion", "#sessionCta", "Tu <b>sesión de hoy</b> ya está armada: repaso, lo que más toman y preguntas nuevas. Un toque y empiezas."],
+      ["sesion", "#sessionCta", "Tus <b>preguntas del día</b> ya están armadas: la pregunta del día, tu repaso, lo que fallas y lo que más toman, todo mezclado. Un toque y empiezas."],
       ["modos", "#modeSwitch", "<b>Práctica libre</b>: recorre los exámenes, ves la respuesta al toque y puedes desmarcar para reintentar. <b>Flash</b>: preguntas al azar con ≈ " + SEG_Q + " s cada una y respuesta definitiva, como en el examen."],
       ["responder", "#bankContent .q-card .opts", "Toca una opción y te digo al instante si está bien. Tu respuesta <b>queda fija</b>; para cambiarla usa <b>↺ Desmarcar</b>.", function () { return nMarks() === 0; }],
       ["pager", "#bankPager", "Pasa de pregunta con <b>←  →</b> o deslizando el dedo. Toca el número para abrir el <b>🗺 Mapa</b> y saltar a cualquiera.", function () { return bankLayout() === "pager"; }],
       ["ia", "#bankContent .deep-btn:not(.hidden)", "¿Quieres el porqué? Esto abre <b>ChatGPT</b> en otra pestaña con la pregunta lista. La app no envía nada por su cuenta.", function () { return nMarks() >= 1; }],
-      ["herramientas", "#bankContent .q-tools", "<b>🤔 La dudé</b> la manda a tu repaso y <b>📝 Nota</b> te deja apuntar algo. Todo llega a tu cuaderno de errores.", function () { return nMarks() >= 3; }],
+      ["herramientas", "#bankContent .q-tools", "<b>🤔 La dudé</b> la manda a tu repaso, <b>📝 Nota</b> te deja apuntar algo y <b>⚠️ Reportar</b> nos avisa si ves un error. Todo llega a tu cuaderno de errores.", function () { return nMarks() >= 3; }],
       ["desmarcar", "#examFilter .reset-btn", "<b>Desmarcar</b> borra tus respuestas de esta pestaña para volver a practicar. No borra preguntas ni tu progreso, y puedes deshacerlo.", function () { return nMarks() >= 5; }],
       ["oficial", "#flashOfficialBtn", "<b>Simulacro oficial</b>: mismas áreas y peso que el examen real. No ves respuestas hasta entregar, como el día del examen."],
       ["flashFinal", "#flashStart", "En <b>Flash</b> y en el <b>simulacro oficial</b> tu respuesta es <b>definitiva</b>: aciertas o fallas. Lo que falles pasa a tu repaso y a tu cuaderno de errores."],

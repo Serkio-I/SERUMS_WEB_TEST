@@ -7,6 +7,12 @@ Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`
 > **Arnés del proyecto:** `AGENTS.md` (auto-cargado) + skills/comandos en `.opencode/`. Manual: **`ARNES.md`**.
 > **Etiquetado de preguntas:** `docs/06_ETIQUETADO.md`.
 
+## Día 2026-12-02 (tarde) — T-43…T-51 · v0.17.0 publicada, v0.18.0 lista
+
+- Código modular sin cambios visibles: `css/app.css`, `js/app.js`, `datos/banco.js` (huella `BANK_VERSION`), `js/config.js` (reglas y ajustes), `tools/version.py`.
+- RN-08 = **50 s por pregunta** (180 en 2 h 30 min), "tiempo estimado" sin cálculo.
+- v0.18.0: ⚠️ Reportar pregunta (+ Enviar si hay contacto del proyecto), repaso adaptativo + 🧱 Me cuestan, Tus preguntas del día (con la pregunta del día, fallas × peso, intercalado), ¿Qué tan lista estás?. Pruebas 350/350.
+
 ## Día 2026-12-02 — T-39…T-42 · v0.15.0 publicada
 
 - T-42: Práctica libre (con Desmarcar) vs. Flash/simulacro oficial definitivos; Banco Selecto sin marca; `APP_VERSION`; plan `docs/08_PLAN_DESPLIEGUE.md`.

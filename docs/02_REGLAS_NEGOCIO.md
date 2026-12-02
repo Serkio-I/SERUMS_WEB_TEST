@@ -140,7 +140,9 @@ Las **barras** usan el color exacto; el **texto del %** usa un tono más oscuro 
 
 **RN-38 · Preguntas generadas.** Solo se generan desde una ficha cotejada con la norma oficial, con `ref` a la tabla/sección y `meta.origen = "generada"`; van en un examen propio (`GEN-…`) cuya etiqueta dice "no oficiales". ✅
 
-**RN-39 · Repaso espaciado.** Fallada o marcada 'La dudé' → vuelve al día siguiente; cada acierto la manda a 3, 7, 21 y 60 días; tras eso queda 'Dominada'. Se guarda en `serums_review` junto con ⭐ y notas. ✅
+**RN-39 · Repaso espaciado ADAPTATIVO** (T-49, 2026-12-02; antes cajas fijas 1-3-7-21-60). Cada pregunta guarda su estabilidad `s` (días hasta el próximo repaso) y su dificultad `d` (1–10, empieza en 5). **Fallar:** vuelve mañana (`s = 1`) y `d` +1,5. **La dudé:** intervalo ×1,2 y `d` +0,6. **Acertar en repaso:** `d` −0,4 y el intervalo se multiplica por 1,4 (difícil) … 3,0 (fácil). Si el próximo repaso cae a **60 días o más** → "✅ Dominada". Re-responder el mismo día no cuenta doble. Lo guardado con cajas fijas se migra solo. Valores en `js/config.js` → `reglas.repaso`. Se guarda en `serums_review` (`box`, `due`, `s`, `d`, `lapses`…). ✅
+
+**RN-39b · Me cuestan.** Con **3 fallos** acumulados (`reglas.repaso.meCuesta`) la pregunta queda "🧱 Te cuesta": filtro propio en el banco, va primero en el repaso de tus preguntas del día y Pacha sugiere escribir la clave en 📝 Nota. En el Flash/simulacro no se avisa (no se revela el resultado antes de terminar). ✅
 
 **RN-40 · Simulacro oficial.** ENAM: 180 con la Tabla de especificaciones ASPEFAM; SERUMS: 100 repartidas por bloques. Solo preguntas oficiales; no muestra aciertos hasta entregar; 50 s/pregunta (RN-08): 180 → 2 h 30 min. La nota proyectada es una estimación y se rotula como tal. ✅
 
@@ -148,11 +150,11 @@ Las **barras** usan el color exacto; el **texto del %** usa un tono más oscuro 
 
 **RN-42 · La marca queda fija.** En todos los modos, una vez marcada una opción —correcta o incorrecta— no se cambia tocando otra (aviso 🔒).
 - **Práctica libre** (antes "Simulacro": el banco con todos los exámenes): se puede **↺ Desmarcar** por pregunta o "Desmarcar" de la pestaña (RN-16) para reintentar.
-- **Flash, sesión de hoy, certificación y simulacro oficial**: respuesta **definitiva**, sin Desmarcar: aciertas o fallas. Lo fallado alimenta el repaso y el cuaderno de errores. En el simulacro oficial no se revela la clave antes de entregar. ✅ (ajustado 2026-12-02)
+- **Flash, preguntas del día, certificación y simulacro oficial**: respuesta **definitiva**, sin Desmarcar: aciertas o fallas. Lo fallado alimenta el repaso y el cuaderno de errores. En el simulacro oficial no se revela la clave antes de entregar. ✅ (ajustado 2026-12-02)
 
 **RN-43 · Pensada como app de celular.** Banco "una pregunta por pantalla" por defecto (← →, deslizar, 🗺 Mapa) con opción "Ver como lista" (`serums_profile.bankLayout`); cabecera de una sola fila; en el Flash la acción principal siempre visible (CTA fija en la configuración, barra de acción en el examen en lugar de la nav); Progreso en pestañas Resumen · Temario · Logros · Ajustes; opcionales plegados. El aviso "clave no oficial" de ENAM sigue siempre visible (insignia bajo la cabecera). ✅
 
-**RN-44 · Consejos de primera vez.** 14 consejos cortos que aparecen una sola vez, nunca durante un Flash; se guardan en `serums_hints` (entra al respaldo). "No mostrar más consejos" los apaga y Progreso › Ajustes › "Volver a ver los consejos" los reactiva. ✅
+**RN-44 · Consejos de primera vez.** 15 consejos cortos que aparecen una sola vez, nunca durante un Flash; se guardan en `serums_hints` (entra al respaldo). "No mostrar más consejos" los apaga y Progreso › Ajustes › "Volver a ver los consejos" los reactiva. ✅
 
 **RN-45 · Respaldo seguro.** Al restaurar, solo se aceptan claves `serums_*` con JSON válido; se neutralizan `<` y `>` en todos los textos y se descartan enlaces de playlist que no sean de Spotify. La página lleva una CSP que impide conectarse a terceros (refuerza la invariante 11). ✅
 
@@ -172,3 +174,9 @@ Las **barras** usan el color exacto; el **texto del %** usa un tono más oscuro 
 | RN-34 | Etiquetado manual por pregunta + exportar/importar JSON | Alta (T-16) ✅ |
 | RN-35 | Secciones Salud Ocupacional y ENAM con panel propio | Alta (T-17) ✅ |
 | RN-36 | Carga completa de 14 ENAM con clave marcada como no oficial | Alta (T-18) ✅ |
+
+**RN-46 · Tus preguntas del día e intercalado** (T-50, 2026-12-02). "Mi sesión de hoy" pasa a **"Tus preguntas del día"**: 1.º la **pregunta del día** (y al terminar queda hecha), luego el **repaso** vencido (primero las que te cuestan), **lo que fallas × lo que más toman** (temas con ≥ 3 respondidas, prioridad = preguntas por examen × (1 − acierto con prior); primero las falladas) y **nuevas** sorteadas con más peso en los temas que más toman y menos has visto. Todo **intercalado**: no salen dos seguidas del mismo tema si se puede. El Flash al azar también sale intercalado; el simulacro oficial no se toca. ✅
+
+**RN-47 · ¿Qué tan lista estás?** (T-51, 2026-12-02). Por tema: acierto con prior × práctica (completa al responder ≈ 2 exámenes de ese tema, mín. 10), ponderado por cuántas preguntas toma ese tema en los exámenes oficiales. Muestra %, etiqueta (Recién empezando · Calentando motores · En camino · Casi lista · Lista), tendencia vs. hace 7 días (historial en `serums_profile.readyHist`), los 3 temas a reforzar (tocar → Flash) y las que se te resisten. Es una guía, no una nota oficial. ✅
+
+**RN-48 · Reportar pregunta** (T-48, 2026-12-02). Botón **⚠️ Reportar** en banco, Flash y simulacro (no 🚩: ya significa "marcar para revisar" en el simulacro). Opciones rápidas + nota; se guarda en `serums_reports` con versión de app y huella del banco. Llega a quien corrige **solo** si se configura un contacto del proyecto en `js/config.js → contacto` (botón "Enviar" por correo o WhatsApp, lo toca la alumna); si no, se copia o descarga. ✅

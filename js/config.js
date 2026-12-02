@@ -7,14 +7,25 @@
 //   y una entrada en AGENTS.md §8 (p. ej. los segundos por pregunta, RN-08).
 // · "ajustes": se pueden afinar libremente; anota el cambio en docs/05_TAREAS_Y_CHANGELOG.md.
 const APP_CONFIG = Object.freeze({
-  version: Object.freeze({ app: "0.17.0", build: "2026-12-02" }),
+  version: Object.freeze({ app: "0.18.0", build: "2026-12-02" }),
 
   reglas: Object.freeze({
     segundosPorPregunta: 50,          // RN-08 · 180 preguntas en 2 h 30 min (9000 s / 180). Flash, sesión, certificación, simulacro oficial, música y ritmo
     certMinPreguntasTema: 5,          // RN-30 · un tema es certificable si el banco tiene al menos 5
     certMaxPreguntas: 20,             // RN-31 · miniquiz de certificación
     certAprobacion: 0.75,             // RN-31 · 15 de 20 (redondeo hacia arriba)
-    repasoDias: Object.freeze([1, 3, 7, 21, 60])  // RN-39 · repaso espaciado
+    repaso: Object.freeze({          // RN-39 (T-49) · repaso ADAPTATIVO: cada pregunta tiene su propio ritmo
+      dificultadInicial: 5,           // 1 (fácil) … 10 (difícil); sube al fallar o dudar, baja al acertar
+      dominadaDias: 60,               // si el próximo repaso cae a 60 días o más → "✅ Dominada"
+      meCuesta: 3                     // fallos acumulados para marcarla "🧱 Me cuesta"
+    })
+  }),
+
+  // Contacto para que los reportes de preguntas lleguen a quien corrige (T-48b). Vacío = el botón "Enviar" no aparece.
+  // OJO: el repo es público, todo lo que pongas aquí se ve. Usa un correo/WhatsApp del PROYECTO, no el personal.
+  contacto: Object.freeze({
+    reportesCorreo: "",               // p. ej. "reportes@tudominio.pe"
+    reportesWhatsApp: ""              // solo dígitos con código de país, p. ej. "51999888777"
   }),
 
   ajustes: Object.freeze({

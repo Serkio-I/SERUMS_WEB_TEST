@@ -14,7 +14,9 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
   - **Salud Ocupacional** (ex-SERUMS/ENCAPS): **500** oficiales con clave MINSA — `2024-II-I`, `2025-I`, `2025-II`, `2026-I`, `2026-II` (100 cada uno) + `GEN-ANEMIA` (25 generadas, cotejadas con NTS 213, no oficiales). 2024-II · Medicina II = mismo examen que Medicina I (no se importa).
   - **ENAM**: **2520** de **14 exámenes oficiales ASPEFAM** (2020–2026, 180 c/u), enunciados oficiales y **clave elaborada (no oficial)** + **Banco Selecto** (344, la academia, 8 especialidades, clave de la academia).
 - **0 duplicados dentro del mismo examen**; 152 repetidas entre exámenes (versión preinternos 2025) conservadas para no mutilar exámenes, marcadas `meta.repetida_de`.
-- **Dos modos**: **Simulacro** (recorrer y corregir al instante) y **Flash** (N al azar, 50 s/pregunta).
+- **Dos modos**: **Práctica libre** (recorrer y corregir al instante, con Desmarcar) y **Flash** (N al azar, 50 s/pregunta, respuesta definitiva).
+- **Aprendizaje (v0.18.0)**: repaso adaptativo + 🧱 Me cuestan (RN-39/39b), **Tus preguntas del día** con la pregunta del día, fallas × peso e intercalado (RN-46), **¿Qué tan lista estás?** (RN-47), **⚠️ Reportar** (RN-48).
+- **Código modular**: `index.html` (HTML) + `css/app.css` + `datos/banco.js` (generado) + `js/config.js` (reglas/ajustes/versión) + `js/app.js`. Versión: `python tools/version.py X.Y.Z`.
 - **Etiquetado manual por pregunta** (RN-34): `🏷 Tema ✎` por tarjeta, editor no invasivo, `localStorage['serums_topics']`, exportar/importar JSON. Protocolo: `docs/06_ETIQUETADO.md`.
 - Marcas del Simulacro persisten en `localStorage['serums_marks']`. Flash es efímero.
 - Sección activa en `localStorage['serums_area']`.
@@ -60,13 +62,13 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 2. Cada pregunta: **4 opciones** con prefijo `"X. "` y `ans.letra` válida.
 3. Después de `registro.py import` → **siempre** `python tools/sync_index.py` (regenera `datos/banco.js` completo).
 4. La app debe abrir con **doble clic** (sin servidor) y en GitHub Pages.
-5. No romper `localStorage['serums_marks']` (marcas), `['serums_progress']` (plan/progreso), `['serums_topics']` (etiquetas manuales), `['serums_profile']` (especialidad soñada, títulos, tema, letra y `bankLayout`), `['serums_review']` (repaso espaciado, ⭐, notas, dudas) ni `['serums_hints']` (consejos vistos). El respaldo exporta todo lo `serums_*`.
+5. No romper `localStorage['serums_marks']` (marcas), `['serums_progress']` (plan/progreso), `['serums_topics']` (etiquetas manuales), `['serums_profile']` (especialidad soñada, títulos, tema, letra y `bankLayout`), `['serums_review']` (repaso espaciado, ⭐, notas, dudas) ni `['serums_hints']` (consejos vistos) ni `['serums_reports']` (reportes de preguntas, T-48). `serums_review` guarda además `s` y `d` del repaso adaptativo (T-49) y `serums_profile.readyHist` la tendencia de "¿Qué tan lista estás?" (T-51). El respaldo exporta todo lo `serums_*`.
 6. Mobile-first (~360–480 px). **Sin frameworks, sin CDN, sin build.**
 7. Textos en **español, tuteo neutro peruano**. Sin voseo.
 8. No persistir datos personales ni credenciales.
 9. **Claves ENAM no oficiales**: nunca presentarlas como oficiales. `meta.status = "clave_no_oficial"` y aviso visible.
 10. **0 duplicados dentro del mismo examen**; las repetidas entre exámenes se conservan y se marcan (`meta.repetida_de`).
-11. **Cero IA y cero servicios dentro de la página.** Ninguna función de la app llama a IA, APIs ni servidores (ni `fetch` a terceros, ni reconocimiento de voz, ni analítica). Todo funciona con el propio código y datos locales. La IA solo se usa **para construir** (programar, etiquetar, generar contenido que queda guardado en los datos). Únicas salidas permitidas, y solo si la usuaria toca: el enlace "Adéntrate con la IA" (abre ChatGPT en otra pestaña), "Compartir" del Recap (menú del propio celular), "▶️ Abrir en Spotify" del Flash (enlace a Spotify o a su playlist guardada) y los archivos que la app genera localmente (respaldo, PDF, recordatorio .ics). `sw.js` solo cachea archivos del mismo origen.
+11. **Cero IA y cero servicios dentro de la página.** Ninguna función de la app llama a IA, APIs ni servidores (ni `fetch` a terceros, ni reconocimiento de voz, ni analítica). Todo funciona con el propio código y datos locales. La IA solo se usa **para construir** (programar, etiquetar, generar contenido que queda guardado en los datos). Únicas salidas permitidas, y solo si la usuaria toca: el enlace "Adéntrate con la IA" (abre ChatGPT en otra pestaña), "Compartir" del Recap (menú del propio celular), "▶️ Abrir en Spotify" del Flash (enlace a Spotify o a su playlist guardada), "Enviar" de Mis reportes (abre el correo o WhatsApp de la alumna hacia el contacto del proyecto, solo si está configurado; T-48b) y los archivos que la app genera localmente (respaldo, PDF, recordatorio .ics). `sw.js` solo cachea archivos del mismo origen.
 
 ## 5. Comandos
 
@@ -157,6 +159,10 @@ Comandos rápidos: `/serums-retomar` (al empezar), `/serums-cierre` (al terminar
 | 2026-12-02 | "¿Lo estás documentando para darle seguimiento?": cada cambio queda en docs/05 (T-xx + changelog), §8, commit y tag por versión | `docs/05`, git tags |
 | 2026-12-02 | Cambio pequeño 4: `js/config.js` (reglas y ajustes en un solo lugar) + `tools/version.py` | `js/config.js`, `tools/version.py`, T-46 |
 | 2026-12-02 | **RN-08 cambia: 50 s por pregunta** (180 preguntas en 2 h 30 min). Sin mostrar el cálculo "N × s": solo "tiempo estimado · 50 s por pregunta". Ajustar Flash y canciones | `js/config.js`, `js/app.js`, `index.html`, RN-08, T-47 |
+| 2026-12-02 | **Botón Reportar pregunta** con opciones rápidas "bien bacán" (banco y Flash) | `js/app.js` (`openReportSheet`), `serums_reports`, T-48 |
+| 2026-12-02 | "El reporte solo debería llegarme a mí": hoy queda local (copiar/descargar). **Decisión pendiente** de la usuaria sobre cómo le llega (WhatsApp/correo dedicado ahora, o Supabase con RLS en fase 2) | T-48, `docs/07` §8 |
+| 2026-12-02 | Qué le falta según expertos/apps: **sí** repaso adaptativo (1), "me cuestan" (2), preguntas del día con la pregunta del día y fallas × peso (3), qué tan lista estás (4) e intercalado (7). **No aún**: % de otras alumnas (5, requiere login) ni explicaciones (6, requiere apoyo pedagógico) | `js/app.js`, `js/config.js`, RN-39/39b/46/47, T-49…T-51 |
+| 2026-12-02 | "¿Con un correo a secas me llega el reporte?": botón Enviar por correo/WhatsApp que solo aparece si se pone un **contacto del proyecto** en `js/config.js → contacto` (excepción a la invariante 11, pendiente de su contacto) | `js/config.js`, RN-48, T-48b |
 | 2026-12-02 | Revisar **seguridad y escalado para cobrar** (suscripción o Yape con activación manual, login, Supabase, términos y reembolsos) | `docs/07_SEGURIDAD_Y_ESCALADO.md`; arreglos inmediatos T-41. Decisiones pendientes de la usuaria en su §8 |
 
 ## 9. Cómo actualizar este arnés
