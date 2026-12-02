@@ -14,6 +14,7 @@ C:\Users\sambrosio_hnc\MOCKUP\
 ├─ css/app.css                ← estilos
 ├─ js/app.js                  ← lógica
 ├─ datos/banco.js             ← preguntas (GENERADO por tools/sync_index.py; no editar)
+├─ js/config.js               ← versión, reglas y ajustes (versión: tools/version.py)
 ├─ serums_banco_data.js       ← datos (fuente única)
 ├─ banco_registro.json        ← anti-duplicado
 ├─ tools\

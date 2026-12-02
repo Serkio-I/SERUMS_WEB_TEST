@@ -331,11 +331,21 @@
 - [x] `BANK_VERSION` = huella SHA-1 del banco (hoy `bbe33ae05f`): visible en Ajustes y guardada en cada respaldo (`bankVersion`) para rastrear con qué banco respondió cada quien.
 - [x] `sync_index.py` regenera `datos/banco.js` completo; idéntico al separado (mismo MD5 en 3 corridas).
 - [x] Sin cambios visibles: 5 vistas idénticas pixel a pixel contra la v0.15.2 publicada. `e2e_css.js` 17/17; total **302/302**.
-- [ ] Siguiente: `js/config.js` (lo que se ajusta seguido, en un solo lugar).
+- [x] Siguiente: `js/config.js` (T-46).
+
+### T-46 · Cambio pequeño 4: configuración en un solo lugar — **✅ HECHO 2026-12-02**
+- [x] `js/config.js` con `APP_CONFIG` congelado (`Object.freeze`): `version`, `reglas` (72 s RN-08, certificación 5/20/75 % RN-30/31, repaso 1-3-7-21-60 RN-39) y `ajustes` (tanda 30, tamaños de sesión 10-20-30-40, umbrales de color 34/67/100, 3,5 min por canción, escalas de letra, velocidades de voz).
+- [x] `js/app.js` lee de ahí con los mismos nombres internos (sin cambios de comportamiento); nuevo `nextSessionSize()` reemplaza el mapa fijo del botón "Cambiar a…".
+- [x] `tools/version.py`: sube la versión en `config.js`, los `?v=` de `index.html` y la caché de `sw.js` a la vez; sin argumentos verifica que todo coincida.
+- [x] Orden de carga `datos/banco.js → js/config.js → js/app.js`; `sw.js` precachea los tres.
+- [x] Sin cambios visibles: 5 vistas idénticas pixel a pixel contra la v0.15.3 publicada. `e2e_css.js` 20/20 (incluye "reglas sin cambios"); total **305/305**.
 
 ---
 
 ## Changelog
+
+### v0.16.0 — 2026-12-02
+- Configuración centralizada en `js/config.js` y `tools/version.py` para versionar en un paso (T-46). Base de código modular: HTML, CSS, datos, config y lógica separados. Sin cambios visibles.
 
 ### v0.15.3 — 2026-12-02
 - Datos separados en `datos/banco.js` con huella `BANK_VERSION` (T-45), sin cambios visibles.

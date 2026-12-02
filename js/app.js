@@ -1,12 +1,13 @@
-// Pacha Med · lógica de la app (T-44). Los datos (EXAMES, EXAM_LABELS) viven en datos/banco.js (T-45),
-// que se carga ANTES que este archivo. Al publicar, sube APP_VERSION aquí y el ?v= en index.html y sw.js.
+// Pacha Med · lógica de la app (T-44). Orden de carga: datos/banco.js → js/config.js → js/app.js.
+// Datos: datos/banco.js (generado). Valores ajustables y reglas: js/config.js (APP_CONFIG, T-46).
+// Versión: python tools/version.py X.Y.Z (no la cambies a mano).
     const IA_CONTEXT = "Me estoy preparando para mi examen de medicina en Perú (SERUMS/ENCAPS o ENAM)";
 
     // ===== Áreas: Salud Ocupacional (SERUMS/ENCAPS) y ENAM (RN-35) =====
     const AREA_KEY = "serums_area";
     // T-42: versión de la app (súbela en cada publicación: MAYOR.MENOR.PARCHE + fecha). Se ve en Ajustes y va en el respaldo.
-    const APP_VERSION = "0.15.3";
-    const APP_BUILD = "2026-12-02";
+    const APP_VERSION = APP_CONFIG.version.app;
+    const APP_BUILD = APP_CONFIG.version.build;
     const AREAS = {
       salud: {
         label: "Salud Ocupacional",
@@ -127,7 +128,7 @@
     }
 
     let RENDER_Q = { items: [], pos: 0 };
-    const RENDER_CHUNK = 30;
+    const RENDER_CHUNK = APP_CONFIG.ajustes.bancoTanda;
     let SIN_CLAVE_STATE = { items: [], pos: 0 };
 
     function buildCard(e, q) {
@@ -880,7 +881,7 @@
     });
 
     // ============ FLASH MODE (T-03: config) ============
-    const FLASH_TIME_PER_Q_MS = 72 * 1000;
+    const FLASH_TIME_PER_Q_MS = APP_CONFIG.reglas.segundosPorPregunta * 1000; // RN-08
 
     let flash = {
       phase: "config",
@@ -952,9 +953,9 @@
     }
 
     // ===== Certificación por tema (RN-30, RN-31) =====
-    const CERT_MIN_POOL = 5;       // un tema es certificable si el banco tiene al menos 5 preguntas
-    const CERT_MAX_Q = 20;         // miniquiz de máx. 20 preguntas
-    const CERT_PASS_RATIO = 0.75;  // 15 de 20 (redondeo hacia arriba)
+    const CERT_MIN_POOL = APP_CONFIG.reglas.certMinPreguntasTema;  // RN-30
+    const CERT_MAX_Q = APP_CONFIG.reglas.certMaxPreguntas;          // RN-31
+    const CERT_PASS_RATIO = APP_CONFIG.reglas.certAprobacion;       // RN-31
     let CERT_POOL_CACHE = null;
     function certPools() {
       if (!CERT_POOL_CACHE) {
@@ -2503,9 +2504,10 @@
 
     // RN-33 · nivel de color según % (0–100)
     function pctLevel(pct) {
-      if (pct >= 100) return "lvl-max";
-      if (pct >= 67) return "lvl-high";
-      if (pct >= 34) return "lvl-mid";
+      const U = APP_CONFIG.ajustes.colorPct;
+      if (pct >= U.max) return "lvl-max";
+      if (pct >= U.alto) return "lvl-high";
+      if (pct >= U.medio) return "lvl-mid";
       return "lvl-low";
     }
     function progressBarHTML(pct, style) {
@@ -2680,7 +2682,7 @@
         if (pp.weak) bits.push(pp.weak + " de lo que más toman" + (pp.weakLabels.length ? " (" + pp.weakLabels.slice(0, 2).join(", ") + (pp.weakLabels.length > 2 ? "…" : "") + ")" : ""));
         if (pp.fresh) bits.push(pp.fresh + " nuevas");
         sessHTML = '<button type="button" class="session-cta" id="sessionCta"><span class="sc-k">🎯 Mi sesión de hoy · ' + ss.keys.length + ' preguntas</span><span class="sc-t">' + escapeHtml(bits.join(" · ")) + '</span><span class="arrow">→</span></button>' +
-          '<div class="session-alt"><button type="button" id="sessionSize">Cambiar a ' + ({ 10: 20, 20: 30, 30: 40, 40: 10 }[ss.size] || 20) + '</button> · <button type="button" id="heroCta">o ' + escapeHtml(ctaTxt.toLowerCase()) + '</button></div>';
+          '<div class="session-alt"><button type="button" id="sessionSize">Cambiar a ' + nextSessionSize(ss.size) + '</button> · <button type="button" id="heroCta">o ' + escapeHtml(ctaTxt.toLowerCase()) + '</button></div>';
       } else {
         sessHTML = '<div class="session-done">✅ Sesión de hoy completa. ¡Bien!</div>' +
           '<button type="button" class="hero-cta" id="heroCta">' + escapeHtml(ctaTxt) + ' <span class="arrow">→</span></button>';
@@ -2907,7 +2909,7 @@
     // serums_review = { "EXAM:N": { box, due, lapses, mastered, doubt, star, note, last, snap } }
     // box 1..5 = cajas de repaso (vuelve a los 1, 3, 7, 21, 60 días); acertar en la caja 5 = dominada.
     const REVIEW_KEY = "serums_review";
-    const SRS_DAYS = [1, 3, 7, 21, 60];
+    const SRS_DAYS = APP_CONFIG.reglas.repasoDias; // RN-39
     let REVIEW_CACHE = null;
     function loadReview() {
       if (REVIEW_CACHE) return REVIEW_CACHE;
@@ -3361,7 +3363,7 @@
     }
 
     // ===================== Bloque 3 (T-29): apariencia, pregunta del día, atajos de teclado =====================
-    const FONT_STEPS = [0.92, 1, 1.1, 1.22];
+    const FONT_STEPS = APP_CONFIG.ajustes.letraEscalas;
     function applyAppearance() {
       const prof = loadProfile();
       const pref = prof.theme || "auto";
@@ -3795,8 +3797,13 @@
       startKeysFlash(s.keys, "🎯 Tu sesión de hoy", s.keys.length);
       flash.session = true;
     }
+    function nextSessionSize(cur) {
+      const steps = APP_CONFIG.ajustes.sesionTamanos;
+      const i = steps.indexOf(cur);
+      return i === -1 ? steps[0] : steps[(i + 1) % steps.length];
+    }
     function cycleSessionSize() {
-      const steps = [10, 20, 30, 40];
+      const steps = APP_CONFIG.ajustes.sesionTamanos;
       const cur = sessionSize();
       const nx = steps[(steps.indexOf(cur) + 1) % steps.length] || 20;
       const prof = loadProfile(); prof.sessionSize = nx; delete prof.session; saveProfile(prof);
@@ -3805,7 +3812,7 @@
 
     // ===================== T-37: Estudia con música (enlace a Spotify según la duración de la ronda) =====================
     // La app no reproduce ni se conecta a nada: solo calcula la duración y abre Spotify (o tu playlist guardada) si tocas el botón.
-    const SONG_MIN = 3.5;
+    const SONG_MIN = APP_CONFIG.ajustes.minutosPorCancion;
     const MUSIC_TIERS = [
       { id: "sencillo", max: 10, q: 5, icon: "🎵", name: "Sencillo", tag: "una ronda exprés", query: "lofi focus" },
       { id: "ep", max: 25, q: 15, icon: "💿", name: "EP de estudio", tag: "calentando motores", query: "lofi para estudiar" },
@@ -4073,7 +4080,7 @@
     // ===================== T-32: Modo escucha =====================
     // Usa la voz del propio dispositivo (speechSynthesis del navegador). SIN IA y SIN internet:
     // solo voces con localService = true (instaladas en el celular). No se usa reconocimiento de voz (enviaría audio a servidores).
-    const TTS_RATES = [0.85, 1, 1.15, 1.3];
+    const TTS_RATES = APP_CONFIG.ajustes.vozVelocidades;
     let TTS_AUTO = false;
     function ttsSupported() { return typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; }
     function ttsVoice() {

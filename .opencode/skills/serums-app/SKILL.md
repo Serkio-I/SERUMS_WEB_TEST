@@ -120,7 +120,8 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 ## Reglas de edición (obligatorias)
 
 1. **Cambios incrementales.** No reescribas `index.html` completo.
-2. **No toques `datos/banco.js`** (`EXAMES`, `EXAM_LABELS`, `BANK_VERSION`): lo genera `tools/sync_index.py`. Se carga **antes** de `js/app.js`.
+2. **Números ajustables y reglas van en `js/config.js` (`APP_CONFIG`)**, no sueltos en `js/app.js`. Las `reglas` (72 s, certificación, repaso) solo cambian con confirmación de la usuaria.
+3. **No toques `datos/banco.js`** (`EXAMES`, `EXAM_LABELS`, `BANK_VERSION`): lo genera `tools/sync_index.py`. Se carga **antes** de `js/app.js`.
 3. **Sin frameworks, sin CDN, sin build.** HTML/CSS/JS puro.
 4. **Mobile-first** (~360–480 px). Prueba en ancho de celular.
 5. **No rompas** `localStorage['serums_marks']` ni el formato `{ "EXAM:N": { picked: "A" } }`.
@@ -147,7 +148,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 
 ## Checklist al cerrar
 
-- [ ] `node --check js\app.js` pasa.
+- [ ] `node --check js\app.js` y `js\config.js` pasan; `python tools/version.py` dice OK.
 - [ ] 500 tarjetas en "Todas"; 100 por examen.
 - [ ] Marcar → resultado + respuesta + botón IA.
 - [ ] Recargar → la marca persiste.

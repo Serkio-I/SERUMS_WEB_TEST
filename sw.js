@@ -1,8 +1,8 @@
 // Service worker (T-10): la app funciona sin internet después de la primera visita.
 // Estrategia: red primero para la página (así siempre llega la versión nueva publicada),
 // y si no hay conexión se usa la copia guardada. Los íconos y el manifiesto van desde caché.
-const CACHE = "pacha-med-v0.15.3"; // T-42: igual a APP_VERSION de index.html; súbela en cada publicación
-const ASSETS = ["./", "./index.html", "./css/app.css?v=0.15.3", "./datos/banco.js?v=0.15.3", "./js/app.js?v=0.15.3", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
+const CACHE = "pacha-med-v0.16.0"; // La sube tools/version.py junto con APP_CONFIG y los ?v= de index.html (no a mano)
+const ASSETS = ["./", "./index.html", "./css/app.css?v=0.16.0", "./datos/banco.js?v=0.16.0", "./js/config.js?v=0.16.0", "./js/app.js?v=0.16.0", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", function (ev) {
   ev.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));

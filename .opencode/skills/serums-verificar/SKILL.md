@@ -14,13 +14,15 @@ description: Probar la app SERUMS de punta a punta antes de darla por terminada.
 
 ## 1. Sintaxis del JS
 
-Desde T-45: lógica en `js/app.js`, datos en `datos/banco.js` (generado). Valídalos directo:
+Desde T-46: datos en `datos/banco.js` (generado), configuración en `js/config.js`, lógica en `js/app.js`. Valídalos directo:
 
 ```powershell
 cd C:\Users\sambrosio_hnc\MOCKUP
 node --check js\app.js
 node --check datos\banco.js
+node --check js\config.js
 node --check sw.js
+python tools\version.py
 ```
 
 Si `node --check` no imprime nada, está OK.
@@ -31,7 +33,7 @@ Si `node --check` no imprime nada, está OK.
 python -c "h=open('index.html',encoding='utf-8').read(); print('script', h.count('<script>'), h.count('</script>'), '| style', h.count('<style>'), h.count('</style>'))"
 ```
 
-Esperado (desde T-45): `script 0 2 | style 0 0` (dos etiquetas: `datos/banco.js` y luego `js/app.js`, ambas con `src` y el mismo `?v=`), CSS en `css/app.css`. Cualquier otro valor = app rota (caso `b0409e9`).
+Esperado (desde T-46): `script 0 3 | style 0 0` (tres etiquetas en orden: `datos/banco.js` → `js/config.js` → `js/app.js`, todas con `src` y el mismo `?v=`), CSS en `css/app.css`. Cualquier otro valor = app rota (caso `b0409e9`).
 
 **Funciones con el mismo nombre** (la segunda reemplaza a la primera en silencio; pasó con `addDaysISO`):
 
@@ -112,7 +114,7 @@ Scripts listos en `_tmp/pruebas/` (carpeta ignorada por git):
 - `e2e_v2.js <carpeta>` → 28 checks del rediseño (feedback ✓/✕, CTA, Desmarcar+Deshacer, Flash, resultados, ENAM no oficial, 390 px).
 - `e2e_esp.js <carpeta>` → 15 checks de Mi consultorio (íconos, niveles, soñada, Médica/Médico/Especialista, `serums_profile`).
 - `e2e_multi.js` (9), `e2e_examenes.js` (9), `e2e_flash_ia.js` (5), `e2e_estudio.js` (20: repaso, dudé, ⭐, nota, filtros, buscador, respaldo), `e2e_oficial.js` (15: simulacro oficial, mapa, proyección, historial), `e2e_b3.js` (16: oscuro, letra, pregunta del día, comodín, teclado). Total esperado: 145/145.
-- **2026-12-02:** `e2e_bloqueo.js` (20: marca fija + Desmarcar) y `e2e_t40.js` (40: pager, mapa, pestañas, barras fijas, consejos, aviso ENAM, respaldo malicioso, CSP). Las pruebas antiguas llevan una línea `// T-40` que corre el banco en "lista", apaga los consejos y abre plegables/pestañas (`_tmp/pruebas/_inyectar_t40.py`). **Total esperado: 302/302** (19 scripts; `e2e_css.js` 17: CSS, datos y JS separados, huella del banco, CSP estricta, servidor, sin internet y doble clic).
+- **2026-12-02:** `e2e_bloqueo.js` (20: marca fija + Desmarcar) y `e2e_t40.js` (40: pager, mapa, pestañas, barras fijas, consejos, aviso ENAM, respaldo malicioso, CSP). Las pruebas antiguas llevan una línea `// T-40` que corre el banco en "lista", apaga los consejos y abre plegables/pestañas (`_tmp/pruebas/_inyectar_t40.py`). **Total esperado: 305/305** (19 scripts; `e2e_css.js` 20: CSS, datos, config y JS separados, reglas intactas, huella del banco, CSP estricta, servidor, sin internet y doble clic).
 - Medir scroll: `node _tmp/ux/medir_t40.js 390 844 t40w390` (pantallas de scroll por vista).
 - `preview.js` → captura de las 5 caras de Doki en `$env:SHOT`.
 - `live.js` → espera a que GitHub Pages publique la versión nueva y la valida.
@@ -150,7 +152,7 @@ Solo si corresponde: abrir la URL de Pages y forzar recarga (Ctrl+F5). Debe most
 
 ## Al cerrar
 
-- [ ] `node --check` de `js\app.js` y `datos\banco.js` OK y `script 0 2 | style 0 0`.
+- [ ] `node --check` de los 3 JS OK, `tools/version.py` OK y `script 0 3 | style 0 0`.
 - [ ] `stats` y `check` OK.
 - [ ] Certificación por tema (filas 28–31) y mascota/colores (fila 32) probados.
 - [ ] Checklist de navegador completo (incluye nav/plan/progreso).

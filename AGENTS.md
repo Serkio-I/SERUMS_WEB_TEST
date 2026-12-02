@@ -33,6 +33,10 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 | `css/app.css` | Estilos (T-43) | Sí |
 | `js/app.js` | Lógica de la app (T-44) | Sí, con cuidado (skill `serums-app`) |
 | `datos/banco.js` | `EXAMES`, `EXAM_LABELS`, `BANK_VERSION` (T-45). **Generado** por `sync_index.py` | **No a mano** |
+| `js/config.js` | `APP_CONFIG` (T-46): versión, **reglas** (72 s, certificación, repaso) y **ajustes** (tandas, colores del %, música, letra, voz) | Ajustes sí; reglas solo con confirmación |
+| `tools/version.py` | Sube la versión en config.js, `?v=` de index.html y caché de sw.js a la vez | Sí |
+| `js/config.js` | `APP_CONFIG` (T-46): versión, **reglas** (72 s, certificación, repaso) y **ajustes** (tandas, colores del %, música, letra, voz) | Ajustes sí; reglas solo con confirmación |
+| `tools/version.py` | Sube la versión en config.js, `?v=` de index.html y caché de sw.js a la vez | Sí |
 | `serums_banco_data.js` | **Fuente única de datos** (`const EXAMES = {...}`) | Sí, solo vía `tools/` (skill `serums-datos`) |
 | `tools/registro.py` | `build` / `stats` / `check` / `import` + anti-duplicado SHA-1 | Sí |
 | `tools/sync_index.py` | Re-embebe datos en `index.html` y regenera pestañas | Sí |
@@ -77,6 +81,10 @@ python tools/sync_index.py          # re-embebe datos en index.html
 node tools/servidor_pruebas.js 8765            # probar en navegador (el de Python cuelga a ratos con 3.7 MB)
 python tools/etiquetar.py report                # temas/áreas por sección
 node --check js/app.js              # validar sintaxis del JS
+python tools/version.py             # versión coherente en config.js, index.html y sw.js
+python tools/version.py 0.16.1      # subir versión en todos lados (al publicar)
+python tools/version.py             # versión coherente en config.js, index.html y sw.js
+python tools/version.py 0.16.1      # subir versión en todos lados (al publicar)
 ```
 
 > Shell es **PowerShell**: no usar `&&`, `grep`, `sed`, `wc`, `head`. Usar `python` y `node`.
@@ -150,6 +158,10 @@ Comandos rápidos: `/serums-retomar` (al empezar), `/serums-cierre` (al terminar
 | 2026-12-02 | Avanzar en **cambios pequeños, sin romper nada**: primero el CSS a `css/app.css` (idéntico pixel a pixel) | `css/app.css`, `sw.js`, T-43 |
 | 2026-12-02 | Cambio pequeño 2: JS a `js/app.js` y CSP sin `'unsafe-inline'` en scripts (idéntico pixel a pixel) | `js/app.js`, `tools/sync_index.py`, T-44 |
 | 2026-12-02 | Cambio pequeño 3: datos a `datos/banco.js` con huella `BANK_VERSION` visible en Ajustes y en el respaldo | `datos/banco.js`, `tools/sync_index.py`, T-45 |
+| 2026-12-02 | "¿Lo estás documentando para darle seguimiento?": cada cambio queda en docs/05 (T-xx + changelog), §8, commit y tag por versión | `docs/05`, git tags |
+| 2026-12-02 | Cambio pequeño 4: `js/config.js` (reglas y ajustes en un solo lugar) + `tools/version.py` | `js/config.js`, `tools/version.py`, T-46 |
+| 2026-12-02 | "¿Lo estás documentando para darle seguimiento?": cada cambio queda en docs/05 (T-xx + changelog), §8, commit y tag por versión | `docs/05`, git tags |
+| 2026-12-02 | Cambio pequeño 4: `js/config.js` (reglas y ajustes en un solo lugar) + `tools/version.py` | `js/config.js`, `tools/version.py`, T-46 |
 | 2026-12-02 | Revisar **seguridad y escalado para cobrar** (suscripción o Yape con activación manual, login, Supabase, términos y reembolsos) | `docs/07_SEGURIDAD_Y_ESCALADO.md`; arreglos inmediatos T-41. Decisiones pendientes de la usuaria en su §8 |
 
 ## 9. Cómo actualizar este arnés
