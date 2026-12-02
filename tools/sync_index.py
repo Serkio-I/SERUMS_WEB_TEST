@@ -1,10 +1,11 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Sincroniza index.html con serums_banco_data.js (fuente única de datos).
+Sincroniza la app con serums_banco_data.js (fuente única de datos).
+Desde T-44 los datos viven en js/app.js (EXAMES, EXAM_LABELS) y los textos en index.html.
 
 Hace, de forma idempotente:
-  1. Re-embebe EXAMES (todos los exámenes del data.js) dentro de index.html.
+  1. Re-embebe EXAMES (todos los exámenes del data.js) dentro de js/app.js.
   2. Regenera EXAM_LABELS (etiqueta + subtítulo por examen).
   3. Regenera los botones .chip del filtro de exámenes.
   4. Actualiza los textos de cabecera/pie con el conteo total.
@@ -22,6 +23,7 @@ import re
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_JS = os.path.join(BASE, "serums_banco_data.js")
 INDEX = os.path.join(BASE, "index.html")
+APP_JS = os.path.join(BASE, "js", "app.js")
 
 # Etiquetas de presentación (label, subtítulo). El orden manda en las pestañas.
 LABELS = {
@@ -69,10 +71,10 @@ def main():
     # reordenar cronológicamente para que "Todas" respete el orden de las pestañas
     data = {k: data[k] for k in exams}
 
-    with io.open(INDEX, encoding="utf-8") as f:
+    with io.open(APP_JS, encoding="utf-8") as f:
         t = f.read()
 
-    # 1) EXAMES embebido
+    # 1) EXAMES embebido (js/app.js)
     i0 = t.index("const EXAMES = ")
     i1 = t.index("const EXAM_LABELS")
     compact = json.dumps(data, ensure_ascii=False)
@@ -90,6 +92,12 @@ def main():
         lines.append("  }" + ("," if idx < len(exams) - 1 else ""))
     lines.append("};\n\n    ")
     t = t[:j0] + "\n".join(lines) + t[j1:]
+    with io.open(APP_JS, "w", encoding="utf-8", newline="\n") as f:
+        f.write(t)
+
+    # 3) y 4) trabajan sobre el HTML
+    with io.open(INDEX, encoding="utf-8") as f:
+        t = f.read()
 
     # 3) chips del filtro — ahora se generan en tiempo de ejecución (por área),
     # así que solo se limpian si quedaron botones estáticos de versiones previas.
@@ -116,7 +124,7 @@ def main():
     with io.open(INDEX, "w", encoding="utf-8", newline="\n") as f:
         f.write(t)
 
-    print("index.html sincronizado:")
+    print("js/app.js e index.html sincronizados:")
     for k in exams:
         print("  %-12s %3d" % (k, len(data[k])))
     print("  TOTAL        %3d" % total)

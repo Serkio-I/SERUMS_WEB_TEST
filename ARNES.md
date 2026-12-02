@@ -81,7 +81,7 @@ Si no aparece algo:
 
 | Nivel | Qué comprueba | Comando |
 |---|---|---|
-| 1. Sintaxis | Que el JS no tenga errores | `node --check` del JS extraído |
+| 1. Sintaxis | Que el JS no tenga errores | `node --check js/app.js` |
 | 2. Datos | Conteos y duplicados | `python tools/registro.py stats` y `check` |
 | 3. Navegador | Que la app funciona de verdad | `/serums-test` (Playwright o manual) |
 | 4. Publicación | Que Pages sirve la versión nueva | abrir la URL y forzar recarga |

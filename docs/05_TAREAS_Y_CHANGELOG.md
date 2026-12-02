@@ -317,11 +317,21 @@
 ### T-43 · Cambio pequeño 1: CSS fuera de `index.html` — **✅ HECHO 2026-12-02**
 - [x] Todo el `<style>` → `css/app.css` (1 095 líneas), enlazado con `?v=0.15.1`. `sw.js`: CSS/JS propios en "red primero" y precacheados, caché `pacha-med-v0.15.1`. Servidor de pruebas con tipo `text/css`.
 - [x] Sin cambios visibles: Practicar, Mi plan, Progreso, Flash y modo oscuro **idénticos pixel a pixel**. Abre con doble clic y sin internet. `e2e_css.js` 9/9; total **294/294**.
-- [ ] Siguiente cambio pequeño: JS → `js/app.js` (con CSP sin `'unsafe-inline'` para scripts), luego datos → `datos/`, luego `js/config.js`.
+- [x] Siguiente cambio pequeño: JS → `js/app.js` (T-44).
+
+### T-44 · Cambio pequeño 2: JS fuera de `index.html` — **✅ HECHO 2026-12-02**
+- [x] Todo el `<script>` → `js/app.js` (5 004 líneas, con `EXAMES`/`EXAM_LABELS`), enlazado con `?v=0.15.2`. `index.html` queda en ~470 líneas de HTML (antes 4 MB).
+- [x] CSP más estricta: `script-src 'self'` (sin `'unsafe-inline'`): un `onerror=` inyectado ya no se ejecuta. `sw.js` precachea `js/app.js`.
+- [x] `tools/sync_index.py` escribe los datos en `js/app.js` (idempotente: dos corridas, mismo MD5).
+- [x] Sin cambios visibles (5 vistas idénticas pixel a pixel); doble clic y sin internet OK. `e2e_css.js` 14/14; total **299/299**.
+- [ ] Siguiente: datos → `datos/banco.js` (separar `EXAMES` del código), luego `js/config.js`.
 
 ---
 
 ## Changelog
+
+### v0.15.2 — 2026-12-02
+- JS separado en `js/app.js` y CSP estricta para scripts (T-44), sin cambios visibles.
 
 ### v0.15.1 — 2026-12-02
 - CSS separado en `css/app.css` (T-43), sin cambios visibles.

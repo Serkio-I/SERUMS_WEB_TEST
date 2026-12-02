@@ -14,28 +14,28 @@ description: Probar la app SERUMS de punta a punta antes de darla por terminada.
 
 ## 1. Sintaxis del JS
 
-El JS está dentro de `index.html`. Extráelo y valídalo:
+Desde T-44 el JS vive en `js/app.js` (y los datos `EXAMES` dentro de él). Valídalo directo:
 
 ```powershell
 cd C:\Users\sambrosio_hnc\MOCKUP
-python -c "h=open('index.html',encoding='utf-8').read(); i=h.index('<script>')+8; j=h.index('</script>'); open(r'_tmp\check.js','w',encoding='utf-8').write(h[i:j])"
-node --check _tmp\check.js
+node --check js\app.js
+node --check sw.js
 ```
 
 Si `node --check` no imprime nada, está OK.
 
-**Ojo:** `node --check` solo valida el **primer** `<script>`. Si alguien pegó otro `<script>` o CSS suelto al final, no lo detecta. Verifica también la estructura:
+**Ojo:** `index.html` no debe tener JS ni CSS en línea (la CSP lo bloquearía: `script-src 'self'`). Si alguien pegó un `<script>` o CSS suelto, no lo detecta. Verifica también la estructura:
 
 ```powershell
 python -c "h=open('index.html',encoding='utf-8').read(); print('script', h.count('<script>'), h.count('</script>'), '| style', h.count('<style>'), h.count('</style>'))"
 ```
 
-Esperado (desde T-43): `script 1 1 | style 0 0` y el CSS en `css/app.css`. Cualquier otro valor = app rota (caso `b0409e9`).
+Esperado (desde T-44): `script 0 1 | style 0 0` (la única etiqueta es `<script src="js/app.js?v=…"></script>`), CSS en `css/app.css`. Cualquier otro valor = app rota (caso `b0409e9`).
 
 **Funciones con el mismo nombre** (la segunda reemplaza a la primera en silencio; pasó con `addDaysISO`):
 
 ```powershell
-python -c "import re;from collections import Counter;s=open(r'_tmp\check.js',encoding='utf-8').read();c=Counter(re.findall(r'\n\s*(?:async\s+)?function (\w+)\s*\(',s));print([k for k,v in c.items() if v>1])"
+python -c "import re;from collections import Counter;s=open(r'js\app.js',encoding='utf-8').read();c=Counter(re.findall(r'\n\s*(?:async\s+)?function (\w+)\s*\(',s));print([k for k,v in c.items() if v>1])"
 ```
 
 Esperado: `[]`.
@@ -101,7 +101,7 @@ node tools/servidor_pruebas.js 8765
 | 30 | Miniquiz fallado | `certs[tema].attempts` sube, sin `earnedAt` ni medalla |
 | 31 | Flash normal después | `flash.cert === null` |
 | 32 | Mascota y colores | `.mascot` en `#todayStrip`, “Hoy” y `#companionAvatar`; `.progress.lvl-*` y `.pct.lvl-*` |
-| 33 | Estructura | 1 `<script>`, 0 `<style>`, CSS en `css/app.css`; nada de CSS impreso como texto al pie |
+| 33 | Estructura | 0 JS/CSS en línea; `js/app.js` y `css/app.css` con el mismo `?v=`; nada impreso como texto al pie |
 
 ### Con Playwright
 
@@ -111,7 +111,7 @@ Scripts listos en `_tmp/pruebas/` (carpeta ignorada por git):
 - `e2e_v2.js <carpeta>` → 28 checks del rediseño (feedback ✓/✕, CTA, Desmarcar+Deshacer, Flash, resultados, ENAM no oficial, 390 px).
 - `e2e_esp.js <carpeta>` → 15 checks de Mi consultorio (íconos, niveles, soñada, Médica/Médico/Especialista, `serums_profile`).
 - `e2e_multi.js` (9), `e2e_examenes.js` (9), `e2e_flash_ia.js` (5), `e2e_estudio.js` (20: repaso, dudé, ⭐, nota, filtros, buscador, respaldo), `e2e_oficial.js` (15: simulacro oficial, mapa, proyección, historial), `e2e_b3.js` (16: oscuro, letra, pregunta del día, comodín, teclado). Total esperado: 145/145.
-- **2026-12-02:** `e2e_bloqueo.js` (20: marca fija + Desmarcar) y `e2e_t40.js` (40: pager, mapa, pestañas, barras fijas, consejos, aviso ENAM, respaldo malicioso, CSP). Las pruebas antiguas llevan una línea `// T-40` que corre el banco en "lista", apaga los consejos y abre plegables/pestañas (`_tmp/pruebas/_inyectar_t40.py`). **Total esperado: 294/294** (19 scripts; `e2e_css.js` prueba servidor, sin internet y doble clic).
+- **2026-12-02:** `e2e_bloqueo.js` (20: marca fija + Desmarcar) y `e2e_t40.js` (40: pager, mapa, pestañas, barras fijas, consejos, aviso ENAM, respaldo malicioso, CSP). Las pruebas antiguas llevan una línea `// T-40` que corre el banco en "lista", apaga los consejos y abre plegables/pestañas (`_tmp/pruebas/_inyectar_t40.py`). **Total esperado: 299/299** (19 scripts; `e2e_css.js` 14: CSS/JS separados, CSP estricta, servidor, sin internet y doble clic).
 - Medir scroll: `node _tmp/ux/medir_t40.js 390 844 t40w390` (pantallas de scroll por vista).
 - `preview.js` → captura de las 5 caras de Doki en `$env:SHOT`.
 - `live.js` → espera a que GitHub Pages publique la versión nueva y la valida.
@@ -149,7 +149,7 @@ Solo si corresponde: abrir la URL de Pages y forzar recarga (Ctrl+F5). Debe most
 
 ## Al cerrar
 
-- [ ] `node --check` OK y `script 1 1 | style 0 0`.
+- [ ] `node --check js\app.js` OK y `script 0 1 | style 0 0`.
 - [ ] `stats` y `check` OK.
 - [ ] Certificación por tema (filas 28–31) y mascota/colores (fila 32) probados.
 - [ ] Checklist de navegador completo (incluye nav/plan/progreso).

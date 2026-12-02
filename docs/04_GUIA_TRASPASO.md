@@ -10,7 +10,9 @@ App web móvil, estática (HTML/CSS/JS puro), para practicar preguntas del **SER
 
 ```
 C:\Users\sambrosio_hnc\MOCKUP\
-├─ index.html                 ← la app (HTML+CSS+JS+datos embebidos)
+├─ index.html                 ← la app (solo HTML)
+├─ css/app.css                ← estilos
+├─ js/app.js                  ← lógica + datos embebidos (los datos, solo vía tools/sync_index.py)
 ├─ serums_banco_data.js       ← datos (fuente única)
 ├─ banco_registro.json        ← anti-duplicado
 ├─ tools\

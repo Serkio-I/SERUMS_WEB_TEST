@@ -25,7 +25,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 | Toasts | `#toastHost` | Refuerzos y medallas |
 | Datos | `const EXAMES = {...}` | 500 preguntas embebidas (no editar a mano) |
 | Etiquetas | `const EXAM_LABELS = {...}` | Nombre visible de cada examen |
-| Lógica | resto del `<script>` | Simulacro + Flash + Progreso/Plan |
+| Lógica | **`js/app.js`** (desde T-44; `<script src="js/app.js?v=…">` al final del body) | Práctica libre + Flash + Progreso/Plan |
 
 ## Funciones clave
 
@@ -120,7 +120,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 ## Reglas de edición (obligatorias)
 
 1. **Cambios incrementales.** No reescribas `index.html` completo.
-2. **No toques la línea de datos** (`const EXAMES = …`): se actualiza con `tools/sync_index.py`.
+2. **No toques la línea de datos** (`const EXAMES = …` y `EXAM_LABELS` en `js/app.js`): se actualiza con `tools/sync_index.py`.
 3. **Sin frameworks, sin CDN, sin build.** HTML/CSS/JS puro.
 4. **Mobile-first** (~360–480 px). Prueba en ancho de celular.
 5. **No rompas** `localStorage['serums_marks']` ni el formato `{ "EXAM:N": { picked: "A" } }`.
@@ -140,14 +140,14 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - `#flashCustomN` define N personalizado; si lo cambias por JS, dispara `input` para actualizar el tiempo estimado.
 - El timer del Flash solo repinta en el primer tick (1 s): tras iniciar, el texto puede quedar un instante con el valor anterior.
 - `serums_progress` y `serums_marks` son **independientes**: no mezcles sus operaciones de borrado (RN-24). Las certificaciones van en `serums_progress.certs`.
-- **CSS solo en `css/app.css` (0 `<style>` en `index.html`) y un solo `<script>`.** El CSS nuevo va al final de `css/app.css`. No pegues CSS ni otro `<script>` al final del archivo: así se rompió producción en `b0409e9` (CSS impreso como texto, “Unexpected token '<'”). El CSS nuevo va antes de `</style>`; el JS nuevo, dentro del único script, antes de `initApp()`.
+- **CSS solo en `css/app.css` y JS solo en `js/app.js`** (0 `<style>` y 0 JS en línea en `index.html`). El CSS nuevo va al final de `css/app.css`; el JS nuevo, en `js/app.js` antes de `initApp()`. **Nada de `onclick=` ni `javascript:`**: la CSP (`script-src 'self'`) los bloquea; usa `addEventListener`. No pegues CSS ni otro `<script>` al final del archivo: así se rompió producción en `b0409e9` (CSS impreso como texto, “Unexpected token '<'”). El CSS nuevo va antes de `</style>`; el JS nuevo, dentro del único script, antes de `initApp()`.
 - No “sobrescribas” funciones con `const orig = f; f = function…`: las funciones son declaraciones; edita la función original.
 - El botón del modo Flash llama `flashResetAll()`: si arrancas un Flash por código (simulacro de 100, certificación), configura `flash` **después** de hacer clic en el botón.
 - Al cambiar `TOPIC_KEYWORDS`, recuerda que cambian el quiz por tema, los temas certificables y el número de medallas.
 
 ## Checklist al cerrar
 
-- [ ] `node --check` del JS extraído pasa.
+- [ ] `node --check js\app.js` pasa.
 - [ ] 500 tarjetas en "Todas"; 100 por examen.
 - [ ] Marcar → resultado + respuesta + botón IA.
 - [ ] Recargar → la marca persiste.
@@ -163,5 +163,5 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - [ ] "Reiniciar progreso" borra progreso y **no** las marcas.
 - [ ] Certificación (RN-30/31): meta “Repasar Endocrinología” → modal → miniquiz solo del tema → aprobar da medalla; fallar suma intento.
 - [ ] Mascota y colores (RN-32/33) visibles en Practicar, Mi plan y Progreso.
-- [ ] `index.html` tiene exactamente 1 `<script>`, 0 `<style>` y 1 `<link href="css/app.css?v=…">`.
+- [ ] `index.html` tiene 0 JS/CSS en línea, 1 `<script src="js/app.js?v=…">` y 1 `<link href="css/app.css?v=…">` con la misma versión.
 - [ ] Sin errores en consola.
