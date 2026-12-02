@@ -324,11 +324,21 @@
 - [x] CSP más estricta: `script-src 'self'` (sin `'unsafe-inline'`): un `onerror=` inyectado ya no se ejecuta. `sw.js` precachea `js/app.js`.
 - [x] `tools/sync_index.py` escribe los datos en `js/app.js` (idempotente: dos corridas, mismo MD5).
 - [x] Sin cambios visibles (5 vistas idénticas pixel a pixel); doble clic y sin internet OK. `e2e_css.js` 14/14; total **299/299**.
-- [ ] Siguiente: datos → `datos/banco.js` (separar `EXAMES` del código), luego `js/config.js`.
+- [x] Siguiente: datos → `datos/banco.js` (T-45).
+
+### T-45 · Cambio pequeño 3: datos fuera del código — **✅ HECHO 2026-12-02**
+- [x] `EXAMES` + `EXAM_LABELS` → `datos/banco.js` (3,7 MB, **generado** por `tools/sync_index.py`); `js/app.js` queda con solo lógica (≈ 270 KB). Se cargan en ese orden, mismo `?v=0.15.3`; `sw.js` los precachea.
+- [x] `BANK_VERSION` = huella SHA-1 del banco (hoy `bbe33ae05f`): visible en Ajustes y guardada en cada respaldo (`bankVersion`) para rastrear con qué banco respondió cada quien.
+- [x] `sync_index.py` regenera `datos/banco.js` completo; idéntico al separado (mismo MD5 en 3 corridas).
+- [x] Sin cambios visibles: 5 vistas idénticas pixel a pixel contra la v0.15.2 publicada. `e2e_css.js` 17/17; total **302/302**.
+- [ ] Siguiente: `js/config.js` (lo que se ajusta seguido, en un solo lugar).
 
 ---
 
 ## Changelog
+
+### v0.15.3 — 2026-12-02
+- Datos separados en `datos/banco.js` con huella `BANK_VERSION` (T-45), sin cambios visibles.
 
 ### v0.15.2 — 2026-12-02
 - JS separado en `js/app.js` y CSP estricta para scripts (T-44), sin cambios visibles.

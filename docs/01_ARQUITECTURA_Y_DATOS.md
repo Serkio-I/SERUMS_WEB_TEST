@@ -8,7 +8,8 @@
 |---|---|---|
 | `index.html` | **Estructura HTML** de la app (desde T-44). | Cambiar pantallas. |
 | `css/app.css` | Estilos (T-43). | Cambiar aspecto. |
-| `js/app.js` | Lógica + datos embebidos (`EXAMES`, `EXAM_LABELS`) (T-44). | Cambiar lógica y modos; datos solo vía `sync_index.py`. |
+| `js/app.js` | Lógica (T-44). | Cambiar lógica y modos. |
+| `datos/banco.js` | `EXAMES`, `EXAM_LABELS`, `BANK_VERSION` (T-45). **Generado** por `tools/sync_index.py`. | No a mano. |
 | `serums_banco_data.js` | **Fuente única de datos** (`const EXAMES = {...}`). | Importar preguntas (vía `registro.py`). |
 | `banco_registro.json` | Registro anti-solape (huellas SHA-1). | Automático con `registro.py`. |
 | `tools/registro.py` | `build` / `stats` / `check` / `import`. | Importar/validar preguntas. |
@@ -141,7 +142,7 @@ const EXAMES = {
 - `#examFilter`: botones `.chip` por examen + `.chip.reset-btn` ("Desmarcar").
 - `<main id="bankContent">`: aquí se inyectan las tarjetas.
 - `<footer>`: fuente/verificación.
-- Un único `<script src="js/app.js?v=…">` al final del body, con todo el JS y `EXAMES` embebido (sigue abriendo con doble clic).
+- Dos `<script src>` al final del body: `datos/banco.js` (datos) y luego `js/app.js` (lógica), con el mismo `?v=`. Sigue abriendo con doble clic.
 
 ## 9. Agregar preguntas (flujo)
 

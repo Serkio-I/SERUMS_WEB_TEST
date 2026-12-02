@@ -9,8 +9,8 @@ description: Agregar, importar o corregir preguntas del banco (Salud Ocupacional
 
 ## Regla de oro
 
-`serums_banco_data.js` es la **fuente única**. `index.html` solo tiene una copia embebida.
-**Nunca** edites las preguntas directamente en `index.html`: se pisan en el próximo `sync_index.py`.
+`serums_banco_data.js` es la **fuente única**. `datos/banco.js` es la copia que carga la app (generada; desde T-45).
+**Nunca** edites las preguntas en `datos/banco.js`: se pisan en el próximo `sync_index.py`.
 
 ## Pipeline obligatorio
 
@@ -69,7 +69,7 @@ python tools/registro.py check
 | `ENAM-*` | **ENAM** |
 | cualquier otro (`2025-I`, `2024-II-I`, `SIM-*`) | **Salud Ocupacional** |
 
-La app clasifica sola por el prefijo (`AREAS` en `index.html`): no hay que registrar nada aparte.
+La app clasifica sola por el prefijo (`AREAS` en `js/app.js`): no hay que registrar nada aparte.
 
 ## Claves ENAM (RN-36)
 
@@ -128,7 +128,7 @@ Para lotes ENAM hay un script de referencia en `_tmp/fetch_enam.py` (descarga lo
 
 - [ ] `registro.py stats` muestra el total esperado y el examen nuevo con 100 (SERUMS) u 180 (ENAM).
 - [ ] `registro.py check` → **0 duplicados dentro del mismo examen** (las repetidas entre exámenes son normales).
-- [ ] `sync_index.py` corrió y `index.html` tiene el conteo nuevo.
+- [ ] `sync_index.py` corrió, `datos/banco.js` tiene el conteo nuevo y cambió su `BANK_VERSION`.
 - [ ] La app muestra la pestaña nueva en la sección correcta con las tarjetas esperadas.
 - [ ] Si es ENAM: `meta.status = "clave_no_oficial"` y el aviso visible.
 - [ ] Si es generada: cada pregunta tiene `meta.ref` a la norma.

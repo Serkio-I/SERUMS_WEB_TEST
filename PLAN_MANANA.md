@@ -11,7 +11,7 @@ Actualizado: **2026-12-02**. Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`.
 >   - **Menos scroll** (auditoría `_tmp/ux/AUDITORIA_UX.md`): banco una pregunta por pantalla con ← → / deslizar / 🗺 Mapa, cabecera de una fila, Flash con CTA y barra de acción fijas, Progreso en pestañas, Mi plan plegado. Practicar 20 → 1,5 pantallas; Progreso 9 → 1,4 (RN-43).
 >   - **14 consejos de primera vez** (`serums_hints`, RN-44).
 >   - **Seguridad inmediata**: respaldo saneado (XSS), CSP (RN-45). Informe completo: `docs/07_SEGURIDAD_Y_ESCALADO.md`.
-> - **Primera pregunta de mañana:** ¿cómo se ve la v0.15.0 en tu celular (Práctica libre, Flash definitivo, una pregunta por pantalla, consejos)? ¿Arrancamos la Fase 1 de `docs/08` (repo privado; siguiente cambio pequeño: sacar los datos a `datos/banco.js`)?
+> - **Primera pregunta de mañana:** ¿cómo se ve la v0.15.0 en tu celular (Práctica libre, Flash definitivo, una pregunta por pantalla, consejos)? ¿Arrancamos la Fase 1 de `docs/08` (repo privado; siguiente cambio pequeño: `js/config.js` con lo que se ajusta seguido)?
 > - **Decisiones que esperan a la usuaria (de `docs/07` §8):** A/B/C para cobrar (recomendado **B freemium**: app gratis estática + Premium en Supabase); reformular la invariante 11 si elige B/C; **Banco Selecto**: retirarlo o pedir licencia (riesgo legal, hoy público); repo privado + Cloudflare Pages; token fine-grained; CAPTCHA; deep-link IA en Premium; contador y abogado antes del primer cobro.
 > - **Pendientes, en orden:**
 >   1. Feedback del celular sobre v0.15.0 → ajustar.
@@ -22,7 +22,7 @@ Actualizado: **2026-12-02**. Ubicación: `C:\Users\sambrosio_hnc\MOCKUP`.
 >   5. UX que quedó de la auditoría: hoja inferior para nueva meta y certificar, carrusel de "Próximos días", máximo 1 toast a la vez.
 > - **Aristas:** (a) **lanzar** → fase 0/1 de `docs/07` (recomendada si quiere cobrar pronto); (b) **contenido** → subtemas SERUMS + inmunizaciones; (c) **pulido UX** → lo que quedó de la auditoría.
 > - **Pruebas:** `node tools/servidor_pruebas.js 8765` + los 18 scripts de `_tmp/pruebas/` (lista en la skill `serums-verificar`). Medir scroll: `node _tmp/ux/medir_t40.js 390 844 t40w390`.
-> - **Antes de cualquier commit:** 0 JS/CSS en línea (`css/app.css` + `js/app.js`), `node --check js/app.js`, `node --check`, `registro.py check` y Playwright. Push solo si la usuaria lo pide.
+> - **Antes de cualquier commit:** 0 JS/CSS en línea (`css/app.css` + `datos/banco.js` + `js/app.js`), `node --check` de los JS, `node --check`, `registro.py check` y Playwright. Push solo si la usuaria lo pide.
 
 ## Estado al cerrar hoy
 

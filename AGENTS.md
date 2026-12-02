@@ -31,7 +31,8 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 |---|---|---|
 | `index.html` | **La app**: solo HTML (desde T-44) | Sí, con cuidado (skill `serums-app`) |
 | `css/app.css` | Estilos (T-43) | Sí |
-| `js/app.js` | Lógica + datos embebidos `EXAMES`/`EXAM_LABELS` (T-44; los datos solo vía `sync_index.py`) | Sí, con cuidado |
+| `js/app.js` | Lógica de la app (T-44) | Sí, con cuidado (skill `serums-app`) |
+| `datos/banco.js` | `EXAMES`, `EXAM_LABELS`, `BANK_VERSION` (T-45). **Generado** por `sync_index.py` | **No a mano** |
 | `serums_banco_data.js` | **Fuente única de datos** (`const EXAMES = {...}`) | Sí, solo vía `tools/` (skill `serums-datos`) |
 | `tools/registro.py` | `build` / `stats` / `check` / `import` + anti-duplicado SHA-1 | Sí |
 | `tools/sync_index.py` | Re-embebe datos en `index.html` y regenera pestañas | Sí |
@@ -55,7 +56,7 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 
 1. `EXAMES` mantiene el formato de `docs/01_ARQUITECTURA_Y_DATOS.md` §4.
 2. Cada pregunta: **4 opciones** con prefijo `"X. "` y `ans.letra` válida.
-3. Después de `registro.py import` → **siempre** `python tools/sync_index.py` (reescribe los datos en `js/app.js`).
+3. Después de `registro.py import` → **siempre** `python tools/sync_index.py` (regenera `datos/banco.js` completo).
 4. La app debe abrir con **doble clic** (sin servidor) y en GitHub Pages.
 5. No romper `localStorage['serums_marks']` (marcas), `['serums_progress']` (plan/progreso), `['serums_topics']` (etiquetas manuales), `['serums_profile']` (especialidad soñada, títulos, tema, letra y `bankLayout`), `['serums_review']` (repaso espaciado, ⭐, notas, dudas) ni `['serums_hints']` (consejos vistos). El respaldo exporta todo lo `serums_*`.
 6. Mobile-first (~360–480 px). **Sin frameworks, sin CDN, sin build.**
@@ -148,6 +149,7 @@ Comandos rápidos: `/serums-retomar` (al empezar), `/serums-cierre` (al terminar
 | 2026-12-02 | Estructura para **1 000 → 10 000 usuarias**, fuera del repo público; todo **rastreable** y el código listo para pequeñas variaciones | `docs/08_PLAN_DESPLIEGUE.md`, `APP_VERSION` |
 | 2026-12-02 | Avanzar en **cambios pequeños, sin romper nada**: primero el CSS a `css/app.css` (idéntico pixel a pixel) | `css/app.css`, `sw.js`, T-43 |
 | 2026-12-02 | Cambio pequeño 2: JS a `js/app.js` y CSP sin `'unsafe-inline'` en scripts (idéntico pixel a pixel) | `js/app.js`, `tools/sync_index.py`, T-44 |
+| 2026-12-02 | Cambio pequeño 3: datos a `datos/banco.js` con huella `BANK_VERSION` visible en Ajustes y en el respaldo | `datos/banco.js`, `tools/sync_index.py`, T-45 |
 | 2026-12-02 | Revisar **seguridad y escalado para cobrar** (suscripción o Yape con activación manual, login, Supabase, términos y reembolsos) | `docs/07_SEGURIDAD_Y_ESCALADO.md`; arreglos inmediatos T-41. Decisiones pendientes de la usuaria en su §8 |
 
 ## 9. Cómo actualizar este arnés

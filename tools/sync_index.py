@@ -2,10 +2,11 @@
 # -*- coding: utf-8 -*-
 """
 Sincroniza la app con serums_banco_data.js (fuente única de datos).
-Desde T-44 los datos viven en js/app.js (EXAMES, EXAM_LABELS) y los textos en index.html.
+Desde T-45 los datos viven en datos/banco.js (EXAMES, EXAM_LABELS, BANK_VERSION), que se
+regenera COMPLETO en cada corrida; los textos siguen en index.html. js/app.js (lógica) no se toca.
 
 Hace, de forma idempotente:
-  1. Re-embebe EXAMES (todos los exámenes del data.js) dentro de js/app.js.
+  1. Escribe EXAMES (todos los exámenes del data.js) en datos/banco.js, con BANK_VERSION (huella SHA-1).
   2. Regenera EXAM_LABELS (etiqueta + subtítulo por examen).
   3. Regenera los botones .chip del filtro de exámenes.
   4. Actualiza los textos de cabecera/pie con el conteo total.
@@ -15,6 +16,7 @@ Uso:
 
 Después de cualquier `registro.py import`, correr esto y la app queda al día.
 """
+import hashlib
 import io
 import json
 import os
@@ -23,7 +25,9 @@ import re
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_JS = os.path.join(BASE, "serums_banco_data.js")
 INDEX = os.path.join(BASE, "index.html")
-APP_JS = os.path.join(BASE, "js", "app.js")
+BANCO_JS = os.path.join(BASE, "datos", "banco.js")
+BANCO_HEAD = ("// Pacha Med · banco de preguntas. ARCHIVO GENERADO por tools/sync_index.py desde serums_banco_data.js: NO EDITAR A MANO.\n"
+              "// Se carga antes de js/app.js. Huella del banco: ver BANK_VERSION.\n")
 
 # Etiquetas de presentación (label, subtítulo). El orden manda en las pestañas.
 LABELS = {
@@ -71,18 +75,8 @@ def main():
     # reordenar cronológicamente para que "Todas" respete el orden de las pestañas
     data = {k: data[k] for k in exams}
 
-    with io.open(APP_JS, encoding="utf-8") as f:
-        t = f.read()
-
-    # 1) EXAMES embebido (js/app.js)
-    i0 = t.index("const EXAMES = ")
-    i1 = t.index("const EXAM_LABELS")
+    # 1) y 2) datos/banco.js completo: EXAMES + EXAM_LABELS + BANK_VERSION
     compact = json.dumps(data, ensure_ascii=False)
-    t = t[:i0] + "const EXAMES = " + compact + ";\n\n    " + t[i1:]
-
-    # 2) EXAM_LABELS
-    j0 = t.index("const EXAM_LABELS")
-    j1 = t.index("const IA_CONTEXT")
     lines = ["const EXAM_LABELS = {"]
     for idx, k in enumerate(exams):
         lab, sub = LABELS.get(k, (k, "Medicina Humana"))
@@ -90,10 +84,12 @@ def main():
         lines.append('    "label": "%s",' % lab)
         lines.append('    "sub": "%s"' % sub)
         lines.append("  }" + ("," if idx < len(exams) - 1 else ""))
-    lines.append("};\n\n    ")
-    t = t[:j0] + "\n".join(lines) + t[j1:]
-    with io.open(APP_JS, "w", encoding="utf-8", newline="\n") as f:
-        f.write(t)
+    lines.append("};")
+    body = "const EXAMES = " + compact + ";\n\n" + "\n".join(lines) + "\n"
+    bank_version = hashlib.sha1(body.encode("utf-8")).hexdigest()[:10]
+    os.makedirs(os.path.dirname(BANCO_JS), exist_ok=True)
+    with io.open(BANCO_JS, "w", encoding="utf-8", newline="\n") as f:
+        f.write(BANCO_HEAD + body + 'const BANK_VERSION = "%s";\n' % bank_version)
 
     # 3) y 4) trabajan sobre el HTML
     with io.open(INDEX, encoding="utf-8") as f:
@@ -124,7 +120,7 @@ def main():
     with io.open(INDEX, "w", encoding="utf-8", newline="\n") as f:
         f.write(t)
 
-    print("js/app.js e index.html sincronizados:")
+    print("datos/banco.js (BANK_VERSION %s) e index.html sincronizados:" % bank_version)
     for k in exams:
         print("  %-12s %3d" % (k, len(data[k])))
     print("  TOTAL        %3d" % total)

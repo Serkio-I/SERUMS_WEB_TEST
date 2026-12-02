@@ -23,8 +23,8 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 | Mi plan | `#viewPlan` | `#planEmpty` (formulario), `#planActive` (resumen/hoy/semana/próximos) |
 | Progreso | `#viewProgreso` | Stats, `#badgeGrid`, `#examProgress`, `#progressReset` |
 | Toasts | `#toastHost` | Refuerzos y medallas |
-| Datos | `const EXAMES = {...}` | 500 preguntas embebidas (no editar a mano) |
-| Etiquetas | `const EXAM_LABELS = {...}` | Nombre visible de cada examen |
+| Datos | `datos/banco.js` (generado): `const EXAMES = {...}` | 500 preguntas embebidas (no editar a mano) |
+| Etiquetas | `datos/banco.js`: `const EXAM_LABELS = {...}` + `BANK_VERSION` | Nombre visible de cada examen |
 | Lógica | **`js/app.js`** (desde T-44; `<script src="js/app.js?v=…">` al final del body) | Práctica libre + Flash + Progreso/Plan |
 
 ## Funciones clave
@@ -120,7 +120,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 ## Reglas de edición (obligatorias)
 
 1. **Cambios incrementales.** No reescribas `index.html` completo.
-2. **No toques la línea de datos** (`const EXAMES = …` y `EXAM_LABELS` en `js/app.js`): se actualiza con `tools/sync_index.py`.
+2. **No toques `datos/banco.js`** (`EXAMES`, `EXAM_LABELS`, `BANK_VERSION`): lo genera `tools/sync_index.py`. Se carga **antes** de `js/app.js`.
 3. **Sin frameworks, sin CDN, sin build.** HTML/CSS/JS puro.
 4. **Mobile-first** (~360–480 px). Prueba en ancho de celular.
 5. **No rompas** `localStorage['serums_marks']` ni el formato `{ "EXAM:N": { picked: "A" } }`.
