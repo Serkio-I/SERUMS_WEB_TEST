@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Pacha Med">
   <title>Banco de preguntas · Salud Ocupacional y ENAM · Medicina Humana Perú</title>
-  <link rel="stylesheet" href="css/app.css?v=0.16.0">
+  <link rel="stylesheet" href="css/app.css?v=0.17.0">
 </head>
 <body>
   <div class="container">
@@ -63,7 +63,7 @@
 
     <section id="viewFlash" class="view-flash" hidden>
       <div id="flashPhaseConfig" class="flash-phase">
-        <h2>⚡ Modo Flash</h2><p class="muted" style="margin:-6px 0 14px">Preguntas al azar, 72 s cada una.</p>
+        <h2>⚡ Modo Flash</h2><p class="muted" style="margin:-6px 0 14px">Preguntas al azar, ≈ <span data-seg-q>50</span> s cada una.</p>
         <button type="button" class="official-mock" id="flashOfficialBtn"><span class="om-ic">🎓</span><span><b>Simulacro oficial</b><small>Armado con el peso del temario · sin ver respuestas hasta entregar</small></span><span class="arrow">→</span></button>
         <div class="flash-field">
           <div class="flash-label">Cantidad de preguntas</div>
@@ -94,7 +94,7 @@
           <div class="flash-music" id="flashMusic"></div>
         </details>
         <div class="flash-cta-bar">
-          <div class="flash-time">Tiempo total: <b id="flashTime">24:00</b> &nbsp;(<span id="flashTimeR">20 × 72 s = 24:00</span>)</div>
+          <div class="flash-time">Tiempo estimado: <b id="flashTime">16:40</b> · <span id="flashTimeR">50 s por pregunta</span></div>
           <button type="button" id="flashStart" class="flash-start">¡Empezar ahora! →</button>
         </div>
       </div>
@@ -304,7 +304,7 @@
       </div>
       <div class="card" id="paceCard" data-ptab-panel="resumen" hidden>
         <h2>⏱️ Tu ritmo</h2>
-        <p class="pace-head">Promedio por pregunta en tus Flash y simulacros: <b id="paceAvg"></b> <span class="muted">(meta ≤ 72 s)</span></p>
+        <p class="pace-head">Promedio por pregunta en tus Flash y simulacros: <b id="paceAvg"></b> <span class="muted">(tiempo estimado <span data-seg-q>50</span> s)</span></p>
         <p class="muted" id="paceMsg"></p>
         <div class="pace-list" id="paceList"></div>
       </div>
@@ -466,8 +466,8 @@
     Banco de preguntas · Salud Ocupacional (SERUMS/ENCAPS) y ENAM · Fuentes: MINSA (gob.pe) y ASPEFAM · Actualizado 2026-12-01
   </footer>
 
-  <script src="datos/banco.js?v=0.16.0"></script>
-  <script src="js/config.js?v=0.16.0"></script>
-  <script src="js/app.js?v=0.16.0"></script>
+  <script src="datos/banco.js?v=0.17.0"></script>
+  <script src="js/config.js?v=0.17.0"></script>
+  <script src="js/app.js?v=0.17.0"></script>
 </body>
 </html>

@@ -47,7 +47,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 - `flashRenderExamChips()`, `flashRenderTopics()`, `flashRenderConfig()`.
 - `flashStart()` → sortea N y arranca timer (respeta tema).
 - `flashRenderExam()`, `flashEvaluateMark()`, `flashMark()`, `flashNext()`.
-- `flashStartTimer()` / `flashStopTimer()` → 1 s; `FLASH_TIME_PER_Q_MS = 72 * 1000`.
+- `flashStartTimer()` / `flashStopTimer()` → 1 s; `FLASH_TIME_PER_Q_MS = SEG_Q * 1000` (`SEG_Q` = `APP_CONFIG.reglas.segundosPorPregunta` = 50). Nunca escribas los segundos a mano: usa `SEG_Q` (JS) o `<span data-seg-q>` (HTML).
 - `flashFinish()` → puntaje + listas + veredicto por tema (`#flashTopicNote`).
 - `flashExit()`, `flashResetAll()`.
 - `#flashSaveImg` → PNG con Canvas (1080×1350).
@@ -120,7 +120,7 @@ Cambiar la app (UI, lógica, modos) **de forma incremental**, sin romper el Modo
 ## Reglas de edición (obligatorias)
 
 1. **Cambios incrementales.** No reescribas `index.html` completo.
-2. **Números ajustables y reglas van en `js/config.js` (`APP_CONFIG`)**, no sueltos en `js/app.js`. Las `reglas` (72 s, certificación, repaso) solo cambian con confirmación de la usuaria.
+2. **Números ajustables y reglas van en `js/config.js` (`APP_CONFIG`)**, no sueltos en `js/app.js`. Las `reglas` (50 s por pregunta, certificación, repaso) solo cambian con confirmación de la usuaria.
 3. **No toques `datos/banco.js`** (`EXAMES`, `EXAM_LABELS`, `BANK_VERSION`): lo genera `tools/sync_index.py`. Se carga **antes** de `js/app.js`.
 3. **Sin frameworks, sin CDN, sin build.** HTML/CSS/JS puro.
 4. **Mobile-first** (~360–480 px). Prueba en ancho de celular.

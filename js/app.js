@@ -881,7 +881,11 @@
     });
 
     // ============ FLASH MODE (T-03: config) ============
-    const FLASH_TIME_PER_Q_MS = APP_CONFIG.reglas.segundosPorPregunta * 1000; // RN-08
+    const SEG_Q = APP_CONFIG.reglas.segundosPorPregunta;  // RN-08 (T-47: 50 s = 180 preguntas en 2 h 30 min)
+    const FLASH_TIME_PER_Q_MS = SEG_Q * 1000;
+    const PACE_OK = Math.round(SEG_Q * 5 / 6);    // ritmo cómodo (verde)
+    const PACE_FAST = Math.round(SEG_Q * 5 / 8);  // "vas sobrada"
+    const PACE_SCALE = SEG_Q * 1.25;              // largo de la barra de ritmo
 
     let flash = {
       phase: "config",
@@ -999,7 +1003,7 @@
       setText("certTitle", "¿Certificas " + tema + "?");
       const txt = document.getElementById("certText");
       if (txt) txt.innerHTML = "El banco tiene preguntas de <b>" + escapeHtml(tema) + "</b>. Rinde un miniquiz de <b>" + n +
-        " preguntas</b> (72 s c/u) y, si aciertas al menos <b>" + certPassMark(n) + " de " + n + "</b>, ganas la medalla <b>" +
+        " preguntas</b> (≈ " + SEG_Q + " s c/u) y, si aciertas al menos <b>" + certPassMark(n) + " de " + n + "</b>, ganas la medalla <b>" +
         escapeHtml(certName(info)) + "</b>.";
       modal.hidden = false;
       const yes = document.getElementById("certYes");
@@ -1243,7 +1247,7 @@
       const sec = s % 60;
       const tstr = (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
       if (timeEl) timeEl.textContent = tstr;
-      if (timeREl) timeREl.textContent = (flash.n || 0) + " × 72 s = " + tstr;
+      if (timeREl) timeREl.textContent = SEG_Q + " s por pregunta";
       renderMusic();
       const poolEl = document.getElementById("flashPoolInfo");
       if (poolEl) {
@@ -3248,9 +3252,9 @@
     function startOfficialMock() {
       const keys = buildOfficialMock(activeArea);
       if (!keys.length) { showToast("Aún no hay preguntas etiquetadas para armar el simulacro.", "bad"); return; }
-      const mins = Math.round(keys.length * 72 / 60);
+      const mins = Math.round(keys.length * SEG_Q / 60);
       const name = activeArea === "enam" ? "ENAM" : "SERUMS";
-      if (!confirm("Simulacro oficial " + name + ": " + keys.length + " preguntas con el peso del temario, " + Math.floor(mins / 60) + " h " + (mins % 60) + " min (72 s c/u).\n\nComo el examen real: no verás si acertaste hasta entregar. Puedes ir y volver entre preguntas y marcar 🚩 para revisar. ¿Empezamos?")) return;
+      if (!confirm("Simulacro oficial " + name + ": " + keys.length + " preguntas con el peso del temario, " + Math.floor(mins / 60) + " h " + (mins % 60) + " min (≈ " + SEG_Q + " s por pregunta).\n\nComo el examen real: no verás si acertaste hasta entregar. Puedes ir y volver entre preguntas y marcar 🚩 para revisar. ¿Empezamos?")) return;
       if (flash.phase === "exam" && !flash.finished && !confirm("Hay un Flash en curso. ¿Salir y empezar el simulacro?")) return;
       switchView("practicar");
       const btn = document.querySelector('.mode-btn[data-mode="flash"]');
@@ -3827,7 +3831,7 @@
       if (!host) return;
       const n = parseInt(String(flash.n || 0), 10) || 0;
       if (!n) { host.innerHTML = ""; return; }
-      const min = n * 72 / 60;
+      const min = n * SEG_Q / 60;
       const ti = musicTier(min), T = MUSIC_TIERS[ti];
       const songs = Math.max(1, Math.round(min / SONG_MIN));
       let mine = (loadProfile().playlists || {})[T.id];
@@ -3835,8 +3839,8 @@
       let next = "";
       if (ti < MUSIC_TIERS.length - 1) {
         const N = MUSIC_TIERS[ti + 1];
-        const needQ = Math.max(N.q, Math.ceil(T.max * 60 / 72));
-        next = '<p class="mu-next">Sube a <b>' + needQ + " preguntas</b> y armas un " + N.icon + " <b>" + N.name + "</b> (≈ " + Math.round(needQ * 72 / 60 / SONG_MIN) + " canciones) 🚀</p>";
+        const needQ = Math.max(N.q, Math.ceil(T.max * 60 / SEG_Q));
+        next = '<p class="mu-next">Sube a <b>' + needQ + " preguntas</b> y armas un " + N.icon + " <b>" + N.name + "</b> (≈ " + Math.round(needQ * SEG_Q / 60 / SONG_MIN) + " canciones) 🚀</p>";
       } else next = '<p class="mu-next">Nivel máximo: esto ya es un examen real. ¡Eres una leyenda! 👑</p>';
       host.innerHTML =
         '<div class="mu-top"><span class="mu-ic">🎧</span><span><b>¿Estudias con música?</b><small>Esta ronda dura ≈ ' + Math.round(min) + " min ≈ " + songs + (songs === 1 ? " canción" : " canciones") + "</small></span></div>" +
@@ -3958,14 +3962,14 @@
       showToast("📅 Abre el archivo descargado y tu calendario creará el recordatorio diario de las " + t + ".", "ok");
     }
 
-    // ===================== T-34: Dónde te demoras (ritmo por pregunta, meta 72 s) =====================
+    // ===================== T-34: Dónde te demoras (ritmo por pregunta, meta SEG_Q) =====================
     function flashPaceLine() {
       let sum = 0, n = 0;
       Object.keys(flash.marks || {}).forEach(function (i) { const m = flash.marks[i]; if (m && m.ms) { sum += Math.min(m.ms, 600000); n++; } });
       if (!n) return "";
       const avg = Math.round(sum / n / 1000);
-      const cls = avg <= 60 ? "ok" : avg <= 72 ? "warn" : "bad";
-      return '<p class="pace-line ' + cls + '">⏱️ Promedio <b>' + avg + " s</b> por pregunta · meta del examen ≤ 72 s" + (avg > 72 ? " · ¡apura un poquito!" : avg <= 45 ? " · ¡vas sobrada!" : "") + "</p>";
+      const cls = avg <= PACE_OK ? "ok" : avg <= SEG_Q ? "warn" : "bad";
+      return '<p class="pace-line ' + cls + '">⏱️ Promedio <b>' + avg + " s</b> por pregunta · tiempo estimado " + SEG_Q + " s" + (avg > SEG_Q ? " · ¡apura un poquito!" : avg <= PACE_FAST ? " · ¡vas sobrada!" : "") + "</p>";
     }
     function renderPace() {
       const host = document.getElementById("paceList");
@@ -3986,13 +3990,13 @@
       if (n < 5) return;
       const avg = Math.round(sum / n / 1000);
       setText("paceAvg", avg + " s");
-      setText("paceMsg", rows.length && rows[0].avg > 60 ? "Donde más te demoras: " + rows[0].g + " (≈ " + Math.round(rows[0].avg) + " s). Practícala en Flash para ganar soltura." : "Vas a buen ritmo para el examen (meta ≤ 72 s por pregunta).");
+      setText("paceMsg", rows.length && rows[0].avg > PACE_OK ? "Donde más te demoras: " + rows[0].g + " (≈ " + Math.round(rows[0].avg) + " s). Practícala en Flash para ganar soltura." : "Vas a buen ritmo para el examen (tiempo estimado " + SEG_Q + " s por pregunta).");
       host.innerHTML = rows.map(function (r) {
-        const s = Math.round(r.avg), w = Math.min(100, Math.round(r.avg / 90 * 100));
-        const cls = s <= 60 ? "ok" : s <= 72 ? "warn" : "bad";
+        const s = Math.round(r.avg), w = Math.min(100, Math.round(r.avg / PACE_SCALE * 100));
+        const cls = s <= PACE_OK ? "ok" : s <= SEG_Q ? "warn" : "bad";
         return '<div class="pace-row" style="--sc:' + (SPEC_ART[r.tema] || SPEC_ART.General).c + '">' + specArt(r.tema, "sm") +
           '<span class="pace-name">' + escapeHtml(r.g) + "<small>" + r.n + " respondidas</small></span>" +
-          '<span class="pace-bar"><i class="' + cls + '" style="width:' + w + '%"></i><em style="left:' + Math.round(72 / 90 * 100) + '%"></em></span>' +
+          '<span class="pace-bar"><i class="' + cls + '" style="width:' + w + '%"></i><em style="left:' + Math.round(SEG_Q / PACE_SCALE * 100) + '%"></em></span>' +
           '<b class="pace-s ' + cls + '">' + s + " s</b></div>";
       }).join("");
     }
@@ -4764,6 +4768,7 @@
       try { sessionStorage.setItem("serums_ptab", t); } catch (e) {}
     }
     function bindCompact() {
+      document.querySelectorAll("[data-seg-q]").forEach(function (el) { el.textContent = String(SEG_Q); }); // T-47
       const av = document.getElementById("appVersion");
       if (av) av.textContent = "Versión " + APP_VERSION + " · " + APP_BUILD + " · banco de " + Object.keys(EXAMES).reduce(function (a, e) { return a + EXAMES[e].length; }, 0) + " preguntas · huella del banco " + (typeof BANK_VERSION === "string" ? BANK_VERSION : "—");
       let t0 = "resumen";
@@ -4829,7 +4834,7 @@
       ["area", "#areaSwitch", "Aquí cambias de examen: <b>Salud Ocupacional</b> (SERUMS) o <b>ENAM</b>. Tu avance de cada uno se guarda por separado."],
       ["nooficial", "#noOficialBadge", "ASPEFAM no publica clave. Estas respuestas son <b>elaboradas, no oficiales</b>: úsalas para practicar y contrástalas si dudas. Tócame para leer más."],
       ["sesion", "#sessionCta", "Tu <b>sesión de hoy</b> ya está armada: repaso, lo que más toman y preguntas nuevas. Un toque y empiezas."],
-      ["modos", "#modeSwitch", "<b>Práctica libre</b>: recorre los exámenes, ves la respuesta al toque y puedes desmarcar para reintentar. <b>Flash</b>: preguntas al azar con 72 s cada una y respuesta definitiva, como en el examen."],
+      ["modos", "#modeSwitch", "<b>Práctica libre</b>: recorre los exámenes, ves la respuesta al toque y puedes desmarcar para reintentar. <b>Flash</b>: preguntas al azar con ≈ " + SEG_Q + " s cada una y respuesta definitiva, como en el examen."],
       ["responder", "#bankContent .q-card .opts", "Toca una opción y te digo al instante si está bien. Tu respuesta <b>queda fija</b>; para cambiarla usa <b>↺ Desmarcar</b>.", function () { return nMarks() === 0; }],
       ["pager", "#bankPager", "Pasa de pregunta con <b>←  →</b> o deslizando el dedo. Toca el número para abrir el <b>🗺 Mapa</b> y saltar a cualquiera.", function () { return bankLayout() === "pager"; }],
       ["ia", "#bankContent .deep-btn:not(.hidden)", "¿Quieres el porqué? Esto abre <b>ChatGPT</b> en otra pestaña con la pregunta lista. La app no envía nada por su cuenta.", function () { return nMarks() >= 1; }],

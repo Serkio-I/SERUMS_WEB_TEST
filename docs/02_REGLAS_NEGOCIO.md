@@ -32,8 +32,9 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 
 ## C. Tiempo
 
-**RN-08 · Tiempo por pregunta = 72 s (1:12).** ✅ **Confirmado por el usuario el 2026-11-24.**
-- **Tiempo total = N × 72 s.**
+**RN-08 · Tiempo por pregunta = 50 s.** ✅ **Cambiado por la usuaria el 2026-12-02** (antes 72 s, 2026-11-24): el examen real son **180 preguntas en 2 h 30 min** (9 000 s / 180 = 50 s). Vive en `js/config.js` → `reglas.segundosPorPregunta`.
+- **Tiempo total = N × 50 s** (Flash 20 → 16:40; simulacro oficial 180 → 2 h 30 min). En pantalla **no** se muestra el cálculo: solo "Tiempo estimado: mm:ss · 50 s por pregunta".
+- La música del Flash (canciones de ≈ 3,5 min), el ritmo por pregunta (verde ≤ 42 s, naranja ≤ 50 s, rojo > 50 s) y la certificación usan el mismo valor.
 - **Conteo regresivo** visible (mm:ss) y fijo/sticky en pantalla.
 - Al llegar a **00:00** → el examen **termina de inmediato** y pasa a resultados.
 - Las preguntas **sin responder** al agotarse el tiempo se cuentan como **incorrectas**.
@@ -108,7 +109,7 @@ Las N preguntas se sortean (aleatorio) del pool resultante. Si N > pool disponib
 
 **RN-30 · Certificación por tema.** Cuando el alumno agrega una meta en **Mi plan** cuyo título coincide con un tema del banco (`TOPIC_KEYWORDS`, o el nombre del tema), la app le **ofrece** certificarlo (modal “Ahora no” / “Sí, quiero la medalla”). La meta también muestra el botón **🏅 Certificar** para hacerlo después. Un tema es **certificable** si el banco tiene **≥ 5 preguntas** de ese tema. Si aprueba el miniquiz (RN-31) gana la medalla **“Médico [especialidad]”** (p. ej. “Médico Endocrinólogo”). Se guarda en `localStorage['serums_progress'].certs[tema] = { attempts, bestOk, bestN, earnedAt }` — **nunca** en `serums_marks` (RN-24). Si no llega al mínimo, el intento se registra (`attempts`) pero no da medalla. ✅
 
-**RN-31 · Miniquiz de certificación.** Es un Flash con **n = min(20, preguntas del tema)** preguntas al azar del tema, de **todos** los exámenes, con **72 s por pregunta** (RN-08) y el mismo flujo y resultados del Flash. Se **aprueba** con `aciertos ≥ ceil(0,75 × n)` (15 de 20; 7 de 9; 4 de 5). Al terminar, `#flashTopicNote` dice si ganó la medalla o cuántos aciertos le faltaron. Se puede repetir cuantas veces quiera. ✅
+**RN-31 · Miniquiz de certificación.** Es un Flash con **n = min(20, preguntas del tema)** preguntas al azar del tema, de **todos** los exámenes, con **50 s por pregunta** (RN-08) y el mismo flujo y resultados del Flash. Se **aprueba** con `aciertos ≥ ceil(0,75 × n)` (15 de 20; 7 de 9; 4 de 5). Al terminar, `#flashTopicNote` dice si ganó la medalla o cuántos aciertos le faltaron. Se puede repetir cuantas veces quiera. ✅
 
 **RN-32 · Mascota según el avance del día.** La mascota es **Pacha**, una **alpaca doctora** (personaje original y peruano) dibujada en SVG inline: copete de lana, orejas largas con interior lavanda, pestañas, bata blanca, ambo violeta, credencial turquesa y estetoscopio. Paleta crema + violeta + turquesa (amigable, no infantil, sin rosado). Sin imágenes externas.
 - **Dónde y tamaño:** grande en **Practicar** (84 px, con globo de diálogo y la barra del día), 120 px en **Progreso** (compañero) y 40 px en “Hoy” de **Mi plan**.
@@ -141,7 +142,7 @@ Las **barras** usan el color exacto; el **texto del %** usa un tono más oscuro 
 
 **RN-39 · Repaso espaciado.** Fallada o marcada 'La dudé' → vuelve al día siguiente; cada acierto la manda a 3, 7, 21 y 60 días; tras eso queda 'Dominada'. Se guarda en `serums_review` junto con ⭐ y notas. ✅
 
-**RN-40 · Simulacro oficial.** ENAM: 180 con la Tabla de especificaciones ASPEFAM; SERUMS: 100 repartidas por bloques. Solo preguntas oficiales; no muestra aciertos hasta entregar; 72 s/pregunta (RN-08). La nota proyectada es una estimación y se rotula como tal. ✅
+**RN-40 · Simulacro oficial.** ENAM: 180 con la Tabla de especificaciones ASPEFAM; SERUMS: 100 repartidas por bloques. Solo preguntas oficiales; no muestra aciertos hasta entregar; 50 s/pregunta (RN-08): 180 → 2 h 30 min. La nota proyectada es una estimación y se rotula como tal. ✅
 
 **RN-41 · Comodín de racha.** Un día sin estudiar cada 7 no corta la racha de estudio (no suma). ✅
 

@@ -60,7 +60,7 @@ Elementos:
   - Validación: entero entre 1 y total disponible (500). Si N > pool → avisar y usar el máximo.
 - **Exámenes (opcional, multiselección):** chips con check para cada examen + "Todos" (por defecto "Todos").
   - Si el usuario no elige ninguno → equivale a "Todos".
-- **Tiempo estimado:** se calcula y muestra en vivo: `N × 72 s` en formato `mm:ss` (o `h:mm:ss`). Ej.: 20 → `24:00`.
+- **Tiempo estimado:** se muestra en vivo como `Tiempo estimado: mm:ss · 50 s por pregunta` (sin escribir el cálculo). Ej.: 20 → `16:40`. Valor en `js/config.js` (RN-08, T-47).
 - **Botón "Iniciar"** (grande, ancho completo).
 - Texto de ayuda: "Se eligen al azar del banco. Al agotarse el tiempo, el examen termina."
 

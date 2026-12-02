@@ -4,13 +4,13 @@
 // · "version": NO la edites a mano. Usa:  python tools/version.py 0.16.0
 //   (cambia esto, los ?v= de index.html y la caché de sw.js a la vez).
 // · "reglas": son reglas de negocio (docs/02_REGLAS_NEGOCIO.md). Cambiarlas exige confirmación de la usuaria
-//   y una entrada en AGENTS.md §8 (p. ej. los 72 s por pregunta, RN-08).
+//   y una entrada en AGENTS.md §8 (p. ej. los segundos por pregunta, RN-08).
 // · "ajustes": se pueden afinar libremente; anota el cambio en docs/05_TAREAS_Y_CHANGELOG.md.
 const APP_CONFIG = Object.freeze({
-  version: Object.freeze({ app: "0.16.0", build: "2026-12-02" }),
+  version: Object.freeze({ app: "0.17.0", build: "2026-12-02" }),
 
   reglas: Object.freeze({
-    segundosPorPregunta: 72,          // RN-08 · Flash, sesión, certificación y simulacro oficial
+    segundosPorPregunta: 50,          // RN-08 · 180 preguntas en 2 h 30 min (9000 s / 180). Flash, sesión, certificación, simulacro oficial, música y ritmo
     certMinPreguntasTema: 5,          // RN-30 · un tema es certificable si el banco tiene al menos 5
     certMaxPreguntas: 20,             // RN-31 · miniquiz de certificación
     certAprobacion: 0.75,             // RN-31 · 15 de 20 (redondeo hacia arriba)

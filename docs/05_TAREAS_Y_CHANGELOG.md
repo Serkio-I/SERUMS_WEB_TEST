@@ -340,9 +340,19 @@
 - [x] Orden de carga `datos/banco.js → js/config.js → js/app.js`; `sw.js` precachea los tres.
 - [x] Sin cambios visibles: 5 vistas idénticas pixel a pixel contra la v0.15.3 publicada. `e2e_css.js` 20/20 (incluye "reglas sin cambios"); total **305/305**.
 
+### T-47 · RN-08 = 50 s por pregunta (180 en 2 h 30 min) — **✅ HECHO 2026-12-02**
+- [x] `js/config.js`: `reglas.segundosPorPregunta` 72 → **50** (instrucción de la usuaria).
+- [x] `js/app.js`: constante `SEG_Q`; ya no hay ningún 72 suelto. Usan el valor: Flash, sesión, certificación ("≈ 50 s c/u"), simulacro oficial (180 → 2 h 30 min), **música** (minutos y canciones de la ronda; "Sube a N preguntas" se recalcula), **ritmo** (verde ≤ 42 s, naranja ≤ 50 s, rojo > 50 s, "vas sobrada" ≤ 31 s; marca de la barra en 50 s) y el consejo de modos.
+- [x] Sin cálculo en pantalla: el Flash dice "Tiempo estimado: 16:40 · 50 s por pregunta" (antes "Tiempo total: 24:00 (20 × 72 s = 24:00)"). Textos del HTML con `<span data-seg-q>` que la app rellena desde la config.
+- [x] Corregido: filas duplicadas en `AGENTS.md` (la actualización de T-46 se aplicó dos veces).
+- [x] Pruebas actualizadas al nuevo valor (sin escribir el número: leen `APP_CONFIG`).
+
 ---
 
 ## Changelog
+
+### v0.17.0 — 2026-12-02
+- **Tiempo por pregunta 50 s** (RN-08: 180 en 2 h 30 min); "tiempo estimado" sin cálculo; Flash, música, ritmo, certificación y simulacro oficial ajustados (T-47).
 
 ### v0.16.0 — 2026-12-02
 - Configuración centralizada en `js/config.js` y `tools/version.py` para versionar en un paso (T-46). Base de código modular: HTML, CSS, datos, config y lógica separados. Sin cambios visibles.

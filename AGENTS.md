@@ -14,7 +14,7 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
   - **Salud Ocupacional** (ex-SERUMS/ENCAPS): **500** oficiales con clave MINSA — `2024-II-I`, `2025-I`, `2025-II`, `2026-I`, `2026-II` (100 cada uno) + `GEN-ANEMIA` (25 generadas, cotejadas con NTS 213, no oficiales). 2024-II · Medicina II = mismo examen que Medicina I (no se importa).
   - **ENAM**: **2520** de **14 exámenes oficiales ASPEFAM** (2020–2026, 180 c/u), enunciados oficiales y **clave elaborada (no oficial)** + **Banco Selecto** (344, la academia, 8 especialidades, clave de la academia).
 - **0 duplicados dentro del mismo examen**; 152 repetidas entre exámenes (versión preinternos 2025) conservadas para no mutilar exámenes, marcadas `meta.repetida_de`.
-- **Dos modos**: **Simulacro** (recorrer y corregir al instante) y **Flash** (N al azar, 72 s/pregunta).
+- **Dos modos**: **Simulacro** (recorrer y corregir al instante) y **Flash** (N al azar, 50 s/pregunta).
 - **Etiquetado manual por pregunta** (RN-34): `🏷 Tema ✎` por tarjeta, editor no invasivo, `localStorage['serums_topics']`, exportar/importar JSON. Protocolo: `docs/06_ETIQUETADO.md`.
 - Marcas del Simulacro persisten en `localStorage['serums_marks']`. Flash es efímero.
 - Sección activa en `localStorage['serums_area']`.
@@ -33,9 +33,7 @@ App web **estática** (HTML + CSS + JS puro, sin framework ni build) para practi
 | `css/app.css` | Estilos (T-43) | Sí |
 | `js/app.js` | Lógica de la app (T-44) | Sí, con cuidado (skill `serums-app`) |
 | `datos/banco.js` | `EXAMES`, `EXAM_LABELS`, `BANK_VERSION` (T-45). **Generado** por `sync_index.py` | **No a mano** |
-| `js/config.js` | `APP_CONFIG` (T-46): versión, **reglas** (72 s, certificación, repaso) y **ajustes** (tandas, colores del %, música, letra, voz) | Ajustes sí; reglas solo con confirmación |
-| `tools/version.py` | Sube la versión en config.js, `?v=` de index.html y caché de sw.js a la vez | Sí |
-| `js/config.js` | `APP_CONFIG` (T-46): versión, **reglas** (72 s, certificación, repaso) y **ajustes** (tandas, colores del %, música, letra, voz) | Ajustes sí; reglas solo con confirmación |
+| `js/config.js` | `APP_CONFIG` (T-46): versión, **reglas** (50 s por pregunta, certificación, repaso) y **ajustes** (tandas, colores del %, música, letra, voz) | Ajustes sí; reglas solo con confirmación |
 | `tools/version.py` | Sube la versión en config.js, `?v=` de index.html y caché de sw.js a la vez | Sí |
 | `serums_banco_data.js` | **Fuente única de datos** (`const EXAMES = {...}`) | Sí, solo vía `tools/` (skill `serums-datos`) |
 | `tools/registro.py` | `build` / `stats` / `check` / `import` + anti-duplicado SHA-1 | Sí |
@@ -83,8 +81,6 @@ python tools/etiquetar.py report                # temas/áreas por sección
 node --check js/app.js              # validar sintaxis del JS
 python tools/version.py             # versión coherente en config.js, index.html y sw.js
 python tools/version.py 0.16.1      # subir versión en todos lados (al publicar)
-python tools/version.py             # versión coherente en config.js, index.html y sw.js
-python tools/version.py 0.16.1      # subir versión en todos lados (al publicar)
 ```
 
 > Shell es **PowerShell**: no usar `&&`, `grep`, `sed`, `wc`, `head`. Usar `python` y `node`.
@@ -105,7 +101,7 @@ Comandos rápidos: `/serums-retomar` (al empezar), `/serums-cierre` (al terminar
 
 - Resultado primero; informes con tablas cuando hay 3+ opciones.
 - No inventar reglas: están en `docs/02_REGLAS_NEGOCIO.md`.
-- No cambiar los **72 s/pregunta** sin confirmación explícita (RN-08).
+- No cambiar los **50 s/pregunta** sin confirmación explícita (RN-08). Se cambian solo en `js/config.js` (`reglas.segundosPorPregunta`).
 - No reescribir `index.html` completo de golpe: cambios incrementales y probados.
 - Toda tarea nueva se anota en `docs/05_TAREAS_Y_CHANGELOG.md`.
 
@@ -160,8 +156,7 @@ Comandos rápidos: `/serums-retomar` (al empezar), `/serums-cierre` (al terminar
 | 2026-12-02 | Cambio pequeño 3: datos a `datos/banco.js` con huella `BANK_VERSION` visible en Ajustes y en el respaldo | `datos/banco.js`, `tools/sync_index.py`, T-45 |
 | 2026-12-02 | "¿Lo estás documentando para darle seguimiento?": cada cambio queda en docs/05 (T-xx + changelog), §8, commit y tag por versión | `docs/05`, git tags |
 | 2026-12-02 | Cambio pequeño 4: `js/config.js` (reglas y ajustes en un solo lugar) + `tools/version.py` | `js/config.js`, `tools/version.py`, T-46 |
-| 2026-12-02 | "¿Lo estás documentando para darle seguimiento?": cada cambio queda en docs/05 (T-xx + changelog), §8, commit y tag por versión | `docs/05`, git tags |
-| 2026-12-02 | Cambio pequeño 4: `js/config.js` (reglas y ajustes en un solo lugar) + `tools/version.py` | `js/config.js`, `tools/version.py`, T-46 |
+| 2026-12-02 | **RN-08 cambia: 50 s por pregunta** (180 preguntas en 2 h 30 min). Sin mostrar el cálculo "N × s": solo "tiempo estimado · 50 s por pregunta". Ajustar Flash y canciones | `js/config.js`, `js/app.js`, `index.html`, RN-08, T-47 |
 | 2026-12-02 | Revisar **seguridad y escalado para cobrar** (suscripción o Yape con activación manual, login, Supabase, términos y reembolsos) | `docs/07_SEGURIDAD_Y_ESCALADO.md`; arreglos inmediatos T-41. Decisiones pendientes de la usuaria en su §8 |
 
 ## 9. Cómo actualizar este arnés
